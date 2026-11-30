@@ -32,17 +32,17 @@
 html { background: var(--dark); color-scheme: dark; }
 body { background: var(--dark); color: var(--text); font-family: 'Noto Sans TC', sans-serif; min-height: 100vh; }
 
-.header { padding: 28px 20px 22px; text-align: center; border-bottom: 2px solid var(--gold); background: linear-gradient(135deg, #0d0d14 0%, #1a1408 100%); }
-.header-eyebrow { font-size: 11px; letter-spacing: 4px; color: var(--gold); font-weight: 700; margin-bottom: 8px; }
-.header h1 { font-size: 22px; font-weight: 900; color: #fff; }
-.header h1 em { color: var(--gold); font-style: normal; }
+.header { padding: 28px 20px 22px; text-align: center; border-bottom: 2px solid var(--gold); background:linear-gradient(135deg, #FAF8F4 0%, #FFF8E6 100%); }
+.header-eyebrow { font-size: 11px; letter-spacing: 4px; color:var(--gold-text); font-weight: 700; margin-bottom: 8px; }
+.header h1 { font-size: 22px; font-weight: 900; color:var(--ink); }
+.header h1 em { color:var(--gold-text); font-style: normal; }
 .header-sub { font-size: 13px; color: var(--text-dim); margin-top: 6px; }
 
 .main { max-width: 480px; margin: 0 auto; padding: 24px 20px 60px; background: var(--dark); }
 
 .training-card { background: var(--dark2); border: 1.5px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-bottom: 20px; }
 .training-card .label { font-size: 12px; color: var(--text-dim); margin-bottom: 4px; }
-.training-card .value { font-size: 17px; font-weight: 700; color: var(--gold-light); margin-bottom: 8px; }
+.training-card .value { font-size: 17px; font-weight: 700; color:var(--gold-text); margin-bottom: 8px; }
 .training-card .meta { font-size: 13px; color: var(--text-dim); }
 .training-card .missing { color: var(--red); font-size: 13px; }
 
@@ -62,7 +62,7 @@ body { background: var(--dark); color: var(--text); font-family: 'Noto Sans TC',
   flex: 1; padding: 15px; border-radius: 12px; border: none; font-size: 16px; font-weight: 900; cursor: pointer;
 }
 .btn-checkin { background: linear-gradient(135deg, var(--gold-light), var(--gold)); color: #1a1408; }
-.btn-checkout { background: var(--dark2); border: 1.5px solid var(--gold); color: var(--gold-light); }
+.btn-checkout { background: var(--dark2); border: 1.5px solid var(--gold); color:var(--gold-text); }
 .btn-action:disabled { opacity: 0.4; cursor: not-allowed; }
 
 .inline-error { font-size: 13px; color: var(--red); margin-top: 12px; text-align: center; display: none; }
@@ -70,6 +70,9 @@ body { background: var(--dark); color: var(--text); font-family: 'Noto Sans TC',
 
 .result-line { font-size: 14px; color: var(--green); text-align: center; margin-top: 10px; display: none; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
 <body>
 

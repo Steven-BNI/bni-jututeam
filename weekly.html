@@ -25,11 +25,11 @@
   --gray: #444;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
-body { background:var(--bg); color:#fff; font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
-.header { background:linear-gradient(135deg,#0d0d14 0%,#1a0a0f 100%); padding:24px 20px 20px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; }
+body { background:var(--bg); color:var(--ink); font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
+.header { background:linear-gradient(135deg,#FAF8F4 0%,#FAF8F4 100%); padding:24px 20px 20px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; }
 .header::after { content:'DATA'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); font-family:'Oswald',sans-serif; font-size:80px; font-weight:900; color:rgba(232,0,29,0.06); letter-spacing:-2px; }
 .header-eyebrow { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:4px; color:var(--red); margin-bottom:6px; }
-h1 { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:#fff; line-height:1.1; }
+h1 { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:var(--ink); line-height:1.1; }
 h1 em { color:var(--red); font-style:normal; }
 .header-sub { font-size:11px; color:var(--muted); margin-top:4px; }
 
@@ -43,16 +43,16 @@ h1 em { color:var(--red); font-style:normal; }
 #mainContent { padding:16px 24px; max-width:1200px; margin:0 auto; }
 .loading { text-align:center; padding:40px; color:var(--muted); font-size:15px; }
 .branch-card { background:var(--surface); border-radius:12px; padding:18px; margin-bottom:18px; }
-.branch-title { color:#fff; font-size:18px; font-weight:700; margin-bottom:4px; }
+.branch-title { color:var(--ink); font-size:18px; font-weight:700; margin-bottom:4px; }
 .branch-people { color:var(--muted); font-size:13px; margin-bottom:12px; }
 .two-col { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.inner-card { background:#1e1e2e; border-radius:8px; padding:14px; }
-.inner-title { color:#7a7a99; font-size:15px; margin-bottom:8px; }
+.inner-card { background:var(--card); border-radius:8px; padding:14px; }
+.inner-title { color:var(--muted); font-size:15px; margin-bottom:8px; }
 .data-row { display:flex; justify-content:space-between; margin-bottom:4px; }
-.data-label { color:#aaa; font-size:16px; }
-.data-value { color:#fff; font-size:16px; }
-.data-value.target { color:#ffd94a; }
-.no-data { color:#555; font-size:15px; }
+.data-label { color:var(--muted); font-size:16px; }
+.data-value { color:var(--ink); font-size:16px; }
+.data-value.target { color:var(--yellow); }
+.no-data { color:var(--muted); font-size:15px; }
 .lights-section { margin-bottom:20px; }
 .lights-label { font-size:12px; color:var(--muted); letter-spacing:3px; margin-bottom:12px; }
 .lights-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
@@ -73,8 +73,8 @@ h1 em { color:var(--red); font-style:normal; }
 }
 /* ── 統一導覽列 ── */
 .nav-bar {
-  background: #13131a;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background:var(--card);
+  border-bottom:1px solid rgba(13,13,20,0.12);
   padding: 10px 16px;
   display: flex;
   gap: 8px;
@@ -89,9 +89,9 @@ h1 em { color:var(--red); font-style:normal; }
 .nav-btn {
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border:1px solid rgba(13,13,20,0.12);
   background: transparent;
-  color: #7a7a99;
+  color:var(--muted);
   font-size: 13px;
   font-family: 'Noto Sans TC', sans-serif;
   font-weight: 700;
@@ -101,9 +101,12 @@ h1 em { color:var(--red); font-style:normal; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.nav-btn:hover { border-color: #E8001D; color: #E8001D; }
+.nav-btn:hover { border-color: #E8001D; color:var(--red-text); }
 .nav-btn.active { background: #E8001D; border-color: #E8001D; color: #fff; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
 <body>
 <div class="header">
@@ -117,17 +120,7 @@ h1 em { color:var(--red); font-style:normal; }
   <span id="syncText">載入資料中...</span>
   <button class="refresh-btn" onclick="loadAll()">🔄 重新整理</button>
 </div>
-<nav class="nav-bar">
-  <a href="/bni-jututeam/" class="nav-btn">🏠 首頁</a>
-  <a href="/bni-jututeam/training.html" class="nav-btn">🎓 培訓公告</a>
-  <a href="/bni-jututeam/weekly.html" class="nav-btn active">📋 分會週報</a>
-  <a href="/bni-jututeam/calendar.html" class="nav-btn">📅 行事曆</a>
-  <a href="/bni-jututeam/founding.html" class="nav-btn">🚀 籌備進度</a>
-  <a href="/bni-jututeam/members.html" class="nav-btn">👥 成員介紹</a>
-  <a href="/bni-jututeam/gold.html" class="nav-btn">🥇 金質獎章</a>
-  <a href="/bni-jututeam/calculator.html" class="nav-btn">📊 時間效益試算</a>
-  <a href="/bni-jututeam/dna-home.html" class="nav-btn">🔒 DnA 專區</a>
-</nav>
+
 
 <div id="mainContent"><div class="loading">載入中...</div></div>
 <script>
@@ -212,18 +205,18 @@ function buildDonut(name,g,y,r,gr){
   var div=document.createElement('div');
   div.style.cssText='background:var(--surface);border-radius:16px;padding:20px 12px 16px;text-align:center;border:1px solid var(--border)';
   div.innerHTML=
-    '<p style="font-size:18px;font-weight:700;margin-bottom:14px;color:#fff;letter-spacing:2px">'+name+'</p>'+
+    '<p style="font-size:18px;font-weight:700;margin-bottom:14px;color:var(--ink);letter-spacing:2px">'+name+'</p>'+
     '<svg width="144" height="144" viewBox="0 0 140 140" style="display:block;margin:0 auto 16px">'+
       arcs+
       '<text x="70" y="60" text-anchor="middle" font-size="30" font-weight="700" fill="#00d97e" font-family="Noto Sans TC,sans-serif">'+g+'%</text>'+
       '<text x="70" y="82" text-anchor="middle" font-size="12" fill="#7a7a99" font-family="Noto Sans TC,sans-serif">綠燈比例</text>'+
     '</svg>'+
     '<div style="display:flex;justify-content:center;gap:16px">'+
-      '<div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#ffd94a">'+y+'%</div><div style="font-size:10px;color:#7a7a99;margin-top:2px">黃燈</div></div>'+
+      '<div style="text-align:center"><div style="font-size:16px;font-weight:700;color:var(--yellow)">'+y+'%</div><div style="font-size:10px;color:var(--muted);margin-top:2px">黃燈</div></div>'+
       '<div style="width:1px;background:var(--border)"></div>'+
-      '<div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#E8001D">'+r+'%</div><div style="font-size:10px;color:#7a7a99;margin-top:2px">紅燈</div></div>'+
+      '<div style="text-align:center"><div style="font-size:16px;font-weight:700;color:var(--red-text)">'+r+'%</div><div style="font-size:10px;color:var(--muted);margin-top:2px">紅燈</div></div>'+
       '<div style="width:1px;background:var(--border)"></div>'+
-      '<div style="text-align:center"><div style="font-size:16px;font-weight:700;color:#666">'+gr+'%</div><div style="font-size:10px;color:#7a7a99;margin-top:2px">灰燈</div></div>'+
+      '<div style="text-align:center"><div style="font-size:16px;font-weight:700;color:var(--muted)">'+gr+'%</div><div style="font-size:10px;color:var(--muted);margin-top:2px">灰燈</div></div>'+
     '</div>';
   return div;
 }

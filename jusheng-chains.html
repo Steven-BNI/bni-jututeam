@@ -96,7 +96,7 @@ section.rep p{margin:0 0 12px;color:var(--muted);font-size:14px}
 </head>
 <body>
 <div class="wrap">
-  <p id="backLink" style="display:none;margin:0 0 14px;font-size:14px"><a href="/bni-jututeam/founding.html" style="color:var(--navy);text-decoration:none;font-weight:700">← 返回籌備分會進度</a></p>
+  <p id="backLink" style="display:none;margin:0 0 14px;font-size:14px"><a href="founding.html" style="color:var(--navy);text-decoration:none;font-weight:700">← 返回籌備分會進度</a></p>
   <header>
     <h1><small>BNI 聚盛籌備</small>產業服務鏈總覽</h1>
     <p class="summary" id="summary"></p>
@@ -209,7 +209,7 @@ document.querySelector("#reptable tbody").innerHTML = repeated.map(([k,v]) =>
 </script>
 <script>
 // 只有從「籌備分會進度」點進來的人才顯示返回連結；來賓直接開連結則看不到，也就不會被帶到其他頁面
-try { if (document.referrer.indexOf('/bni-jututeam/founding') !== -1) document.getElementById('backLink').style.display = 'block'; } catch (e) {}
+try { if (document.referrer.indexOf('founding') !== -1) document.getElementById('backLink').style.display = 'block'; } catch (e) {}
 </script>
 </body>
 </html>

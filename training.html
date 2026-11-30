@@ -26,11 +26,11 @@
   --gold: #C9A84C;
 }
 * { margin:0; padding:0; box-sizing:border-box; }
-body { background:var(--bg); color:#fff; font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
-.header { background:linear-gradient(135deg,#0d0d14 0%,#1a0a0f 100%); padding:24px 20px 20px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; }
+body { background:var(--bg); color:var(--ink); font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
+.header { background:linear-gradient(135deg,#FAF8F4 0%,#FAF8F4 100%); padding:24px 20px 20px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; }
 .header::after { content:'TRAIN'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); font-family:'Oswald',sans-serif; font-size:80px; font-weight:900; color:rgba(232,0,29,0.06); letter-spacing:-2px; }
 .header-eyebrow { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:4px; color:var(--red); margin-bottom:6px; }
-h1 { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:#fff; line-height:1.1; }
+h1 { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:var(--ink); line-height:1.1; }
 h1 em { color:var(--red); font-style:normal; }
 .header-sub { font-size: 17px; color:var(--muted); margin-top:4px; }
 
@@ -50,15 +50,15 @@ h1 em { color:var(--red); font-style:normal; }
 .training-card.featured { border-left-color:var(--yellow); }
 
 .training-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
-.training-name { font-size:18px; font-weight:700; color:#fff; margin-bottom:4px; }
+.training-name { font-size:18px; font-weight:700; color:var(--ink); margin-bottom:4px; }
 .training-meta { font-size: 16px; color:var(--muted); }
 .training-meta span { margin-right:12px; }
 
 /* Progress bar */
 .progress-wrap { margin:14px 0; }
 .progress-label { display:flex; justify-content:space-between; font-size: 16px; color:var(--muted); margin-bottom:6px; }
-.progress-label strong { color:#fff; }
-.progress-bar { background:rgba(255,255,255,0.08); border-radius:99px; height:10px; overflow:hidden; }
+.progress-label strong { color:var(--ink); }
+.progress-bar { background:rgba(13,13,20,0.056); border-radius:99px; height:10px; overflow:hidden; }
 .progress-fill { height:100%; border-radius:99px; background:linear-gradient(90deg, var(--red), #ff6b6b); transition:width 0.8s ease; }
 .progress-fill.full { background:linear-gradient(90deg, var(--green), #00ff9d); }
 .progress-fill.warn { background:linear-gradient(90deg, var(--yellow), #ffb347); }
@@ -66,12 +66,12 @@ h1 em { color:var(--red); font-style:normal; }
 /* 報名按鈕區 */
 .register-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
 .fee-info { font-size: 17px; color:var(--muted); }
-.fee-info strong { color:var(--gold); font-size:16px; }
+.fee-info strong { color:var(--gold-text); font-size:16px; }
 .fee-info .fee-free { color:var(--green); font-size: 16px; font-weight:700; }
 .btn-register { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, var(--gold), #E8C96A); color:#000; border:none; border-radius:8px; padding:10px 20px; font-size: 16px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
 .btn-register:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(201,168,76,0.35); }
 .btn-register:active { transform:translateY(0); }
-.btn-register.full { background:linear-gradient(135deg,#444,#555); color:#888; cursor:not-allowed; }
+.btn-register.full { background:linear-gradient(135deg,#444,#555); color:var(--muted); cursor:not-allowed; }
 .btn-register.full:hover { transform:none; box-shadow:none; }
 .btn-cancel-link { display:inline-block; margin-left:10px; font-size:12px; color:var(--muted); text-decoration:underline; white-space:nowrap; }
 .btn-cancel-link:hover { color:var(--red, #E05252); }
@@ -81,12 +81,12 @@ h1 em { color:var(--red); font-style:normal; }
 /* Guests section */
 .guests-title { font-size: 16px; color:var(--yellow); font-weight:700; letter-spacing:2px; margin:16px 0 12px; border-top:1px solid var(--border); padding-top:14px; }
 .guests-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-.guest-card { background:#1e1e2e; border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+.guest-card { background:var(--card); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
 .guest-top { display:flex; gap:12px; align-items:flex-start; }
-.guest-photo { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--yellow); flex-shrink:0; background:#2a2a3e; display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--muted); overflow:hidden; }
+.guest-photo { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--yellow); flex-shrink:0; background:#EAEAEC; display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--muted); overflow:hidden; }
 .guest-photo img { width:100%; height:100%; object-fit:cover; }
 .guest-info { flex:1; }
-.guest-name { font-size: 17px; font-weight:700; color:#fff; margin-bottom:2px; }
+.guest-name { font-size: 17px; font-weight:700; color:var(--ink); margin-bottom:2px; }
 .guest-topic { font-size: 17px; color:var(--yellow); margin-bottom:4px; }
 .guest-intro { font-size: 16px; color:var(--muted); line-height:1.6; }
 
@@ -107,24 +107,24 @@ h1 em { color:var(--red); font-style:normal; }
 .custom-select-btn::after { content:''; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid #C9A84C; flex-shrink:0; transition:transform 0.2s; }
 .custom-select.open .custom-select-btn { border-color:#C9A84C; }
 .custom-select.open .custom-select-btn::after { transform:rotate(180deg); }
-.custom-select-dropdown { position:absolute; top:calc(100% + 6px); left:0; background:#1a1a28; border:1.5px solid rgba(201,168,76,0.5); border-radius:8px; overflow:hidden; box-shadow:0 8px 32px rgba(0,0,0,0.8); display:none; z-index:9999; min-width:140px; }
+.custom-select-dropdown { position:absolute; top:calc(100% + 6px); left:0; background:#E8E8EA; border:1.5px solid rgba(201,168,76,0.5); border-radius:8px; overflow:hidden; box-shadow:0 8px 32px rgba(13,13,20,0.21); display:none; z-index:9999; min-width:140px; }
 .custom-select.open .custom-select-dropdown { display:block; }
 .custom-select-option { padding:10px 14px; font-size:13px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; color:var(--text); transition:background 0.15s; }
 .custom-select-option:hover { background:rgba(201,168,76,0.12); }
-.custom-select-option.selected { color:#C9A84C; background:rgba(201,168,76,0.08); }
-.custom-select-option.expired { color:#555; font-weight:400; }
+.custom-select-option.selected { color:var(--gold-text); background:rgba(201,168,76,0.08); }
+.custom-select-option.expired { color:var(--muted); font-weight:400; }
 .month-block { display:none; }
 .month-block.active { display:block; }
 .training-card.expired { position: relative; }
 .training-card.expired::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.6); border-radius:inherit; pointer-events:none; z-index:1; }
 .training-card.expired .album-section { position:relative; z-index:2; }
-.training-card.expired .training-name { color: #666; }
-.training-card.expired .training-meta { color: #444; }
+.training-card.expired .training-name { color:var(--muted); }
+.training-card.expired .training-meta { color:var(--muted); }
 .training-card.expired .btn-album { background:rgba(124,124,255,0.5); border-color:rgba(124,124,255,0.9); color:#bbbbff; }
-.training-card.expired .training-name { color: #888; }
-.expired-badge { display:inline-block; background:rgba(255,255,255,0.08); color:#666; font-size:12px; padding:3px 10px; border-radius:20px; margin-left:8px; }
-.month-title.expired-month { color: #555; }
-.month-title.expired-month::after { background: #333; }
+.training-card.expired .training-name { color:var(--muted); }
+.expired-badge { display:inline-block; background:rgba(13,13,20,0.056); color:var(--muted); font-size:12px; padding:3px 10px; border-radius:20px; margin-left:8px; }
+.month-title.expired-month { color:var(--muted); }
+.month-title.expired-month::after { background:#EBEBEB; }
 
 @media (max-width:500px) {
   .guests-grid { grid-template-columns:1fr; }
@@ -137,8 +137,8 @@ h1 em { color:var(--red); font-style:normal; }
 
 /* ── 統一導覽列 ── */
 .nav-bar {
-  background: #13131a;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background:var(--card);
+  border-bottom:1px solid rgba(13,13,20,0.12);
   padding: 10px 16px;
   display: flex;
   gap: 8px;
@@ -153,9 +153,9 @@ h1 em { color:var(--red); font-style:normal; }
 .nav-btn {
   padding: 8px 14px;
   border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.1);
+  border:1px solid rgba(13,13,20,0.12);
   background: transparent;
-  color: #7a7a99;
+  color:var(--muted);
   font-size: 13px;
   font-family: 'Noto Sans TC', sans-serif;
   font-weight: 700;
@@ -165,26 +165,29 @@ h1 em { color:var(--red); font-style:normal; }
   white-space: nowrap;
   flex-shrink: 0;
 }
-.nav-btn:hover { border-color: #E8001D; color: #E8001D; }
+.nav-btn:hover { border-color: #E8001D; color:var(--red-text); }
 .nav-btn.active { background: #E8001D; border-color: #E8001D; color: #fff; }/* 查詢我的報名紀錄 */
 .my-reg-wrap { max-width:1200px; margin:0 auto; padding:0 16px; }
-.my-reg-toggle { background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:12px 16px; font-size:15px; font-weight:700; color:var(--gold); cursor:pointer; margin-top:14px; display:flex; justify-content:space-between; align-items:center; }
+.my-reg-toggle { background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:12px 16px; font-size:15px; font-weight:700; color:var(--gold-text); cursor:pointer; margin-top:14px; display:flex; justify-content:space-between; align-items:center; }
 .my-reg-toggle:hover { border-color:var(--gold); }
 .my-reg-panel { background:var(--surface); border:1.5px solid var(--border); border-top:none; border-radius:0 0 10px 10px; padding:16px; margin-top:-2px; }
 .my-reg-row { display:flex; flex-wrap:wrap; gap:10px; }
-.my-reg-input { flex:1; min-width:140px; padding:11px 14px; border-radius:8px; border:1.5px solid var(--border); background:var(--bg); color:#fff; font-size:14px; font-family:'Noto Sans TC',sans-serif; outline:none; }
+.my-reg-input { flex:1; min-width:140px; padding:11px 14px; border-radius:8px; border:1.5px solid var(--border); background:var(--bg); color:var(--ink); font-size:14px; font-family:'Noto Sans TC',sans-serif; outline:none; }
 .my-reg-input:focus { border-color:var(--gold); }
 .my-reg-btn { padding:11px 22px; border-radius:8px; border:none; background:var(--gold); color:#1a1408; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; }
 .my-reg-result-item { background:var(--bg); border:1.5px solid var(--border); border-radius:8px; padding:12px 14px; margin-top:10px; font-size:14px; }
-.my-reg-result-item .rname { font-weight:700; color:#fff; margin-bottom:4px; }
+.my-reg-result-item .rname { font-weight:700; color:var(--ink); margin-bottom:4px; }
 .my-reg-result-item .rmeta { color:var(--muted); font-size:13px; line-height:1.6; }
 .my-reg-status { display:inline-block; padding:2px 10px; border-radius:20px; font-size:12px; font-weight:700; margin-left:6px; }
 .my-reg-status.paid { background:rgba(0,217,126,0.15); color:var(--green); }
 .my-reg-status.pending { background:rgba(255,217,74,0.15); color:var(--yellow); }
-.my-reg-status.other { background:rgba(255,255,255,0.08); color:var(--muted); }
+.my-reg-status.other { background:rgba(13,13,20,0.056); color:var(--muted); }
 .my-reg-empty { color:var(--muted); font-size:14px; padding:10px 0; }
 .my-reg-error { color:var(--red); font-size:13px; padding:10px 0; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/site.js"></script>
 </head>
 <body>
 <div class="header">
@@ -201,15 +204,6 @@ h1 em { color:var(--red); font-style:normal; }
   <button class="refresh-btn" onclick="loadTraining()">🔄 重新整理</button>
 </div>
 
-<nav class="nav-bar">
-  <a href="/bni-jututeam/" class="nav-btn">🏠 首頁</a>
-  <a href="/bni-jututeam/dna-home.html" class="nav-btn">🔒 DnA 專區</a>
-  <a href="/bni-jututeam/founding.html" class="nav-btn">🚀 籌備進度</a>
-  <a href="/bni-jututeam/training.html" class="nav-btn active">🎓 培訓公告</a>
-  <a href="/bni-jututeam/calendar.html" class="nav-btn">📅 行事曆</a>
-  <a href="/bni-jututeam/gold.html" class="nav-btn">🥇 金質獎章</a>
-  <a href="/bni-jututeam/members.html" class="nav-btn">👥 成員介紹</a>
-</nav>
 
 <div class="my-reg-wrap" id="myRegWrap">
   <div class="my-reg-toggle" id="myRegToggle" onclick="toggleMyReg()">🔍 查詢我的報名紀錄 <span id="myRegArrow">▾</span></div>
@@ -461,10 +455,10 @@ function renderTraining(rows) {
     // 跨年分隔：每個年份開頭加一行年份標題
     var prevMk = menuOrder[menuOrder.indexOf(mk) - 1];
     if (mp.length >= 2 && (!prevMk || prevMk.split('/')[0] !== mp[0])) {
-      selectHtml += '<div style="padding:8px 14px 4px;font-size:12px;font-weight:700;letter-spacing:2px;color:#C9A84C;font-family:Oswald,sans-serif;'
-        + (prevMk ? 'border-top:1px solid rgba(255,255,255,0.15);margin-top:4px;' : '') + '">── ' + mp[0] + ' 年 ──</div>';
+      selectHtml += '<div style="padding:8px 14px 4px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold-text);font-family:Oswald,sans-serif;'
+        + (prevMk ? 'border-top:1px solid rgba(13,13,20,0.12);margin-top:4px;' : '') + '">── ' + mp[0] + ' 年 ──</div>';
     }
-    if (isFirstExpired && prevMk && prevMk.split('/')[0] === mp[0]) selectHtml += '<div style="border-top:1px solid rgba(255,255,255,0.08);margin:4px 0"></div>';
+    if (isFirstExpired && prevMk && prevMk.split('/')[0] === mp[0]) selectHtml += '<div style="border-top:1px solid rgba(13,13,20,0.12);margin:4px 0"></div>';
     if (mk === defaultMk) curLabel = mlabel;
     selectHtml += '<div class="' + cls + '" data-value="' + mk + '" onclick="selectMonth(\'' + mk + '\', \'' + mlabel + '\')">'
       + displayLabel + '</div>';
@@ -649,9 +643,9 @@ function renderTraining(rows) {
       if (name.includes('已取消')) {
         html += '<span style="font-size:13px;color:#ff4444;">⚠️ 活動已取消</span>';
       } else if (expired) {
-        html += '<span style="font-size:13px;color:#555;">活動已結束</span>';
+        html += '<span style="font-size:13px;color:var(--muted);">活動已結束</span>';
       } else if (isRegistrationClosed(date)) {
-        html += '<a class="btn-register full" style="background:rgba(255,255,255,0.06);cursor:default;">🔒 報名已截止</a>'
+        html += '<a class="btn-register full" style="background:rgba(13,13,20,0.042);cursor:default;">🔒 報名已截止</a>'
               + '<a href="' + cancelUrl + '" class="btn-cancel-link">申請延期</a>';
       } else if (isFull) {
         html += '<a class="btn-register full">⛔ 報名已額滿</a>'

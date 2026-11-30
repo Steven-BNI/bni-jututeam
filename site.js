@@ -1,0 +1,54 @@
+/* BNI 新北市西A區｜聚團隊 共用導覽列與頁尾（全站只需在這裡改一次）
+   所有連結用相對路徑，之後換網域不需要修改。 */
+(function () {
+  var file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  var items = [
+    { t: '關於我們', h: 'index.html#about', k: [] },
+    { t: '分會資訊', h: 'index.html#chapters', k: [] },
+    { t: '培訓公告', h: 'training.html', k: ['training.html', 'register.html', 'register-return.html', 'cancel-request.html', 'checkin.html', 'training-checkin.html', 'feedback.html'] },
+    { t: '行事曆', h: 'calendar.html', k: ['calendar.html'] }
+  ];
+  var more = [
+    { t: '籌備分會進度', h: 'founding.html', k: ['founding.html', 'jusheng-chains.html'] },
+    { t: '金質獎章榮耀牆', h: 'gold.html', k: ['gold.html'] },
+    { t: '成員介紹', h: 'members.html', k: ['members.html'] },
+    { t: '分會週報', h: 'weekly.html', k: ['weekly.html'] },
+    { t: '時間效益試算', h: 'calculator.html', k: ['calculator.html'] }
+  ];
+  var dna = ['dna-home.html', 'dna-index.html', 'dna-rules.html', 'dashboard.html'];
+
+  function on(k) { return k.indexOf(file) > -1 ? ' class="on"' : ''; }
+  var moreOn = more.some(function (m) { return m.k.indexOf(file) > -1; });
+
+  var html = '<div class="sn-in">' +
+    '<a class="sn-brand" href="index.html"><span class="sn-logo">聚</span><span><b>BNI 新北市西A區</b><small>聚團隊</small></span></a>' +
+    '<button class="sn-burger" type="button" aria-label="選單">☰</button>' +
+    '<nav class="sn-menu">' +
+    items.map(function (i) { return '<a href="' + i.h + '"' + on(i.k) + '>' + i.t + '</a>'; }).join('') +
+    '<div class="sn-more"><button type="button"' + (moreOn ? ' style="color:#fff;box-shadow:inset 0 -2px 0 #E8001D"' : '') + '>更多 ▾</button><div class="sn-drop">' +
+    more.map(function (i) { return '<a href="' + i.h + '"' + on(i.k) + '>' + i.t + '</a>'; }).join('') +
+    '</div></div>' +
+    '<a class="sn-cta" href="dna-home.html">DnA 專區</a>' +
+    '</nav></div>';
+
+  var nav = document.createElement('header');
+  nav.className = 'sn';
+  nav.innerHTML = html;
+
+  function mount() {
+    var old = document.getElementById('site-nav');
+    if (old) { old.replaceWith(nav); } else { document.body.insertBefore(nav, document.body.firstChild); }
+    nav.querySelector('.sn-burger').addEventListener('click', function () { nav.classList.toggle('open'); });
+    var mb = nav.querySelector('.sn-more > button');
+    mb.addEventListener('click', function (e) { e.stopPropagation(); mb.parentNode.classList.toggle('open'); });
+    document.addEventListener('click', function () { mb.parentNode.classList.remove('open'); });
+
+    if (!document.querySelector('.footer, .sf')) {
+      var f = document.createElement('footer');
+      f.className = 'sf';
+      f.innerHTML = '<b>聚團隊</b>BNI 新北市西A區　板橋・土城・三峽';
+      document.body.appendChild(f);
+    }
+  }
+  if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', mount); } else { mount(); }
+})();
