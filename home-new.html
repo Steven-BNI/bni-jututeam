@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>BNI 新北市西A區｜聚團隊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E8001D;--ink:#0D0D14;--gold:#C9A84C;--paper:#FAF8F4;--line:#E6E1D6;--soft:#4A4A55;--cream:#D8D2C2}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Noto Serif TC',serif;font-weight:900}
+.num{font-family:'Oswald',sans-serif;font-weight:700;line-height:1}
+.wrap{padding-left:clamp(20px,6.7vw,96px);padding-right:clamp(20px,6.7vw,96px)}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:6px;font-weight:500}
+
+/* 導覽 */
+.nav{background:var(--ink);color:var(--paper);height:88px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.brand b{display:block;font-size:24px;line-height:1.1}
+.brand small{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold)}
+.menu{display:flex;align-items:center;gap:36px;font-size:17px;color:var(--cream)}
+.menu a:hover{color:#fff}
+.btn-member{border:2px solid var(--gold);color:var(--gold);font-weight:700;padding:8px 24px;border-radius:30px}
+.btn-member:hover{background:var(--gold);color:var(--ink)}
+
+/* 英雄 */
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;padding-top:96px}
+.hero .big{position:absolute;right:-120px;top:-80px;font-size:900px;line-height:1;color:rgba(232,0,29,.10);pointer-events:none}
+.hero-in{position:relative;max-width:860px;display:flex;flex-direction:column;gap:28px}
+.hero .loc{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:8px;color:var(--gold)}
+.hero h1{font-size:clamp(48px,6.7vw,96px);line-height:1.15}
+.hero p{font-size:clamp(18px,1.7vw,24px);line-height:1.7;color:var(--cream);max-width:700px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.b-red{background:var(--red);color:#fff;font-size:20px;font-weight:700;padding:16px 40px;border-radius:40px}
+.b-red:hover{background:#c4001a}
+.b-line{border:2px solid var(--gold);color:var(--gold);font-size:20px;font-weight:700;padding:14px 40px;border-radius:40px}
+.b-line:hover{background:var(--gold);color:var(--ink)}
+.stats{position:relative;margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(201,168,76,.35)}
+.stat{padding:40px 0 40px 40px;border-left:1px solid rgba(201,168,76,.35)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat .num{font-size:clamp(40px,5vw,72px)}
+.stat .num span{font-size:.5em}
+.stat div:last-child{font-size:19px;color:var(--gold);margin-top:6px}
+
+/* 區塊 */
+section{padding-top:104px;padding-bottom:104px}
+section h2{font-size:clamp(34px,3.6vw,52px);line-height:1.25;margin-top:12px}
+.head{margin-bottom:48px}
+.vision{background:var(--ink);color:var(--paper);border-radius:24px;padding:48px 56px}
+.vision small{display:block;font-size:16px;letter-spacing:6px;color:var(--gold);font-weight:700;margin-bottom:16px}
+.vision p{font-size:clamp(26px,3vw,44px);line-height:1.35}
+.mission{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);margin-top:48px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.mcard small{font-size:14px;letter-spacing:4px;color:var(--red);font-weight:700}
+.mcard p{font-size:clamp(26px,2.5vw,36px)}
+.mcard.red{background:var(--red);color:#fff}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--gold)}
+
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:200px;display:flex;flex-direction:column;gap:16px}
+.ch b{font-size:56px;color:var(--red);line-height:1}
+.ch span{font-size:18px;color:var(--soft)}
+.note{display:flex;align-items:center;gap:16px;margin-top:32px;font-size:19px;color:var(--soft);flex-wrap:wrap}
+.tag{background:var(--ink);color:var(--gold);font-size:15px;font-weight:700;letter-spacing:3px;padding:6px 16px;border-radius:20px}
+
+.dark{background:var(--ink);color:var(--paper)}
+.miles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mile{border:1px solid rgba(201,168,76,.45);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:28px}
+.mile.red{background:var(--red);border-color:var(--red)}
+.mile h3{font-family:'Oswald',sans-serif;font-size:32px;color:var(--gold)}
+.mile.red h3{color:#fff}
+.mile .num{font-size:clamp(36px,3.4vw,48px)}
+.mile small{display:block;font-size:17px;color:var(--cream);margin-top:8px;font-family:'Noto Sans TC',sans-serif;font-weight:400}
+.mile.red small{color:#FFE3E6}
+.mile .row{display:flex;flex-direction:column;gap:18px}
+
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:200px;display:flex;flex-direction:column;gap:12px}
+.tool small{font-size:14px;letter-spacing:4px;color:var(--red);font-weight:700}
+.tool b{font-size:28px}
+.tool p{font-size:17px;color:var(--soft)}
+a.tool.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+a.tool.on small{color:var(--gold)}
+a.tool.on p{color:var(--cream)}
+a.tool.on:hover{transform:translateY(-3px)}
+.tool .soon{margin-top:auto;font-size:14px;color:#8a8576}
+
+.join{background:var(--red);color:#fff;padding-top:80px;padding-bottom:80px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.join h2{font-size:clamp(30px,3.4vw,48px);margin:0 0 12px}
+.join p{font-size:22px;color:#FFE3E6}
+.b-dark{background:var(--ink);color:#fff;font-size:22px;font-weight:700;padding:18px 48px;border-radius:44px;white-space:nowrap}
+
+footer{background:var(--ink);color:#B9B3A3;padding-top:56px;padding-bottom:56px;display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+footer b{display:block;font-size:26px;color:var(--gold);margin-bottom:10px}
+footer nav{display:flex;gap:32px;font-size:16px;flex-wrap:wrap}
+footer nav a:hover{color:#fff}
+
+@media(max-width:900px){
+  .nav{height:72px}
+  .menu a:not(.btn-member){display:none}
+  .hero{padding-top:64px}
+  .hero .big{font-size:520px;right:-80px}
+  .stats{margin-top:56px}
+  .stat{padding:28px 0 28px 16px}
+  .stat div:last-child{font-size:14px}
+  section{padding-top:72px;padding-bottom:72px}
+  .vision{padding:32px 28px}
+  .mission{grid-template-columns:1fr;gap:12px}
+  .arrow{transform:rotate(90deg);height:28px}
+  .chapters,.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .ch b{font-size:44px}
+  .miles{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="nav wrap">
+  <a class="brand" href="#top">
+    <div class="logo serif">聚</div>
+    <div><b class="serif">聚團隊</b><small>BNI NEW TAIPEI CITY WEST A</small></div>
+  </a>
+  <nav class="menu">
+    <a href="#about">關於我們</a>
+    <a href="#chapters">四個分會</a>
+    <a href="training.html">培訓與活動</a>
+    <a href="#tools">案例與簡報</a>
+    <a class="btn-member" href="members.html">成員介紹</a>
+  </nav>
+</header>
+
+<main id="top">
+<div class="hero wrap">
+  <div class="big serif">聚</div>
+  <div class="hero-in">
+    <div class="loc">板橋　土城　三峽</div>
+    <h1 class="serif">萬商齊聚<br>共創新局</h1>
+    <p>BNI 新北市西A區（聚團隊）。四個運作中的分會，一起把地基打深。</p>
+    <div class="cta">
+      <a class="b-red" href="#about">認識聚團隊</a>
+      <a class="b-line" href="training.html">看培訓與活動</a>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">1,200</div><div>2028 年區域人數</div></div>
+    <div class="stat"><div class="num">24</div><div>2028 年分會數</div></div>
+    <div class="stat"><div class="num">60+<span>億</span></div><div>2028 年引薦價值</div></div>
+  </div>
+</div>
+
+<section id="about" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">VISION · MISSION</div><h2 class="serif">我們為什麼存在</h2></div>
+  <div class="vision"><small>願景　VISION</small><p class="serif">打造可複製、可傳承、可長期運作的商務系統</p></div>
+  <div class="mission">
+    <div class="mcard"><small>使命　MISSION</small><p class="serif">以當責為底</p></div>
+    <div class="arrow">→</div>
+    <div class="mcard"><small>&nbsp;</small><p class="serif">連結為橋</p></div>
+    <div class="arrow">→</div>
+    <div class="mcard red"><small>&nbsp;</small><p class="serif">成效為目的</p></div>
+  </div>
+</section>
+
+<section id="chapters" class="wrap" style="padding-top:0">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">CHAPTERS</div><h2 class="serif">四個分會，一個區域</h2></div>
+  <div class="chapters">
+    <div class="ch"><b class="serif">聚財</b><span>區域的標竿分會</span></div>
+    <div class="ch"><b class="serif">聚大</b></div>
+    <div class="ch"><b class="serif">聚富</b></div>
+    <div class="ch"><b class="serif">聚道</b><span>年輕、有活力的新興標竿</span></div>
+  </div>
+  <div class="note"><span class="tag">籌備中</span><span>聚盛 2027/1/7 首場例會　聚美好 籌備中</span></div>
+</section>
+
+<section class="dark wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--gold)">MILESTONES</div><h2 class="serif">三個里程碑，走向 3,000 人</h2></div>
+  <div class="miles">
+    <div class="mile"><h3>2028</h3><div class="row"><div class="num">1,200<small>人</small></div><div class="num">24<small>個分會</small></div><div class="num">60+ 億<small>引薦價值</small></div></div></div>
+    <div class="mile"><h3>2032</h3><div class="row"><div class="num">2,000<small>人</small></div><div class="num">36<small>個分會</small></div><div class="num">100+ 億<small>引薦價值</small></div></div></div>
+    <div class="mile red"><h3>2035</h3><div class="row"><div class="num">3,000<small>人</small></div><div class="num">50<small>個分會</small></div><div class="num">200+ 億<small>引薦價值</small></div></div></div>
+  </div>
+</section>
+
+<section id="tools" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">RESOURCES</div><h2 class="serif">夥伴的工具箱</h2></div>
+  <div class="tools">
+    <a class="tool on" href="training.html"><small>TRAINING</small><b>培訓公告</b><p>報名、行事曆、延期申請</p></a>
+    <div class="tool"><small>CASES</small><b>成功案例</b><p>夥伴怎麼把引薦變成生意</p><span class="soon">即將上線</span></div>
+    <div class="tool"><small>SLIDES</small><b>簡報與資料</b><p>區域簡報、培訓講義</p><span class="soon">即將上線</span></div>
+    <div class="tool"><small>VIDEOS</small><b>影片</b><p>說明會、分享、活動花絮</p><span class="soon">即將上線</span></div>
+  </div>
+</section>
+
+<div class="join wrap">
+  <div><h2 class="serif">想了解怎麼加入聚團隊？</h2><p>歡迎來參加說明會，來賓請洽邀約人。</p></div>
+  <a class="b-dark" href="founding.html">看籌備分會進度</a>
+</div>
+</main>
+
+<footer class="wrap">
+  <div><b class="serif">聚團隊</b>BNI 新北市西A區　板橋・土城・三峽</div>
+  <nav><a href="#about">關於我們</a><a href="#chapters">四個分會</a><a href="training.html">培訓與活動</a><a href="members.html">成員介紹</a></nav>
+</footer>
+
+</body>
+</html>
