@@ -1,0 +1,80 @@
+/* ===== BNI 新北市西A區｜聚團隊 共用樣式（新版）=====
+   所有頁面最後載入此檔；顏色、字體、導覽列、頁首、頁尾集中在這裡。 */
+:root{
+  --ink:#0D0D14; --paper:#FAF8F4; --card:#FFFFFF; --line:#E6E1D6;
+  --soft:#4A4A55; --muted:#6B6B76;
+  --red:#E8001D; --red-text:#C70018;
+  --gold:#C9A84C; --gold-text:#8A6D1F; --gold-light:#E8C96A; --gold-dim:rgba(201,168,76,.18);
+  --green:#1E7A4C; --yellow:#9A6B00; --gray:#8A8A96;
+  --cream:#D8D2C2; --blue:#2F6DB5; --orange:#B86E00; --double-gold:#B8860B; --gold-border:rgba(201,168,76,.45); --border-gold:rgba(201,168,76,.45);
+
+  /* 舊頁面使用的變數名稱，統一對應到新色票 */
+  --bg:var(--paper); --surface:var(--card); --surface2:#F3F0E8;
+  --dark:var(--paper); --dark2:var(--card); --dark3:#F3F0E8;
+  --text:var(--ink); --text-dim:var(--muted);
+  --border:var(--line);
+  --green-bg:rgba(30,122,76,.10); --yellow-bg:rgba(154,107,0,.10); --red-bg:rgba(232,0,29,.08); --gray-bg:rgba(13,13,20,.06);
+  --shadow:0 4px 20px rgba(13,13,20,.08);
+}
+html,body{background:var(--paper)}
+body{color:var(--ink);font-family:'Noto Sans TC',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+
+/* ---------- 導覽列 ---------- */
+.sn{background:var(--ink);color:#FAF8F4;position:sticky;top:0;z-index:100;font-family:'Noto Sans TC',sans-serif}
+.sn-in{max-width:1200px;margin:0 auto;height:72px;padding:0 clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:16px}
+.sn-brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#FAF8F4;min-width:0}
+.sn-logo{width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif TC',serif;font-weight:900;font-size:23px;flex-shrink:0}
+.sn-brand b{display:block;font-family:'Noto Serif TC',serif;font-weight:900;font-size:19px;line-height:1.15;white-space:nowrap}
+.sn-brand small{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold)}
+.sn-menu{display:flex;align-items:center;gap:6px;font-size:16px}
+.sn-menu a,.sn-more>button{color:var(--cream);text-decoration:none;padding:8px 14px;border-radius:8px;font:inherit;background:none;border:0;cursor:pointer;white-space:nowrap}
+.sn-menu a:hover,.sn-more>button:hover{color:#fff;background:rgba(255,255,255,.08)}
+.sn-menu a.on{color:#fff;box-shadow:inset 0 -2px 0 var(--red)}
+.sn-more{position:relative}
+.sn-drop{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:var(--ink);border-radius:12px;padding:8px;min-width:190px;box-shadow:0 12px 32px rgba(13,13,20,.25)}
+.sn-more.open .sn-drop{display:block}
+.sn-drop a{display:block;color:var(--ink);padding:10px 14px}
+.sn-drop a:hover{background:var(--paper);color:var(--ink)}
+.sn-cta{border:2px solid var(--gold);color:var(--gold)!important;font-weight:700;border-radius:30px!important;padding:6px 18px!important;margin-left:8px}
+.sn-cta:hover{background:var(--gold)!important;color:var(--ink)!important}
+.sn-burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;padding:6px 10px}
+@media(max-width:900px){
+  .sn-in{height:64px}
+  .sn-burger{display:block}
+  .sn-menu{display:none;position:absolute;left:0;right:0;top:64px;background:var(--ink);flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;border-top:1px solid rgba(255,255,255,.1)}
+  .sn.open .sn-menu{display:flex}
+  .sn-menu a,.sn-more>button{padding:14px 10px;text-align:left;width:100%;border-radius:0;border-bottom:1px solid rgba(255,255,255,.07)}
+  .sn-more>button{display:none}
+  .sn-drop{display:block;position:static;background:none;box-shadow:none;padding:0;min-width:0}
+  .sn-drop a{color:var(--cream);padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.07)}
+  .sn-cta{margin:12px 0 0;text-align:center!important;border-bottom:2px solid var(--gold)!important}
+}
+
+/* ---------- 頁首（沿用各頁既有的 .header 標記）---------- */
+.header{background:var(--ink)!important;color:#fff;padding:clamp(28px,5vw,56px) clamp(16px,6.7vw,96px) clamp(24px,4vw,44px)!important;border-bottom:3px solid var(--red)!important;position:relative;overflow:hidden;text-align:left!important}
+.header::before{display:none!important}
+.header::after{content:'聚'!important;position:absolute;right:-10px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;font-family:'Noto Serif TC',serif;font-weight:900;font-size:clamp(160px,22vw,300px)!important;line-height:1;color:rgba(232,0,29,.10)!important;letter-spacing:0!important;pointer-events:none}
+.header>*{position:relative;max-width:1200px}
+.header-eyebrow{font-family:'Oswald',sans-serif!important;font-size:13px!important;letter-spacing:6px!important;color:var(--gold)!important;margin-bottom:10px!important}
+.header-title,.header h1,h1.header-title{font-family:'Noto Serif TC',serif!important;font-weight:900!important;font-size:clamp(30px,4.4vw,56px)!important;line-height:1.2!important;color:#fff!important;margin-bottom:8px!important}
+.header-title em,.header h1 em{color:var(--gold)!important;font-style:normal}
+.header-sub{font-size:clamp(15px,1.4vw,18px)!important;color:var(--cream)!important;letter-spacing:1px!important}
+
+/* ---------- 頁尾 ---------- */
+.footer,.sf{background:var(--ink)!important;color:#B9B3A3!important;text-align:center;padding:32px 16px!important;font-size:14px!important;letter-spacing:2px!important;border-top:0!important;margin-top:48px}
+.sf b{display:block;font-family:'Noto Serif TC',serif;font-size:20px;color:var(--gold);margin-bottom:6px;letter-spacing:2px}
+
+/* ---------- 通用：表單與卡片在淺色底下的外觀 ---------- */
+input,select,textarea{font-family:inherit}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=password],input[type=date],select,textarea{background:#fff;color:var(--ink);border:1px solid #CFC9BA}
+input::placeholder,textarea::placeholder{color:#8A8A96}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--red);outline-offset:1px;border-color:var(--red)}
+table{color:var(--ink)}
+
+/* ---------- DnA 內部頁的次選單（保留原有 .nav-bar 標記，改成淺色分頁列）---------- */
+.nav-bar{background:#fff!important;border-bottom:1px solid var(--line)!important;position:sticky!important;top:72px!important;z-index:50!important;padding:10px clamp(16px,4vw,40px)!important}
+.nav-btn{background:transparent!important;color:var(--soft)!important;border:1px solid var(--line)!important;font-weight:700}
+.nav-btn:hover{border-color:var(--red)!important;color:var(--red-text)!important}
+.nav-btn.active{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+@media(max-width:900px){.nav-bar{top:64px!important}}

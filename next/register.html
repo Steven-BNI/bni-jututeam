@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6R66G555ZY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-6R66G555ZY");
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>培訓報名 | BNI 聚團隊</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --gold-dim: rgba(201,168,76,0.15);
+      --dark: #0D0D0D;
+      --dark2: #161616;
+      --dark3: #1F1F1F;
+      --border: rgba(201,168,76,0.25);
+      --text: #E8E8E0;
+      --text-dim: #888;
+      --red: #E05252;
+      --green: #52C07A;
+      --radius: 12px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Noto Sans TC', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── 背景裝飾 ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 40% at 80% 10%, rgba(201,168,76,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 50% at 20% 90%, rgba(201,168,76,0.05) 0%, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    /* ── 頂部 Header ── */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color:var(--gold-text);
+      text-decoration: none;
+      font-size: 17px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+    .back-btn:hover { opacity: 0.7; }
+    .back-btn svg { width: 16px; height: 16px; }
+
+    .page-logo {
+      margin-left: auto;
+      font-family: 'DM Serif Display', serif;
+      font-size: 17px;
+      color:var(--gold-text);
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    /* ── 培訓資訊卡 ── */
+    .training-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .training-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold), var(--gold-light));
+    }
+    .training-tag {
+      display: inline-block;
+      background: var(--gold-dim);
+      color:var(--gold-text);
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 3px 10px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+    }
+    .training-name {
+      font-size: 20px;
+      font-weight: 700;
+      color:var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .training-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .training-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 17px;
+      color: var(--text-dim);
+    }
+    .training-meta-item svg { width: 14px; height: 14px; color:var(--gold-text); flex-shrink: 0; }
+
+    /* ── 進度步驟 ── */
+    .steps {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 32px;
+    }
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-dim);
+      background: var(--dark2);
+      transition: all 0.3s;
+    }
+    .step.active .step-circle {
+      border-color: var(--gold);
+      color:var(--gold-text);
+      background: var(--gold-dim);
+      box-shadow: 0 0 12px rgba(201,168,76,0.3);
+    }
+    .step.done .step-circle {
+      border-color: var(--green);
+      background: rgba(82,192,122,0.15);
+      color: var(--green);
+    }
+    .step-label {
+      font-size: 17px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+    .step.active .step-label { color:var(--gold-text); }
+    .step.done .step-label { color: var(--green); }
+    .step-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+      max-width: 60px;
+      margin-bottom: 18px;
+    }
+    .step-line.done { background: var(--green); }
+
+    /* ── 區塊 ── */
+    .section {
+      display: none;
+      animation: fadeUp 0.35s ease;
+    }
+    .section.active { display: block; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── 身份選擇 ── */
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color:var(--ink);
+    }
+    .section-title span {
+      color:var(--gold-text);
+    }
+
+    .identity-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .identity-card {
+      background: var(--dark2);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .identity-card:hover {
+      border-color: rgba(201,168,76,0.5);
+      background: var(--dark3);
+    }
+    .identity-card.selected {
+      border-color: var(--gold);
+      background: var(--gold-dim);
+    }
+    .identity-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: var(--dark3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .identity-card.selected .identity-icon {
+      background: rgba(201,168,76,0.2);
+    }
+    .identity-info { flex: 1; }
+    .identity-label {
+      font-size: 17px;
+      font-weight: 700;
+      color:var(--ink);
+      margin-bottom: 3px;
+    }
+    .identity-desc {
+      font-size: 16px;
+      color: var(--text-dim);
+    }
+    .identity-price {
+      font-size: 18px;
+      font-weight: 900;
+      color:var(--gold-text);
+      white-space: nowrap;
+    }
+    .identity-price.free { color: var(--green); font-size: 17px; }
+
+    /* ── 表單 ── */
+    .form-group {
+      margin-bottom: 18px;
+    }
+    .form-label {
+      display: block;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+    .form-label .required {
+      color: var(--red);
+      margin-left: 3px;
+    }
+    .form-input {
+      width: 100%;
+      background: var(--dark2);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 17px;
+      color: var(--text);
+      font-family: 'Noto Sans TC', sans-serif;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      -webkit-appearance: none;
+    }
+    .form-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
+    }
+    .form-input::placeholder { color:var(--muted); }
+    select.form-input {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+      cursor: pointer;
+    }
+    select.form-input option { background: var(--dark2); }
+
+    /* ── 費用摘要 ── */
+    .fee-summary {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      padding: 6px 0;
+    }
+    .fee-row-label { color: var(--text-dim); }
+    .fee-row-value { font-weight: 500; color: var(--text); }
+    .fee-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 10px 0;
+    }
+    .fee-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .fee-total-amount {
+      font-size: 24px;
+      font-weight: 900;
+      color:var(--gold-text);
+    }
+    .fee-total-amount.free { color: var(--green); font-size: 18px; }
+
+    /* ── 按鈕 ── */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.05em;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.25);
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 28px rgba(201,168,76,0.35);
+    }
+    .btn-primary:active { transform: translateY(0); }
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: transparent;
+      color: var(--text-dim);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 16px;
+      font-weight: 500;
+      font-family: 'Noto Sans TC', sans-serif;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-top: 10px;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold);
+      color:var(--gold-text);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 24px;
+    }
+
+    /* ── 警告提示 ── */
+    .notice {
+      background: rgba(224,82,82,0.08);
+      border: 1px solid rgba(224,82,82,0.3);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 17px;
+      color: #f08080;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .notice-gold {
+      background: var(--gold-dim);
+      border: 1px solid var(--border);
+      color:var(--gold-text);
+    }
+
+    /* ── 確認頁 ── */
+    .confirm-rows {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .confirm-row {
+      display: flex;
+      padding: 13px 16px;
+      border-bottom:1px solid rgba(13,13,20,0.12);
+    }
+    .confirm-row:last-child { border-bottom: none; }
+    .confirm-row-key {
+      width: 90px;
+      flex-shrink: 0;
+      font-size: 17px;
+      color: var(--text-dim);
+    }
+    .confirm-row-val {
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-all;
+    }
+    .confirm-row-val.highlight { color:var(--gold-text); font-weight: 700; }
+
+    /* ── 付款方式選擇 ── */
+    .pay-method-wrap { margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
+    .pay-method-card {
+      background: var(--surface2); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 14px 16px;
+      display: flex; align-items: center; gap: 12px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .pay-method-card:hover { border-color: var(--gold-border); }
+    .pay-method-card.selected { border-color: var(--gold); background: var(--gold-dim); }
+    .pay-method-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+    .pay-method-card.selected .pay-method-radio { border-color: var(--gold); background: var(--gold); }
+    .pay-method-radio::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #000; display: none; }
+    .pay-method-card.selected .pay-method-radio::after { display: block; }
+    .pay-method-label { font-size: 15px; font-weight: 700; color: var(--text); }
+    .pay-method-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* ATM 轉帳說明 */
+    .atm-box { background: rgba(201,168,76,0.06); border: 1.5px solid rgba(201,168,76,0.3); border-radius: 12px; padding: 16px; margin-top: 12px; display: none; }
+    .atm-box.show { display: block; }
+    .atm-title { font-size: 12px; letter-spacing: 2px; color:var(--gold-text); font-weight: 700; margin-bottom: 12px; font-family: 'Oswald', sans-serif; }
+    .atm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom:1px solid rgba(13,13,20,0.12); font-size: 14px; }
+    .atm-row:last-of-type { border-bottom: none; }
+    .atm-key { color: var(--muted); }
+    .atm-val { font-weight: 700; color: var(--text); font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
+    .atm-note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.7; }
+    .atm-input-wrap { margin-top: 14px; }
+    .atm-input-label { font-size: 13px; color: var(--text); font-weight: 700; margin-bottom: 8px; }
+    .atm-input { width: 100%; padding: 12px 14px; background: var(--surface); border: 1.5px solid var(--border); border-radius: 8px; color: var(--text); font-size: 18px; font-weight: 700; letter-spacing: 4px; outline: none; text-align: center; font-family: 'Oswald', sans-serif; transition: border-color 0.2s; }
+    .atm-input:focus { border-color: var(--gold); }
+    .atm-input::placeholder { letter-spacing: 2px; font-size: 14px; color: var(--muted); font-weight: 400; }
+
+    /* ── 付款中 Loading ── */
+    .loading-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 40vh;
+      gap: 20px;
+      text-align: center;
+    }
+    .loading-section.active { display: flex; }
+    .spinner {
+      width: 48px; height: 48px;
+      border: 3px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .loading-text {
+      font-size: 16px;
+      color: var(--text-dim);
+    }
+
+    /* ── 成功頁 ── */
+    .success-section {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 32px 0;
+      gap: 16px;
+    }
+    .success-section.active { display: flex; }
+    .success-icon {
+      width: 72px; height: 72px;
+      background: rgba(82,192,122,0.15);
+      border: 2px solid var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    .success-title {
+      font-size: 22px;
+      font-weight: 700;
+      color:var(--ink);
+    }
+    .success-desc {
+      font-size: 16px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    /* 隱藏的統一金流表單 */
+
+    /* Error state */
+    .form-input.error { border-color: var(--red); }
+    .form-error {
+      font-size: 16px;
+      color: var(--red);
+      margin-top: 5px;
+    }
+
+    /* ── 免責 footer ── */
+    .page-footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 16px;
+      color:var(--muted);
+      line-height: 1.8;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- 頂部 -->
+  <div class="top-bar">
+    <a href="training.html" class="back-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+      返回培訓公告
+    </a>
+    <span class="page-logo">BNI 聚團隊</span>
+  </div>
+
+  <!-- 培訓資訊（由 JS 動態填入） -->
+  <div class="training-card" id="training-info-card">
+    <div class="training-tag">培訓活動</div>
+    <div class="training-name" id="display-training-name">載入中...</div>
+    <div class="training-meta">
+      <div class="training-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        <span id="display-training-date">—</span>
+      </div>
+      <div class="training-meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span id="display-training-location">—</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 步驟指示器 -->
+  <div class="steps" id="steps-bar">
+    <div class="step active" id="step-1">
+      <div class="step-circle">1</div>
+      <div class="step-label">選身份</div>
+    </div>
+    <div class="step-line" id="line-1-2"></div>
+    <div class="step" id="step-2">
+      <div class="step-circle">2</div>
+      <div class="step-label">填資料</div>
+    </div>
+    <div class="step-line" id="line-2-3"></div>
+    <div class="step" id="step-3">
+      <div class="step-circle">3</div>
+      <div class="step-label">確認付款</div>
+    </div>
+  </div>
+
+  <!-- ══ Section 1：選擇身份 ══ -->
+  <div class="section active" id="section-identity">
+    <div class="section-title">選擇您的 <span>報名身份</span></div>
+
+    <div class="identity-cards" id="identity-cards">
+      <!-- 一般學員 -->
+      <div class="identity-card" data-identity="general" onclick="selectIdentity(this)">
+        <div class="identity-icon">👤</div>
+        <div class="identity-info">
+          <div class="identity-label">個人報名</div>
+          <div class="identity-desc">聚團隊夥伴</div>
+        </div>
+        <div class="identity-price" id="price-general">NT$ —</div>
+      </div>
+
+      <!-- 特殊身份 展開卡片 -->
+      <div class="identity-card" id="special-toggle" onclick="toggleSpecialPanel()">
+        <div class="identity-icon">⭐</div>
+        <div class="identity-info">
+          <div class="identity-label">統籌或講師</div>
+          <div class="identity-desc">認證導師・統籌・講師・金質獎章得主・區域培訓大使</div>
+        </div>
+        <div class="identity-price" id="special-arrow">▾</div>
+      </div>
+
+      <!-- 特殊身份展開面板 -->
+      <div id="special-panel" style="display:none; flex-direction:column; gap:12px; padding-left:8px; border-left:2px solid var(--border); margin-left:12px;">
+
+        <!-- 認證導師（僅初階/進階MSP顯示） -->
+        <div class="identity-card" data-identity="mentor" id="mentor-card" style="display:none" onclick="selectIdentity(this)">
+          <div class="identity-icon">🎓</div>
+          <div class="identity-info">
+            <div class="identity-label">認證導師</div>
+            <div class="identity-desc">限持有認證導師資格者選擇（分會職務身份）</div>
+          </div>
+          <div class="identity-price" id="price-mentor">NT$ —</div>
+        </div>
+
+        <!-- 統籌（依培訓類型固定名單） -->
+        <div class="identity-card" data-identity="staff" id="staff-card" style="display:none" onclick="selectIdentity(this)">
+          <div class="identity-icon">🧩</div>
+          <div class="identity-info">
+            <div class="identity-label">統籌</div>
+            <div class="identity-desc" id="staff-desc">限本場總統籌選擇</div>
+          </div>
+          <div class="identity-price free">免費</div>
+        </div>
+
+        <!-- 講師（依培訓類型固定名單） -->
+        <div class="identity-card" data-identity="lecturer" id="lecturer-card" style="display:none" onclick="selectIdentity(this)">
+          <div class="identity-icon">🎤</div>
+          <div class="identity-info">
+            <div class="identity-label">講師</div>
+            <div class="identity-desc" id="lecturer-desc">限本場講師選擇</div>
+          </div>
+          <div class="identity-price free">免費</div>
+        </div>
+
+        <!-- 金質獎章得主（僅MSP顯示） -->
+        <div class="identity-card" data-identity="gold" id="gold-card" style="display:none" onclick="selectIdentity(this)">
+          <div class="identity-icon">🥇</div>
+          <div class="identity-info">
+            <div class="identity-label">金質獎章得主</div>
+            <div class="identity-desc">限金質獎章榮耀牆名單內姓名選擇，將於下一步核對</div>
+          </div>
+          <div class="identity-price free">免費</div>
+        </div>
+
+        <!-- 區域培訓大使 -->
+        <div class="identity-card" data-identity="ambassador" id="ambassador-card" onclick="selectIdentity(this)">
+          <div class="identity-icon">🌟</div>
+          <div class="identity-info">
+            <div class="identity-label">區域培訓大使</div>
+            <div class="identity-desc">限區域培訓大使本人選擇，將於下一步核對姓名</div>
+          </div>
+          <div class="identity-price free">免費</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-to-form" onclick="goToForm()" disabled>繼續 →</button>
+    </div>
+  </div>
+
+  <!-- ══ Section 2：填寫資料 ══ -->
+  <div class="section" id="section-form">
+    <div class="section-title">填寫 <span>報名資料</span></div>
+
+    <div class="form-group">
+      <label class="form-label">姓名<span class="required">*</span></label>
+      <input type="text" class="form-input" id="input-name" placeholder="請輸入真實姓名" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">分會名稱<span class="required">*</span></label>
+      <select class="form-input" id="input-chapter" style="cursor:pointer">
+        <option value="">請選擇分會</option>
+        <option value="聚財分會">聚財分會</option>
+        <option value="聚大分會">聚大分會</option>
+        <option value="聚富分會">聚富分會</option>
+        <option value="聚道分會">聚道分會</option>
+        <option value="聚美好分會">聚美好分會</option>
+        <option value="聚盛分會">聚盛分會</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">電話<span class="required">*</span></label>
+      <input type="tel" class="form-input" id="input-phone" placeholder="09xxxxxxxx" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email<span class="required">*</span></label>
+      <input type="email" class="form-input" id="input-email" placeholder="yourname@example.com" />
+    </div>
+
+    <div class="form-group" id="meal-group" style="display:none">
+      <label class="form-label">餐點葷素<span class="required">*</span></label>
+      <select class="form-input" id="input-meal" style="cursor:pointer">
+        <option value="">請選擇餐點</option>
+        <option value="葷">葷食</option>
+        <option value="素">素食</option>
+      </select>
+    </div>
+
+    <!-- 費用摘要 -->
+    <div class="fee-summary">
+      <div class="fee-row">
+        <span class="fee-row-label">培訓活動</span>
+        <span class="fee-row-value" id="summary-training-name">—</span>
+      </div>
+      <div class="fee-row">
+        <span class="fee-row-label">報名身份</span>
+        <span class="fee-row-value" id="summary-identity">—</span>
+      </div>
+      <div class="fee-divider"></div>
+      <div class="fee-total">
+        <span>應付金額</span>
+        <span class="fee-total-amount" id="summary-fee">—</span>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" onclick="goToConfirm()">下一步：確認資料 →</button>
+      <button class="btn-secondary" onclick="goBack(1)">← 返回選擇身份</button>
+    </div>
+  </div>
+
+  <!-- ══ Section 3：確認 ══ -->
+  <div class="section" id="section-confirm">
+    <div class="section-title">確認 <span>報名資訊</span></div>
+
+    <div class="confirm-rows" id="confirm-rows">
+      <!-- 動態填入 -->
+    </div>
+
+    <div id="pay-method-section" style="display:none">
+      <div class="section-title" style="margin-top:20px">選擇 <span>付款方式</span></div>
+      <div class="pay-method-wrap">
+        <div class="pay-method-card selected" id="pm-card" onclick="selectPayMethod('card')">
+          <div class="pay-method-radio"></div>
+          <div>
+            <div class="pay-method-label">💳 信用卡 ／ 電子支付</div>
+            <div class="pay-method-desc">Visa、MasterCard、Apple Pay、Google Pay、Samsung Pay</div>
+          </div>
+        </div>
+        <div class="pay-method-card" id="pm-atm" onclick="selectPayMethod('atm')">
+          <div class="pay-method-radio"></div>
+          <div>
+            <div class="pay-method-label">🏦 ATM 轉帳</div>
+            <div class="pay-method-desc">國泰世華銀行，轉帳後請填入末五碼</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATM 資訊 -->
+      <div class="atm-box" id="atm-box">
+        <div class="atm-title">ATM 轉帳資訊</div>
+        <div class="atm-row"><span class="atm-key">銀行</span><span class="atm-val">國泰世華（013）</span></div>
+        <div class="atm-row"><span class="atm-key">帳號</span><span class="atm-val">265-03-500266-2</span></div>
+        <div class="atm-row"><span class="atm-key">戶名</span><span class="atm-val">佳訊達國際開發有限公司</span></div>
+        <div class="atm-note">⚠️ 請確認轉帳完成後，填入轉帳末五碼供核對。</div>
+        <div style="margin-top:10px; padding:12px 14px; background:rgba(230,160,48,0.1); border:1.5px solid #E6A030; border-radius:8px; font-size:13px; color:var(--yellow); line-height:1.7;">
+          ⏰ <strong>請於 <span id="atm-deadline-text">--</span> 前完成轉帳。</strong>逾期系統將自動取消此筆報名、釋放名額，屆時需要重新報名（無法沿用原本的報名資料）。
+        </div>
+        <div class="atm-input-wrap">
+          <div class="atm-input-label">請輸入轉帳末五碼 <span style="color:var(--red)">*</span></div>
+          <input class="atm-input" type="tel" id="atm-last5" maxlength="5" placeholder="例：12345" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+        </div>
+      </div>
+    </div>
+
+    <div class="notice notice-gold" id="payment-notice">
+      <!-- 動態填入 -->
+    </div>
+
+    <div class="policy-box" style="background:var(--surface2, #1a1a26); border:1.5px solid var(--border); border-radius:12px; padding:16px 18px; margin:16px 0; font-size:13px; color:var(--muted); line-height:1.8;">
+      <div style="font-weight:700; color:var(--text, #fff); margin-bottom:8px; font-size:14px;">📌 延期說明</div>
+      <div>・若因報名人數不足而取消開班，該場次費用恕不退款，惟可轉移至個人任一場次使用（限相同費用之培訓）。</div>
+      <div>・個人如需延期，請於培訓前兩天（最後報名日）前提出申請，逾期恕不受理；延期僅限一次，且僅能延至費用相同之其他場次，不補繳、不退還差額。</div>
+      <div>・如需申請延期，請至培訓公告頁面該場次旁點擊「申請延期」連結填寫。</div>
+      <label style="display:flex; align-items:flex-start; gap:8px; margin-top:12px; cursor:pointer; color:var(--text, #fff); font-size:13px;">
+        <input type="checkbox" id="agree-policy" style="margin-top:3px; flex-shrink:0;">
+        <span>我已閱讀並同意上述延期規則</span>
+      </label>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-primary" id="btn-submit" onclick="submitRegistration()">確認送出並前往付款 →</button>
+      <button class="btn-secondary" onclick="goBack(2)">← 返回修改資料</button>
+    </div>
+  </div>
+
+  <!-- ══ Loading ══ -->
+  <div class="loading-section" id="section-loading">
+    <div class="spinner"></div>
+    <div class="loading-text">正在處理報名資料，請稍候…</div>
+  </div>
+
+  <!-- ══ 成功頁（免費身份用） ══ -->
+  <div class="success-section" id="section-success">
+    <div class="success-icon">✓</div>
+    <div class="success-title">報名成功！</div>
+    <div class="success-desc" id="success-desc">
+      您的報名已完成，我們將盡快與您聯繫確認。
+    </div>
+    <button class="btn-primary" style="max-width:260px;margin-top:8px" onclick="location.href='training.html'">返回培訓公告</button>
+  </div>
+
+
+
+  <div class="page-footer">
+    BNI 聚團隊 · 新北市西區 A 區<br>
+    如有問題請聯繫您的分會聯絡人
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     JavaScript
+══════════════════════════════════════ -->
+<script>
+// ═══════════════════════════════════════
+// 設定區（管理員請修改此區）
+// ═══════════════════════════════════════
+const CONFIG = {
+  // Google Apps Script Web App URL（部署後貼入）
+  GAS_URL: 'https://script.google.com/macros/s/AKfycbx4RlPROgjqOPWaI76XZ6Lh4kZIQMww5IeiDTIUM2y8VuBGf9OCPWoQHT4JNTl6OOWPYw/exec',
+
+
+
+  // 認證導師身份只在這些培訓類型顯示
+  MENTOR_TRAINING_KEYWORDS: ['初階MSP', '進階MSP', 'MSP'],
+  // 培訓類型判斷關鍵字
+  PRIMARY_MSP_KEYWORDS: ['初階MSP'],
+  ADVANCED_MSP_KEYWORDS: ['進階MSP'],
+  LTRT_TRAINING_KEYWORDS: ['LTRT'],
+
+  // 統籌／講師／導師／金質獎章／培訓大使名單已移到後台核對，網頁不再存放
+};
+
+
+// ═══════════════════════════════════════
+// 狀態
+// ═══════════════════════════════════════
+let state = {
+  training: null,   // 從 URL 參數讀取的培訓資料
+  identity: null,   // 'general' | 'mentor' | 'staff'
+  fee: 0,
+  formData: {},
+};
+
+// ═══════════════════════════════════════
+// 初始化：從 URL 參數讀取培訓資料
+// ═══════════════════════════════════════
+function init() {
+  const params = new URLSearchParams(location.search);
+
+  // 早鳥判斷
+  var _feeGeneral  = parseInt(params.get('fee')  || '0');
+  var _feeEarly    = parseInt(params.get('efee') || '0');
+  var _earlyDL     = params.get('edl') || '';
+  var _isEarly     = false;
+  var _feeActive   = _feeGeneral;
+  if (_feeEarly > 0 && _earlyDL) {
+    var _dp = _earlyDL.replace(/\//g,'-').split('-');
+    var _dlDate = new Date(parseInt(_dp[0]), parseInt(_dp[1])-1, parseInt(_dp[2]), 23, 59, 59);
+    if (new Date() <= _dlDate) { _isEarly = true; _feeActive = _feeEarly; }
+  }
+
+  state.payMethod = 'card'; state.atmLast5 = '';
+  state.training = {
+    date:        params.get('date')     || '日期待定',
+    name:        params.get('name')     || '培訓活動',
+    location:    params.get('loc')      || '地點待定',
+    timeSlot:    params.get('slot')     || '',
+    feeGeneral:  _feeGeneral,
+    feeEarly:    _feeEarly,
+    earlyDL:     _earlyDL,
+    isEarly:     _isEarly,
+    feeActive:   _feeActive,   // 實際收費（早鳥或原價）
+    feeMentor:   parseInt(params.get('mfee') || '0'),
+    type:        params.get('type')     || '',
+    rowIndex:    params.get('row')      || '',
+    needMeal:    params.get('meal')     === '1',
+  };
+
+  // 顯示/隱藏餐點葷素欄位
+  document.getElementById('meal-group').style.display = state.training.needMeal ? 'block' : 'none';
+
+  // 填入培訓資訊
+  document.getElementById('display-training-name').textContent = state.training.name;
+  var dateDisplay = state.training.date + (state.training.timeSlot ? '　' + state.training.timeSlot : '');
+  document.getElementById('display-training-date').textContent = dateDisplay;
+  document.getElementById('display-training-location').textContent = state.training.location;
+  // 費用顯示（含早鳥）
+  var priceEl = document.getElementById('price-general');
+  if (state.training.feeActive > 0) {
+    if (state.training.isEarly) {
+      priceEl.innerHTML = '<span style="color:var(--green);font-weight:700">NT$ ' + state.training.feeActive.toLocaleString() + '</span>'
+        + ' <span style="text-decoration:line-through;color:var(--muted);font-size:13px">NT$ ' + state.training.feeGeneral.toLocaleString() + '</span>'
+        + '<br><span style="font-size:12px;color:var(--green)">🐤 早鳥優惠，截止 ' + state.training.earlyDL + '</span>';
+    } else {
+      priceEl.textContent = 'NT$ ' + state.training.feeActive.toLocaleString();
+    }
+  } else {
+    priceEl.textContent = 'NT$ —';
+  }
+
+  // 判斷培訓類型（依名稱關鍵字）
+  const isPrimaryMSP  = CONFIG.PRIMARY_MSP_KEYWORDS.some(k => state.training.name.includes(k) || state.training.type.includes(k));
+  const isAdvancedMSP = CONFIG.ADVANCED_MSP_KEYWORDS.some(k => state.training.name.includes(k) || state.training.type.includes(k));
+  const isMSP  = isPrimaryMSP || isAdvancedMSP || CONFIG.MENTOR_TRAINING_KEYWORDS.some(k => state.training.name.includes(k) || state.training.type.includes(k));
+  const isLTRT = CONFIG.LTRT_TRAINING_KEYWORDS.some(k => state.training.name.includes(k) || state.training.type.includes(k));
+  state.training.isMSP = isMSP;
+  state.training.isLTRT = isLTRT;
+
+  // 決定本場對應的統籌/講師固定名單（無對應類型則為 null，卡片直接隱藏）
+  const trainingTypeKey = isPrimaryMSP ? 'primaryMSP' : (isAdvancedMSP ? 'advancedMSP' : (isLTRT ? 'ltrt' : null));
+  state.training.hasStaff      = !!trainingTypeKey;
+  state.training.hasLecturer   = (isPrimaryMSP || isAdvancedMSP);
+
+  // 認證導師：僅 MSP 顯示，優惠價（有效名單另於送出時核對）
+  if (isMSP && state.training.feeMentor > 0) {
+    document.getElementById('mentor-card').style.display = 'flex';
+    document.getElementById('price-mentor').textContent = `NT$ ${state.training.feeMentor.toLocaleString()}`;
+  }
+
+  // 統籌：僅本場有固定名單時顯示（免費，核對姓名+分會）
+  if (state.training.hasStaff) {
+    document.getElementById('staff-card').style.display = 'flex';
+    document.getElementById('staff-desc').textContent = '限本場總統籌選擇，將於下一步核對姓名';
+  }
+
+  // 講師：僅本場有固定名單時顯示（免費，核對姓名+分會）
+  if (state.training.hasLecturer) {
+    document.getElementById('lecturer-card').style.display = 'flex';
+    document.getElementById('lecturer-desc').textContent = '限本場講師選擇，將於下一步核對姓名';
+  }
+
+  // 金質獎章得主：僅 MSP 場次顯示（免費）
+  if (isMSP) {
+    document.getElementById('gold-card').style.display = 'flex';
+  }
+}
+
+// ═══════════════════════════════════════
+// 特殊身份展開面板
+// ═══════════════════════════════════════
+function toggleSpecialPanel() {
+  const panel = document.getElementById('special-panel');
+  const arrow = document.getElementById('special-arrow');
+  const isOpen = panel.style.display === 'flex';
+  panel.style.display = isOpen ? 'none' : 'flex';
+  arrow.textContent = isOpen ? '▾' : '▴';
+}
+
+// ═══════════════════════════════════════
+// 身份選擇
+// ═══════════════════════════════════════
+function selectIdentity(card) {
+  document.querySelectorAll('.identity-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  state.identity = card.dataset.identity;
+
+  switch (state.identity) {
+    case 'general':    state.fee = state.training.feeActive; break;
+    case 'mentor':     state.fee = state.training.feeMentor; break;  // 資格於下一步核對姓名+分會
+    case 'staff':      state.fee = 0; break;  // 資格於下一步核對姓名+分會
+    case 'lecturer':   state.fee = 0; break;  // 資格於下一步核對姓名+分會
+    case 'gold':       state.fee = 0; break;  // 資格於下一步核對姓名+分會
+    case 'ambassador': state.fee = 0; break;  // 資格於下一步核對姓名+分會
+  }
+
+  document.getElementById('btn-to-form').disabled = false;
+}
+
+function goToForm() {
+  if (!state.identity) return;
+
+  const identityLabel = { general:'個人報名', mentor:'認證導師', staff:'統籌', lecturer:'講師', gold:'金質獎章得主', ambassador:'區域培訓大使' }[state.identity];
+  const feeText = state.fee > 0 ? `NT$ ${state.fee.toLocaleString()}` : '免費';
+  document.getElementById('summary-identity').textContent = identityLabel;
+  const el = document.getElementById('summary-fee');
+  el.textContent = feeText;
+  el.className = state.fee === 0 ? 'fee-total-amount free' : 'fee-total-amount';
+
+  switchSection(2);
+}
+
+// ═══════════════════════════════════════
+// 表單驗證 → 進入確認頁
+// ═══════════════════════════════════════
+async function goToConfirm() {
+  const name    = document.getElementById('input-name').value.trim();
+  const chapter = document.getElementById('input-chapter').value.trim();
+  const phone   = document.getElementById('input-phone').value.trim();
+  const email   = document.getElementById('input-email').value.trim();
+  const meal    = state.training.needMeal ? document.getElementById('input-meal').value.trim() : '';
+
+  let valid = true;
+
+  // 簡易驗證
+  [
+    { id: 'input-name',    val: name,    rule: v => v.length >= 2 },
+    { id: 'input-chapter', val: chapter, rule: v => v.length >= 1 },
+    { id: 'input-phone',   val: phone,   rule: v => /^09\d{8}$/.test(v) },
+    { id: 'input-email',   val: email,   rule: v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) },
+  ].forEach(({ id, val, rule }) => {
+    const el = document.getElementById(id);
+    el.classList.toggle('error', !rule(val));
+    if (!rule(val)) valid = false;
+  });
+
+  if (state.training.needMeal) {
+    const mealEl = document.getElementById('input-meal');
+    mealEl.classList.toggle('error', !meal);
+    if (!meal) valid = false;
+  }
+
+  // 特殊身份：核對姓名＋分會資格
+  const nameEl = document.getElementById('input-name');
+  let nameNote = document.getElementById('name-identity-note');
+  if (!nameNote) {
+    nameNote = document.createElement('div');
+    nameNote.id = 'name-identity-note';
+    nameNote.style.cssText = 'font-size:13px;color:#E05555;margin-top:6px;';
+    nameEl.parentNode.appendChild(nameNote);
+  }
+  nameNote.textContent = '';
+
+  if (valid) {  // 格式通過後，由後台核對身份資格與應付金額
+    const nextBtn = document.querySelector('#section-form .btn-primary');
+    nextBtn.disabled = true;
+    const oldText = nextBtn.textContent;
+    nextBtn.textContent = '核對中…';
+    try {
+      const res = await fetch(CONFIG.GAS_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'checkIdentity',
+          trainingName: state.training.name,
+          trainingDate: state.training.date,
+          name, chapter, phone, email,
+          identity: state.identity,
+          payMethod: state.payMethod || 'card',
+        }),
+      });
+      const r = await res.json();
+      if (r.status !== 'ok') {
+        nameEl.classList.add('error');
+        nameNote.textContent = r.message || '資格核對未通過，請確認或改選其他身份';
+        valid = false;
+      } else {
+        state.fee = r.fee;   // 以後台算出的金額為準
+      }
+    } catch (err) {
+      nameNote.textContent = '連線失敗，請稍後再試';
+      valid = false;
+    }
+    nextBtn.disabled = false;
+    nextBtn.textContent = oldText;
+  }
+
+  if (!valid) {
+    // 滾動到第一個錯誤
+    const first = document.querySelector('.form-input.error');
+    if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return;
+  }
+
+  state.formData = { name, chapter, phone, email, meal };
+
+  // 填入確認頁
+  const identityLabel = { general:'個人報名', mentor:'認證導師', staff:'統籌', lecturer:'講師', gold:'金質獎章得主', ambassador:'區域培訓大使' }[state.identity];
+  const feeText = state.fee > 0 ? `NT$ ${state.fee.toLocaleString()}` : '免費';
+
+  document.getElementById('confirm-rows').innerHTML = `
+    <div class="confirm-row"><div class="confirm-row-key">培訓名稱</div><div class="confirm-row-val">${state.training.name}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">培訓日期</div><div class="confirm-row-val">${state.training.date}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">地點</div><div class="confirm-row-val">${state.training.location}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">姓名</div><div class="confirm-row-val">${name}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">分會</div><div class="confirm-row-val">${chapter}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">電話</div><div class="confirm-row-val">${phone}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">Email</div><div class="confirm-row-val">${email}</div></div>
+    ${state.training.needMeal ? `<div class="confirm-row"><div class="confirm-row-key">餐點</div><div class="confirm-row-val">${meal}</div></div>` : ''}
+    <div class="confirm-row"><div class="confirm-row-key">身份</div><div class="confirm-row-val">${identityLabel}</div></div>
+    <div class="confirm-row"><div class="confirm-row-key">費用</div><div class="confirm-row-val highlight">${feeText}</div></div>
+  `;
+
+  const notice = document.getElementById('payment-notice');
+  if (state.fee > 0) {
+    notice.innerHTML = `💳 點擊「確認送出」後將跳轉至<strong>統一金流</strong>進行線上付款，請準備信用卡或其他支付方式。`;
+  } else {
+    notice.innerHTML = `✅ 您的身份為<strong>免費</strong>，報名成功後系統將直接完成登記，無需付款。`;
+  }
+
+  // 有費用才顯示付款方式選擇
+  const pmSection = document.getElementById('pay-method-section');
+  if (pmSection) pmSection.style.display = state.fee > 0 ? 'block' : 'none';
+
+  switchSection(3);
+}
+
+// 付款方式切換
+function selectPayMethod(method) {
+  state.payMethod = method;
+  document.getElementById('pm-card').classList.toggle('selected', method === 'card');
+  document.getElementById('pm-atm').classList.toggle('selected', method === 'atm');
+  document.getElementById('atm-box').classList.toggle('show', method === 'atm');
+
+  const btn = document.getElementById('btn-submit');
+  const notice = document.getElementById('payment-notice');
+  if (method === 'atm') {
+    btn.textContent = '確認送出（ATM 轉帳）→';
+    notice.innerHTML = '🏦 送出後請依照帳號資訊完成 ATM 轉帳，並確認已填入末五碼。';
+    updateAtmDeadlineText();
+  } else {
+    btn.textContent = '確認送出並前往付款 →';
+    notice.innerHTML = '💳 點擊「確認送出」後將跳轉至<strong>統一金流</strong>進行線上付款，請準備信用卡或其他支付方式。';
+  }
+}
+
+// 計算並顯示 ATM 轉帳期限（報名後2天，但不會晚於培訓當天），跟後端邏輯一致
+function updateAtmDeadlineText() {
+  const el = document.getElementById('atm-deadline-text');
+  if (!el) return;
+  let deadline = new Date();
+  deadline.setDate(deadline.getDate() + 2);
+  deadline.setHours(23, 59, 0, 0);
+
+  // 不晚於培訓當天：解析 state.training.date（例如 "2026/9/23"）
+  var m = (state.training && state.training.date) ? state.training.date.match(/(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})/) : null;
+  if (m) {
+    var trainingEnd = new Date(parseInt(m[1]), parseInt(m[2]) - 1, parseInt(m[3]), 23, 59, 0);
+    if (trainingEnd < deadline) deadline = trainingEnd;
+  }
+
+  var label = (deadline.getMonth() + 1) + '/' + deadline.getDate() + ' 23:59';
+  el.textContent = label;
+}
+
+// ═══════════════════════════════════════
+// 送出報名（呼叫 GAS 寫入試算表）
+// ═══════════════════════════════════════
+async function submitRegistration() {
+  // 必須勾選同意延期規則
+  if (!document.getElementById('agree-policy').checked) {
+    alert('請先勾選「我已閱讀並同意延期規則」才能送出報名');
+    return;
+  }
+
+  // ATM：驗證末五碼
+  if (state.payMethod === 'atm') {
+    const last5 = document.getElementById('atm-last5').value.trim();
+    if (last5.length !== 5 || !/^\d{5}$/.test(last5)) {
+      alert('請填入正確的轉帳末五碼（5位數字）');
+      return;
+    }
+    state.atmLast5 = last5;
+  }
+
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true;
+
+  // 顯示 Loading
+  document.getElementById('steps-bar').style.display = 'none';
+  switchSection('loading');
+
+  const payload = {
+    action: 'register',
+    trainingName: state.training.name,
+    trainingDate: state.training.date,
+    location:     state.training.location,
+    rowIndex:     state.training.rowIndex,
+    name:         state.formData.name,
+    chapter:      state.formData.chapter,
+    phone:        state.formData.phone,
+    email:        state.formData.email,
+    meal:         state.formData.meal || '',
+    identity:     state.identity,
+    fee:          state.fee,
+    payMethod:    state.payMethod || 'card',
+    atmLast5:     state.atmLast5 || '',
+    timestamp:    new Date().toISOString(),
+  };
+
+  try {
+    const res = await fetch(CONFIG.GAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+
+    if (data.status !== 'ok') throw new Error(data.message || '寫入失敗');
+
+    if (state.payMethod === 'atm') {
+      // ATM 轉帳：直接顯示成功頁
+      document.getElementById('success-desc').innerHTML =
+        '報名已登記，請依以下資訊完成 ATM 轉帳後填入末五碼：<br><br>'
+        + '<strong>國泰世華（013）</strong><br>'
+        + '帳號：265-03-500266-2<br>'
+        + '戶名：佳訊達國際開發有限公司';
+      showSuccess();
+    } else if (state.fee > 0) {
+      // 信用卡：跳轉黑貓PAY 付款網址
+      if (data.paymentUrl) {
+        window.location.href = data.paymentUrl;
+      } else {
+        throw new Error('未取得付款網址');
+      }
+    } else {
+      // 免費：直接顯示成功
+      showSuccess();
+    }
+  } catch (err) {
+    console.error(err);
+    alert('❌ 送出失敗，請重新嘗試或聯繫管理員。\n\n錯誤：' + err.message);
+    btn.disabled = false;
+    document.getElementById('steps-bar').style.display = 'flex';
+    switchSection(3);
+  }
+}
+
+
+
+function showSuccess() {
+  document.getElementById('training-info-card').style.display = 'none';
+  switchSection('success');
+  document.getElementById('success-desc').textContent =
+    `${state.formData.name}，您的報名已完成登記！\n活動相關資訊將寄送至 ${state.formData.email}。`;
+}
+
+// ═══════════════════════════════════════
+// 工具函數
+// ═══════════════════════════════════════
+function switchSection(num) {
+  document.querySelectorAll('.section, .loading-section, .success-section').forEach(s => s.classList.remove('active'));
+
+  if (num === 'loading') {
+    document.getElementById('section-loading').classList.add('active');
+    return;
+  }
+  if (num === 'success') {
+    document.getElementById('section-success').classList.add('active');
+    return;
+  }
+
+  document.getElementById('section-' + ['identity','form','confirm'][num-1]).classList.add('active');
+
+  // 更新步驟指示
+  for (let i = 1; i <= 3; i++) {
+    const step = document.getElementById('step-' + i);
+    step.classList.remove('active', 'done');
+    if (i < num) step.classList.add('done');
+    else if (i === num) step.classList.add('active');
+  }
+  document.getElementById('line-1-2').classList.toggle('done', num > 1);
+  document.getElementById('line-2-3').classList.toggle('done', num > 2);
+}
+
+function goBack(toStep) {
+  switchSection(toStep);
+}
+
+// 啟動
+function checkRegistrationDeadline(dateStr) {
+  // 培訓日前第2天 23:59:59 為報名截止
+  // 例：10/2 培訓 → 9/30 23:59:59 截止（9/30當天都還能報，10/1起才截止）
+  if (!dateStr) return false;
+  var parts = dateStr.replace(/\//g,'-').split('-');
+  if (parts.length < 3) return false;
+  var trainingDate = new Date(parseInt(parts[0]), parseInt(parts[1])-1, parseInt(parts[2]));
+  var deadline = new Date(trainingDate);
+  deadline.setDate(deadline.getDate() - 2);
+  deadline.setHours(23, 59, 59, 999);
+  return new Date() > deadline;
+}
+
+function showClosed(reason) {
+  document.querySelector('.page-wrap').innerHTML =
+    '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;gap:20px;padding:32px 16px;">'
+    + '<div style="font-size:52px;">🔒</div>'
+    + '<div style="font-size:22px;font-weight:700;color:var(--ink);">' + reason + '</div>'
+    + '<div style="font-size:14px;color:var(--muted);line-height:1.9;">如有疑問請聯繫您的分會聯絡人</div>'
+    + '<a href="training.html" style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#C9A84C,#E8C96A);color:#000;text-decoration:none;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;">← 返回培訓公告</a>'
+    + '</div>';
+}
+
+// 啟動：檢查報名截止後再 init
+(function() {
+  var params = new URLSearchParams(location.search);
+  var dateStr = params.get('date') || '';
+  if (checkRegistrationDeadline(dateStr)) {
+    showClosed('此場培訓報名已截止');
+  } else {
+    init();
+  }
+})();
+
+
+</script>
+
+</body>
+</html>

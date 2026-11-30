@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6R66G555ZY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-6R66G555ZY");
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNI 聚團隊｜培訓公告</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #E8001D;
+  --bg: #0d0d14;
+  --surface: #16161f;
+  --border: rgba(255,255,255,0.08);
+  --muted: #7a7a99;
+  --green: #00d97e;
+  --yellow: #ffd94a;
+  --gray: #444;
+  --gold: #C9A84C;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--ink); font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
+.header { background:linear-gradient(135deg,#FAF8F4 0%,#FAF8F4 100%); padding:24px 20px 20px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; }
+.header::after { content:'TRAIN'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); font-family:'Oswald',sans-serif; font-size:80px; font-weight:900; color:rgba(232,0,29,0.06); letter-spacing:-2px; }
+.header-eyebrow { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:4px; color:var(--red); margin-bottom:6px; }
+h1 { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:var(--ink); line-height:1.1; }
+h1 em { color:var(--red); font-style:normal; }
+.header-sub { font-size: 17px; color:var(--muted); margin-top:4px; }
+
+.sync-bar { background:var(--surface); border-bottom:1px solid var(--border); padding:8px 16px; display:flex; align-items:center; gap:8px; font-size: 17px; color:var(--muted); }
+.sync-dot { width:7px; height:7px; border-radius:50%; background:var(--gray); flex-shrink:0; }
+.sync-dot.ok { background:var(--green); }
+.sync-dot.loading { background:var(--yellow); animation:pulse 1s infinite; }
+@keyframes pulse { 0%,100%{opacity:1}50%{opacity:0.3} }
+.refresh-btn { margin-left:auto; padding:4px 10px; border-radius:5px; border:1px solid var(--border); background:transparent; color:var(--muted); font-size: 17px; font-family:'Noto Sans TC',sans-serif; cursor:pointer; }
+.refresh-btn:hover { border-color:var(--red); color:var(--red); }
+#mainContent { padding:16px; max-width:900px; margin:0 auto; }
+.loading { text-align:center; padding:40px; color:var(--muted); font-size: 17px; }
+
+/* Training card */
+.training-card { background:var(--surface); border-radius:12px; padding:20px; margin-bottom:20px; border-left:3px solid var(--border); transition:border-color 0.2s; }
+.training-card:hover { border-left-color:var(--red); }
+.training-card.featured { border-left-color:var(--yellow); }
+
+.training-header { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px; flex-wrap:wrap; gap:8px; }
+.training-name { font-size:18px; font-weight:700; color:var(--ink); margin-bottom:4px; }
+.training-meta { font-size: 16px; color:var(--muted); }
+.training-meta span { margin-right:12px; }
+
+/* Progress bar */
+.progress-wrap { margin:14px 0; }
+.progress-label { display:flex; justify-content:space-between; font-size: 16px; color:var(--muted); margin-bottom:6px; }
+.progress-label strong { color:var(--ink); }
+.progress-bar { background:rgba(13,13,20,0.056); border-radius:99px; height:10px; overflow:hidden; }
+.progress-fill { height:100%; border-radius:99px; background:linear-gradient(90deg, var(--red), #ff6b6b); transition:width 0.8s ease; }
+.progress-fill.full { background:linear-gradient(90deg, var(--green), #00ff9d); }
+.progress-fill.warn { background:linear-gradient(90deg, var(--yellow), #ffb347); }
+
+/* 報名按鈕區 */
+.register-row { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+.fee-info { font-size: 17px; color:var(--muted); }
+.fee-info strong { color:var(--gold-text); font-size:16px; }
+.fee-info .fee-free { color:var(--green); font-size: 16px; font-weight:700; }
+.btn-register { display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, var(--gold), #E8C96A); color:#000; border:none; border-radius:8px; padding:10px 20px; font-size: 16px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
+.btn-register:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(201,168,76,0.35); }
+.btn-register:active { transform:translateY(0); }
+.btn-register.full { background:linear-gradient(135deg,#444,#555); color:var(--muted); cursor:not-allowed; }
+.btn-register.full:hover { transform:none; box-shadow:none; }
+.btn-cancel-link { display:inline-block; margin-left:10px; font-size:12px; color:var(--muted); text-decoration:underline; white-space:nowrap; }
+.btn-cancel-link:hover { color:var(--red, #E05252); }
+.btn-album { display:inline-flex; align-items:center; gap:6px; background:rgba(124,124,255,0.15); color:#7c7cff; border:1px solid rgba(124,124,255,0.35); border-radius:8px; padding:9px 18px; font-size: 16px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; }
+.btn-album:hover { background:rgba(124,124,255,0.25); transform:translateY(-1px); }
+
+/* Guests section */
+.guests-title { font-size: 16px; color:var(--yellow); font-weight:700; letter-spacing:2px; margin:16px 0 12px; border-top:1px solid var(--border); padding-top:14px; }
+.guests-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.guest-card { background:var(--card); border-radius:10px; padding:14px; display:flex; flex-direction:column; gap:8px; }
+.guest-top { display:flex; gap:12px; align-items:flex-start; }
+.guest-photo { width:64px; height:64px; border-radius:50%; object-fit:cover; border:2px solid var(--yellow); flex-shrink:0; background:#EAEAEC; display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--muted); overflow:hidden; }
+.guest-photo img { width:100%; height:100%; object-fit:cover; }
+.guest-info { flex:1; }
+.guest-name { font-size: 17px; font-weight:700; color:var(--ink); margin-bottom:2px; }
+.guest-topic { font-size: 17px; color:var(--yellow); margin-bottom:4px; }
+.guest-intro { font-size: 16px; color:var(--muted); line-height:1.6; }
+
+/* Badge */
+.badge { display:inline-block; padding:3px 10px; border-radius:99px; font-size: 17px; font-weight:700; margin-top:8px; }
+.badge-general { background:rgba(122,122,153,0.2); color:var(--muted); border:1px solid var(--border); }
+.badge-featured { background:rgba(255,217,74,0.15); color:var(--yellow); border:1px solid rgba(255,217,74,0.3); }
+
+/* Month section */
+.month-title { font-family:'Oswald',sans-serif; font-size:16px; color:var(--red); margin:24px 0 12px; letter-spacing:2px; display:flex; align-items:center; gap:8px; }
+.month-title::after { content:''; flex:1; height:1px; background:var(--border); }
+/* 月份下拉選單 */
+.month-selector-wrap { padding:12px 16px; background:var(--surface); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100; display:flex; align-items:center; gap:10px; }
+.month-selector-wrap label { font-size:12px; color:var(--muted); font-weight:700; letter-spacing:1px; font-family:'Oswald',sans-serif; white-space:nowrap; }
+/* 自製下拉選單 */
+.custom-select { position:relative; min-width:130px; }
+.custom-select-btn { background:var(--surface2); border:1.5px solid rgba(201,168,76,0.3); border-radius:8px; color:var(--text); font-size:14px; font-weight:700; font-family:'Noto Sans TC',sans-serif; padding:7px 32px 7px 12px; cursor:pointer; display:flex; align-items:center; justify-content:space-between; gap:8px; user-select:none; }
+.custom-select-btn::after { content:''; width:0; height:0; border-left:5px solid transparent; border-right:5px solid transparent; border-top:6px solid #C9A84C; flex-shrink:0; transition:transform 0.2s; }
+.custom-select.open .custom-select-btn { border-color:#C9A84C; }
+.custom-select.open .custom-select-btn::after { transform:rotate(180deg); }
+.custom-select-dropdown { position:absolute; top:calc(100% + 6px); left:0; background:#E8E8EA; border:1.5px solid rgba(201,168,76,0.5); border-radius:8px; overflow:hidden; box-shadow:0 8px 32px rgba(13,13,20,0.21); display:none; z-index:9999; min-width:140px; }
+.custom-select.open .custom-select-dropdown { display:block; }
+.custom-select-option { padding:10px 14px; font-size:13px; font-weight:700; font-family:'Noto Sans TC',sans-serif; cursor:pointer; color:var(--text); transition:background 0.15s; }
+.custom-select-option:hover { background:rgba(201,168,76,0.12); }
+.custom-select-option.selected { color:var(--gold-text); background:rgba(201,168,76,0.08); }
+.custom-select-option.expired { color:var(--muted); font-weight:400; }
+.month-block { display:none; }
+.month-block.active { display:block; }
+.training-card.expired { position: relative; }
+.training-card.expired::after { content:''; position:absolute; inset:0; background:rgba(0,0,0,0.6); border-radius:inherit; pointer-events:none; z-index:1; }
+.training-card.expired .album-section { position:relative; z-index:2; }
+.training-card.expired .training-name { color:var(--muted); }
+.training-card.expired .training-meta { color:var(--muted); }
+.training-card.expired .btn-album { background:rgba(124,124,255,0.5); border-color:rgba(124,124,255,0.9); color:#bbbbff; }
+.training-card.expired .training-name { color:var(--muted); }
+.expired-badge { display:inline-block; background:rgba(13,13,20,0.056); color:var(--muted); font-size:12px; padding:3px 10px; border-radius:20px; margin-left:8px; }
+.month-title.expired-month { color:var(--muted); }
+.month-title.expired-month::after { background:#EBEBEB; }
+
+@media (max-width:500px) {
+  .guests-grid { grid-template-columns:1fr; }
+  .training-header { flex-direction:column; }
+  .register-row { flex-direction:column; align-items:flex-start; }
+  .btn-register { width:100%; justify-content:center; }
+}
+
+
+
+/* ── 統一導覽列 ── */
+.nav-bar {
+  background:var(--card);
+  border-bottom:1px solid rgba(13,13,20,0.12);
+  padding: 10px 16px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.nav-bar::-webkit-scrollbar { display: none; }
+.nav-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border:1px solid rgba(13,13,20,0.12);
+  background: transparent;
+  color:var(--muted);
+  font-size: 13px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.nav-btn:hover { border-color: #E8001D; color:var(--red-text); }
+.nav-btn.active { background: #E8001D; border-color: #E8001D; color: #fff; }/* 查詢我的報名紀錄 */
+.my-reg-wrap { max-width:1200px; margin:0 auto; padding:0 16px; }
+.my-reg-toggle { background:var(--surface); border:1.5px solid var(--border); border-radius:10px; padding:12px 16px; font-size:15px; font-weight:700; color:var(--gold-text); cursor:pointer; margin-top:14px; display:flex; justify-content:space-between; align-items:center; }
+.my-reg-toggle:hover { border-color:var(--gold); }
+.my-reg-panel { background:var(--surface); border:1.5px solid var(--border); border-top:none; border-radius:0 0 10px 10px; padding:16px; margin-top:-2px; }
+.my-reg-row { display:flex; flex-wrap:wrap; gap:10px; }
+.my-reg-input { flex:1; min-width:140px; padding:11px 14px; border-radius:8px; border:1.5px solid var(--border); background:var(--bg); color:var(--ink); font-size:14px; font-family:'Noto Sans TC',sans-serif; outline:none; }
+.my-reg-input:focus { border-color:var(--gold); }
+.my-reg-btn { padding:11px 22px; border-radius:8px; border:none; background:var(--gold); color:#1a1408; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; }
+.my-reg-result-item { background:var(--bg); border:1.5px solid var(--border); border-radius:8px; padding:12px 14px; margin-top:10px; font-size:14px; }
+.my-reg-result-item .rname { font-weight:700; color:var(--ink); margin-bottom:4px; }
+.my-reg-result-item .rmeta { color:var(--muted); font-size:13px; line-height:1.6; }
+.my-reg-status { display:inline-block; padding:2px 10px; border-radius:20px; font-size:12px; font-weight:700; margin-left:6px; }
+.my-reg-status.paid { background:rgba(0,217,126,0.15); color:var(--green); }
+.my-reg-status.pending { background:rgba(255,217,74,0.15); color:var(--yellow); }
+.my-reg-status.other { background:rgba(13,13,20,0.056); color:var(--muted); }
+.my-reg-empty { color:var(--muted); font-size:14px; padding:10px 0; }
+.my-reg-error { color:var(--red); font-size:13px; padding:10px 0; }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+<div class="header">
+  <div class="header-eyebrow">BNI 聚團隊</div>
+  <h1 class="header-title">區域 <em>培訓公告</em></h1>
+  <div class="header-sub">本月培訓場次｜報名進度｜嘉賓介紹</div>
+</div>
+
+
+
+<div class="sync-bar">
+  <div class="sync-dot loading" id="syncDot"></div>
+  <span id="syncText">載入資料中...</span>
+  <button class="refresh-btn" onclick="loadTraining()">🔄 重新整理</button>
+</div>
+
+
+<div class="my-reg-wrap" id="myRegWrap">
+  <div class="my-reg-toggle" id="myRegToggle" onclick="toggleMyReg()">🔍 查詢我的報名紀錄 <span id="myRegArrow">▾</span></div>
+  <div class="my-reg-panel" id="myRegPanel" style="display:none;">
+    <div class="my-reg-row">
+      <input type="text" id="myRegName" placeholder="姓名" class="my-reg-input">
+      <input type="email" id="myRegEmail" placeholder="Email" class="my-reg-input">
+      <button class="my-reg-btn" onclick="queryMyRegistrations()">查詢</button>
+    </div>
+    <div id="myRegResult"></div>
+  </div>
+</div>
+
+<div id="mainContent"><div class="loading">載入中...</div></div>
+
+<script>
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbx4RlPROgjqOPWaI76XZ6Lh4kZIQMww5IeiDTIUM2y8VuBGf9OCPWoQHT4JNTl6OOWPYw/exec';
+
+function toggleMyReg() {
+  var panel = document.getElementById('myRegPanel');
+  var arrow = document.getElementById('myRegArrow');
+  var isOpen = panel.style.display === 'block';
+  panel.style.display = isOpen ? 'none' : 'block';
+  arrow.textContent = isOpen ? '▾' : '▴';
+}
+
+function myRegStatusClass(status) {
+  status = status || '';
+  if (status.indexOf('已付款') === 0 || status.indexOf('免費') === 0) return 'paid';
+  if (status.indexOf('待付款') === 0 || status.indexOf('ATM待確認') === 0) return 'pending';
+  return 'other';
+}
+
+async function queryMyRegistrations() {
+  var name  = document.getElementById('myRegName').value.trim();
+  var email = document.getElementById('myRegEmail').value.trim();
+  var resultEl = document.getElementById('myRegResult');
+
+  if (!name || !email) {
+    resultEl.innerHTML = '<div class="my-reg-error">請同時填寫姓名與 Email 才能查詢</div>';
+    return;
+  }
+
+  resultEl.innerHTML = '<div class="my-reg-empty">查詢中...</div>';
+
+  try {
+    var res = await fetch(GAS_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'lookupMyRegistrations', name: name, email: email }),
+    });
+    var data = await res.json();
+
+    if (data.status !== 'ok') {
+      resultEl.innerHTML = '<div class="my-reg-error">' + (data.message || '查詢失敗，請確認姓名與 Email 是否正確') + '</div>';
+      return;
+    }
+
+    if (!data.records || data.records.length === 0) {
+      resultEl.innerHTML = '<div class="my-reg-empty">查無符合的報名紀錄，請確認姓名與 Email 是否與報名時填寫的完全一致。</div>';
+      return;
+    }
+
+    resultEl.innerHTML = data.records.map(function(r) {
+      var cls = myRegStatusClass(r.status);
+      return '<div class="my-reg-result-item">'
+        + '<div class="rname">' + r.trainingName + '<span class="my-reg-status ' + cls + '">' + r.status + '</span></div>'
+        + '<div class="rmeta">📅 ' + r.trainingDate + '　💰 NT$ ' + r.fee + '　🍱 ' + r.meal + '</div>'
+        + '</div>';
+    }).join('');
+  } catch (err) {
+    resultEl.innerHTML = '<div class="my-reg-error">查詢失敗，請稍後再試或直接聯絡區域辦公室。</div>';
+    console.error('queryMyRegistrations error:', err);
+  }
+}
+
+function setSyncStatus(s, t) {
+  document.getElementById('syncDot').className = 'sync-dot ' + s;
+  document.getElementById('syncText').textContent = t;
+}
+
+function parseCSV(text) {
+  var rows = [];
+  text = text.replace(/\r\n/g,'\n').replace(/\r/g,'\n');
+  var row=[], cur='', inQ=false;
+  for (var i=0; i<text.length; i++) {
+    var c = text[i];
+    if (c==='"') { inQ=!inQ; }
+    else if (c===',' && !inQ) { row.push(cur); cur=''; }
+    else if (c==='\n' && !inQ) { row.push(cur); rows.push(row); row=[]; cur=''; }
+    else { cur+=c; }
+  }
+  if (cur||row.length) { row.push(cur); rows.push(row); }
+  return rows.filter(function(r){ return r.some(function(c){ return c.trim(); }); });
+}
+
+function convertGDriveUrl(url) {
+  if (!url || !url.trim()) return '';
+  url = url.trim();
+  var match = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
+  if (match) return 'https://drive.google.com/thumbnail?id=' + match[1] + '&sz=w200';
+  match = url.match(/id=([a-zA-Z0-9_-]+)/);
+  if (match) return 'https://drive.google.com/thumbnail?id=' + match[1] + '&sz=w200';
+  return url;
+}
+
+function formatDate(d) {
+  if (!d) return '';
+  var parts = d.split('/');
+  if (parts.length >= 3) return parts[1] + '月' + parts[2] + '日';
+  return d;
+}
+
+// 判斷是否顯示認證導師費用（MSP相關培訓才有）
+var MSP_KEYWORDS = ['初階MSP', '進階MSP', 'MSP'];
+function isMSP(name) {
+  return MSP_KEYWORDS.some(function(k){ return name.indexOf(k) >= 0; });
+}
+
+async function loadTraining() {
+  setSyncStatus('loading', '載入資料中...');
+  try {
+    var url = GAS_URL + '?action=publicSheet&sheet=' + encodeURIComponent('培訓公告');
+    var r = await fetch(url);
+    var text = await r.text();
+    var rows = parseCSV(text);
+    renderTraining(rows);
+    setSyncStatus('ok', '資料已同步');
+  } catch(e) {
+    setSyncStatus('error', '載入失敗');
+    document.getElementById('mainContent').innerHTML = '<div class="loading">載入失敗，請重新整理</div>';
+  }
+}
+
+function renderTraining(rows) {
+  var headers = rows[0] || [];
+  var data = rows.slice(1).filter(function(r){ return r[0] && r[0].trim(); });
+
+  function idx(name) { return headers.indexOf(name); }
+
+  if (data.length === 0) {
+    document.getElementById('mainContent').innerHTML = '<div class="loading">目前尚無培訓資料</div>';
+    return;
+  }
+
+  // 今天日期
+  var today = new Date();
+  today.setHours(0,0,0,0);
+
+  // 判斷是否過期
+  function isExpired(dateStr) {
+    if (!dateStr) return false;
+    var p = dateStr.split('/');
+    if (p.length < 3) return false;
+    var d = new Date(parseInt(p[0]), parseInt(p[1])-1, parseInt(p[2]));
+    return d < today;
+  }
+
+  // 判斷是否為今天（用於顯示培訓簽到／簽退連結）
+  function isToday(dateStr) {
+    if (!dateStr) return false;
+    var p = dateStr.split('/');
+    if (p.length < 3) return false;
+    var d = new Date(parseInt(p[0]), parseInt(p[1])-1, parseInt(p[2]));
+    return d.getTime() === today.getTime();
+  }
+
+  function isRegistrationClosed(dateStr) {
+    // 培訓日前第2天 23:59:59 為報名截止（例：10/2的場次，9/30還能報名，10/1起截止）
+    if (!dateStr) return false;
+    var p = dateStr.split('/');
+    if (p.length < 3) return false;
+    var trainingDate = new Date(parseInt(p[0]), parseInt(p[1])-1, parseInt(p[2]));
+    var deadline = new Date(trainingDate);
+    deadline.setDate(deadline.getDate() - 2);
+    deadline.setHours(23, 59, 59, 999);
+    return new Date() > deadline;
+  }
+
+  // 算出「最後報名」的顯示文字（例："9/30 23:59"），跟 isRegistrationClosed 用同一套邏輯
+  function getRegistrationDeadlineLabel(dateStr) {
+    if (!dateStr) return '';
+    var p = dateStr.split('/');
+    if (p.length < 3) return '';
+    var trainingDate = new Date(parseInt(p[0]), parseInt(p[1])-1, parseInt(p[2]));
+    var deadline = new Date(trainingDate);
+    deadline.setDate(deadline.getDate() - 2);
+    return (deadline.getMonth() + 1) + '/' + deadline.getDate() + ' 23:59';
+  }
+
+  // Group by month，分未來/過去
+  var months = {};
+  var monthOrder = [];
+  data.forEach(function(row) {
+    var date = (row[idx('培訓日期')]||'').trim();
+    var parts = date.split('/');
+    var monthKey = parts.length >= 2 ? parts[0] + '/' + parts[1] : '其他';
+    if (!months[monthKey]) { months[monthKey] = []; monthOrder.push(monthKey); }
+    months[monthKey].push(row);
+  });
+
+  // 排序：未來月份在前，過去月份在後
+  function isEffectivelyDone(r) {
+    var name = (r[idx('培訓名稱')]||'').trim();
+    return isExpired((r[idx('培訓日期')]||'').trim()) || name.includes('已取消');
+  }
+
+  monthOrder.sort(function(a, b) {
+    var aExpired = months[a].every(function(r){ return isEffectivelyDone(r); });
+    var bExpired = months[b].every(function(r){ return isEffectivelyDone(r); });
+    if (aExpired && !bExpired) return 1;
+    if (!aExpired && bExpired) return -1;
+    return a > b ? 1 : -1;
+  });
+
+  // 決定預設顯示月份：當月 > 最近未來月 > 第一個月
+  var now = new Date();
+  var curMk = now.getFullYear() + '/' + (now.getMonth()+1);
+  var defaultMk = monthOrder[0];
+  // 優先當月
+  if (months[curMk]) {
+    defaultMk = curMk;
+  } else {
+    // 找最近的未來月份
+    for (var mi = 0; mi < monthOrder.length; mi++) {
+      var mk0 = monthOrder[mi];
+      if (!months[mk0].every(function(r){ return isEffectivelyDone(r); })) {
+        defaultMk = mk0; break;
+      }
+    }
+  }
+
+  // 建立下拉選單
+  var curLabel = '';
+  // 選單排序：未來月份升冪在上，已結束降冪在下
+  function mkToNum(mk){ var p=mk.split('/'); return parseInt(p[0])*100+parseInt(p[1]); }
+  var nowNum = (new Date().getFullYear())*100 + (new Date().getMonth()+1);
+  var futureMonths = monthOrder.filter(function(mk){ return mkToNum(mk) >= nowNum; }).sort(function(a,b){ return mkToNum(a)-mkToNum(b); });
+  var expiredMonths = monthOrder.filter(function(mk){ return mkToNum(mk) < nowNum; }).sort(function(a,b){ return mkToNum(b)-mkToNum(a); });
+  var menuOrder = futureMonths.concat(expiredMonths);
+  var selectHtml = '<div class="month-selector-wrap"><label>📅 月份</label><div class="custom-select" id="customSelect"><div class="custom-select-btn" id="customSelectBtn">--</div><div class="custom-select-dropdown" id="customSelectDropdown">';
+  menuOrder.forEach(function(mk) {
+    var mp = mk.split('/');
+    var mlabel = mp.length >= 2 ? ((parseInt(mp[0]) !== new Date().getFullYear() ? parseInt(mp[0]) + ' 年 ' : '') + parseInt(mp[1]) + ' 月') : mk;
+    var mExpired = months[mk].every(function(r){ return isEffectivelyDone(r); });
+    var cls = 'custom-select-option' + (mk === defaultMk ? ' selected' : '') + (mExpired ? ' expired' : '');
+    var displayLabel = mExpired ? mlabel + '（已結束）' : mlabel;
+    // 第一個已結束月份前加分隔線
+    var isFirstExpired = mExpired && !menuOrder.slice(0, menuOrder.indexOf(mk)).some(function(pmk){ return months[pmk].every(function(r){ return isEffectivelyDone(r); }); });
+    // 跨年分隔：每個年份開頭加一行年份標題
+    var prevMk = menuOrder[menuOrder.indexOf(mk) - 1];
+    if (mp.length >= 2 && (!prevMk || prevMk.split('/')[0] !== mp[0])) {
+      selectHtml += '<div style="padding:8px 14px 4px;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--gold-text);font-family:Oswald,sans-serif;'
+        + (prevMk ? 'border-top:1px solid rgba(13,13,20,0.12);margin-top:4px;' : '') + '">── ' + mp[0] + ' 年 ──</div>';
+    }
+    if (isFirstExpired && prevMk && prevMk.split('/')[0] === mp[0]) selectHtml += '<div style="border-top:1px solid rgba(13,13,20,0.12);margin:4px 0"></div>';
+    if (mk === defaultMk) curLabel = mlabel;
+    selectHtml += '<div class="' + cls + '" data-value="' + mk + '" onclick="selectMonth(\'' + mk + '\', \'' + mlabel + '\')">'
+      + displayLabel + '</div>';
+  });
+  selectHtml += '</div></div></div>';
+
+  var html = selectHtml;
+
+  monthOrder.forEach(function(monthKey) {
+    var monthRows = months[monthKey];
+    var parts = monthKey.split('/');
+    var monthLabel = parts.length >= 2 ? parts[0] + ' 年 ' + parts[1] + ' 月' : monthKey;
+    var monthExpired = monthRows.every(function(r){ return isEffectivelyDone(r); });
+    var isActive = (monthKey === defaultMk);
+    html += '<div class="month-block' + (isActive ? ' active' : '') + '" id="mb-' + monthKey.replace('/','_') + '">';
+    html += '<div class="month-title' + (monthExpired ? ' expired-month' : '') + '">📅 ' + monthLabel + (monthExpired ? ' <span class="expired-badge">已結束</span>' : '') + '</div>';
+
+    monthRows.forEach(function(row) {
+      var date       = (row[idx('培訓日期')]||'').trim();
+      var name       = (row[idx('培訓名稱')]||'').trim();
+      var location   = (row[idx('地點')]||'').trim();
+      var current    = parseFloat(row[idx('報名人數')]) || 0;
+      var target     = parseFloat(row[idx('目標人數')]) || 0;
+      var feeGeneral    = parseFloat(row[idx('報名費用')]) || 0;
+      var feeEarly      = parseFloat(row[idx('早鳥價')]) || 0;
+      var earlyDeadline = (row[idx('早鳥截止日')]||'').trim();
+      var timeSlot      = (row[idx('培訓時段')]||'').trim();
+      var feeMentor     = parseFloat(row[idx('認證導師費用')]) || 0;
+      var needMeal      = (row[idx('需要餐點')]||'').trim();
+      var mealFlag      = (needMeal.toUpperCase() === 'Y' || needMeal === '是') ? '1' : '0';
+      // 判斷早鳥期間
+      var isEarly = false; var feeActive = feeGeneral;
+      if (feeEarly > 0 && earlyDeadline) {
+        var dp = earlyDeadline.replace(/\//g,'-').split('-');
+        var dlDate = new Date(parseInt(dp[0]), parseInt(dp[1])-1, parseInt(dp[2]), 23, 59, 59);
+        if (new Date() <= dlDate) { isEarly = true; feeActive = feeEarly; }
+      }
+      var g1name  = (row[idx('嘉賓1姓名')]||'').trim();
+      var g1photo = convertGDriveUrl((row[idx('嘉賓1照片連結')]||'').trim());
+      var g1topic = (row[idx('嘉賓1主題')]||'').trim();
+      var g1intro = (row[idx('嘉賓1介紹')]||'').trim().replace(/\n/g,'<br>');
+      var g2name  = (row[idx('嘉賓2姓名')]||'').trim();
+      var g2photo = convertGDriveUrl((row[idx('嘉賓2照片連結')]||'').trim());
+      var g2topic = (row[idx('嘉賓2主題')]||'').trim();
+      var g2intro = (row[idx('嘉賓2介紹')]||'').trim().replace(/\n/g,'<br>');
+      var g3name  = (row[idx('嘉賓3姓名')]||'').trim();
+      var g3photo = convertGDriveUrl((row[idx('嘉賓3照片連結')]||'').trim());
+      var g3topic = (row[idx('嘉賓3主題')]||'').trim();
+      var g3intro = (row[idx('嘉賓3介紹')]||'').trim().replace(/\n/g,'<br>');
+      var albumUrl = (row[idx('活動相簿連結')]||'').trim();
+      var hasFeatured = g1name || g2name || g3name;
+      var pct = target > 0 ? Math.min(100, Math.round(current / target * 100)) : 0;
+      var fillClass = pct >= 100 ? 'full' : (pct >= 70 ? 'warn' : '');
+      var isFull = target > 0 && current >= target;
+
+      var expired = isExpired(date);
+      html += '<div class="training-card' + (hasFeatured ? ' featured' : '') + (expired ? ' expired' : '') + '">';
+
+      // Header
+      html += '<div class="training-header">';
+      html += '<div>';
+      var cancelBadge = name.includes('已取消') ? ' <span style="background:rgba(232,0,29,0.2);color:#ff4444;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:700;vertical-align:middle;">⚠️ 已取消</span>' : '';
+      html += '<div class="training-name">' + name + cancelBadge + '</div>';
+      html += '<div class="training-meta">';
+      html += '<span>📅 ' + formatDate(date) + '</span>';
+      if (timeSlot) html += '<span>🕐 ' + timeSlot + '</span>';
+      if (location) html += '<span>📍 ' + location + '</span>';
+      html += '</div>';
+      if (!name.includes('已取消') && !expired) {
+        var deadlineLabel = getRegistrationDeadlineLabel(date);
+        if (deadlineLabel) {
+          html += '<div style="font-size:12px;color:var(--muted);margin-top:4px;">⏰ 最後報名：' + deadlineLabel + '</div>';
+        }
+      }
+      html += '</div>';
+      if (hasFeatured) html += '<span class="badge badge-featured">✨ 特別嘉賓場</span>';
+      else html += '<span class="badge badge-general">一般培訓</span>';
+      html += '</div>';
+
+      // Progress
+      if (target > 0) {
+        html += '<div class="progress-wrap">';
+        html += '<div class="progress-label"><span>報名進度</span><strong>' + current + ' / ' + target + ' 人（' + pct + '%）</strong></div>';
+        html += '<div class="progress-bar"><div class="progress-fill ' + fillClass + '" style="width:' + pct + '%"></div></div>';
+        html += '</div>';
+      }
+
+      // Guests
+      if (hasFeatured) {
+        html += '<div class="guests-title">🌟 特別嘉賓介紹</div>';
+
+        function guestCardHtml(gname, gphoto, gtopic, gintro) {
+          var s = '<div class="guest-card"><div class="guest-top">';
+          s += '<div class="guest-photo">';
+          if (gphoto) s += '<img src="' + gphoto + '" alt="' + gname + '" onerror="this.parentNode.innerHTML=\'👤\'">';
+          else s += '👤';
+          s += '</div><div class="guest-info">';
+          s += '<div class="guest-name">' + gname + '</div>';
+          if (gtopic) s += '<div class="guest-topic">「' + gtopic + '」</div>';
+          s += '</div></div>';
+          if (gintro) s += '<div class="guest-intro">' + gintro + '</div>';
+          s += '</div>';
+          return s;
+        }
+
+        // 情境1：只有嘉賓1（全寬）
+        // 情境2：嘉賓1 + 嘉賓2（並排）
+        // 情境3：嘉賓1 + 嘉賓2 + 嘉賓3（嘉賓1全寬，嘉賓2+3並排）
+        if (g1name && !g2name && !g3name) {
+          // 只有一位：全寬
+          html += '<div class="guests-grid" style="grid-template-columns:1fr">';
+          html += guestCardHtml(g1name, g1photo, g1topic, g1intro);
+          html += '</div>';
+        } else if (g1name && (g2name || g3name) && !g3name) {
+          // 兩位：並排
+          html += '<div class="guests-grid">';
+          html += guestCardHtml(g1name, g1photo, g1topic, g1intro);
+          if (g2name) html += guestCardHtml(g2name, g2photo, g2topic, g2intro);
+          html += '</div>';
+        } else {
+          // 三位：嘉賓1全寬，嘉賓2+3並排（含各自標籤）
+          if (g1name) {
+            html += '<div class="guests-grid" style="grid-template-columns:1fr">';
+            html += guestCardHtml(g1name, g1photo, g1topic, g1intro);
+            html += '</div>';
+          }
+          if (g2name || g3name) {
+            html += '<div class="guests-sub-label" style="font-size:12px;color:var(--muted);letter-spacing:2px;margin:10px 0 8px;font-family:\'Oswald\',sans-serif;">同台分享</div>';
+            html += '<div class="guests-grid">';
+            if (g2name) html += guestCardHtml(g2name, g2photo, g2topic, g2intro);
+            if (g3name) html += guestCardHtml(g3name, g3photo, g3topic, g3intro);
+            html += '</div>';
+          }
+        }
+      }
+
+      // ── 報名按鈕區 ──
+      var registerUrl = 'register.html'
+        + '?name=' + encodeURIComponent(name)
+        + '&date=' + encodeURIComponent(date)
+        + '&slot=' + encodeURIComponent(timeSlot)
+        + '&loc='  + encodeURIComponent(location)
+        + '&fee='  + feeGeneral
+        + '&efee=' + feeEarly
+        + '&edl='  + encodeURIComponent(earlyDeadline)
+        + '&mfee=' + feeMentor
+        + '&meal=' + mealFlag
+        + '&type=' + encodeURIComponent(name);
+
+      var cancelUrl = 'cancel-request.html'
+        + '?name=' + encodeURIComponent(name)
+        + '&date=' + encodeURIComponent(date)
+        + '&loc='  + encodeURIComponent(location)
+        + '&fee='  + feeGeneral;
+
+      var checkinUrl = 'training-checkin.html'
+        + '?name=' + encodeURIComponent(name)
+        + '&date=' + encodeURIComponent(date)
+        + '&loc='  + encodeURIComponent(location);
+
+      html += '<div class="register-row">';
+
+      // 費用顯示
+      html += '<div class="fee-info">';
+      if (feeGeneral > 0) {
+        if (isEarly) {
+          html += '早鳥價：<strong style="color:var(--green)">NT$ ' + feeActive.toLocaleString() + '</strong>'
+                + '&nbsp;<span style="text-decoration:line-through;color:var(--muted);font-size:13px">NT$ ' + feeGeneral.toLocaleString() + '</span>'
+                + '&nbsp;<span style="font-size:12px;background:rgba(61,186,138,0.15);color:var(--green);padding:2px 8px;border-radius:20px;font-weight:700">🐤 截止 ' + earlyDeadline + '</span>';
+        } else {
+          html += '費用：<strong>NT$ ' + feeGeneral.toLocaleString() + '</strong>';
+        }
+        if (feeMentor > 0 && isMSP(name)) {
+          html += '&nbsp;&nbsp;導師：<strong>NT$ ' + feeMentor.toLocaleString() + '</strong>';
+        }
+      } else {
+        html += '<span class="fee-free">✅ 免費活動</span>';
+      }
+      html += '</div>';
+
+      // 報名按鈕
+      if (name.includes('已取消')) {
+        html += '<span style="font-size:13px;color:#ff4444;">⚠️ 活動已取消</span>';
+      } else if (expired) {
+        html += '<span style="font-size:13px;color:var(--muted);">活動已結束</span>';
+      } else if (isRegistrationClosed(date)) {
+        html += '<a class="btn-register full" style="background:rgba(13,13,20,0.042);cursor:default;">🔒 報名已截止</a>'
+              + '<a href="' + cancelUrl + '" class="btn-cancel-link">申請延期</a>';
+      } else if (isFull) {
+        html += '<a class="btn-register full">⛔ 報名已額滿</a>'
+              + '<a href="' + cancelUrl + '" class="btn-cancel-link">申請延期</a>';
+      } else {
+        html += '<a href="' + registerUrl + '" class="btn-register">📝 立即報名</a>'
+              + '<a href="' + cancelUrl + '" class="btn-cancel-link">已報名？申請延期</a>';
+      }
+
+      // 今天當天的場次，額外加上「培訓簽到／簽退」連結
+      if (!name.includes('已取消') && isToday(date)) {
+        html += '<br><a href="' + checkinUrl + '" class="btn-cancel-link" style="margin-top:6px;display:inline-block;">📍 今天上課，點此培訓簽到／簽退</a>';
+      }
+
+      // 相簿按鈕
+      if (albumUrl) {
+        html += '<div class="album-section" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">';
+        html += '<a href="' + albumUrl + '" target="_blank" class="btn-album">📷 查看活動照片</a>';
+        html += '</div>';
+      }
+      html += '</div>'; // register-row
+      html += '</div>'; // training-card
+    });
+    html += '</div>'; // month-block
+  });
+
+  document.getElementById('mainContent').innerHTML = html;
+
+  // 切換月份函數
+  // 初始化按鈕文字
+  setTimeout(function(){
+    var btn = document.getElementById('customSelectBtn');
+    if (btn) btn.textContent = curLabel || (defaultMk.split('/')[1]|0) + ' 月';
+  }, 0);
+
+  // 自製下拉開關
+  document.addEventListener('click', function(e){
+    var sel = document.getElementById('customSelect');
+    if (!sel) return;
+    if (sel.contains(e.target)) {
+      sel.classList.toggle('open');
+    } else {
+      sel.classList.remove('open');
+    }
+  });
+
+  window.selectMonth = function(mk, label) {
+    document.querySelectorAll('.month-block').forEach(function(b){ b.classList.remove('active'); });
+    var block = document.getElementById('mb-' + mk.replace('/','_'));
+    if (block) block.classList.add('active');
+    var btn = document.getElementById('customSelectBtn');
+    if (btn) btn.textContent = label;
+    document.querySelectorAll('.custom-select-option').forEach(function(o){ o.classList.remove('selected'); });
+    var opt = document.querySelector('.custom-select-option[data-value="' + mk + '"]');
+    if (opt) opt.classList.add('selected');
+    document.getElementById('customSelect').classList.remove('open');
+    window.scrollTo(0, 0);
+  };
+
+  window.switchMonth = window.selectMonth;
+}
+
+loadTraining();
+</script>
+
+<script>
+// 導覽列 active 按鈕自動置中
+document.addEventListener('DOMContentLoaded', function() {
+  var nav = document.querySelector('.nav-bar');
+  var active = document.querySelector('.nav-btn.active');
+  if (nav && active) {
+    var navW = nav.offsetWidth;
+    var btnL = active.offsetLeft;
+    var btnW = active.offsetWidth;
+    nav.scrollLeft = btnL - (navW / 2) + (btnW / 2);
+  }
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var nav = document.querySelector('.nav-bar');
+  var active = document.querySelector('.nav-btn.active');
+  if (nav && active) {
+    nav.scrollLeft = active.offsetLeft - (nav.offsetWidth/2) + (active.offsetWidth/2);
+  }
+});
+</script>
+</body>
+</html>

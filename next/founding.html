@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BNI 聚團隊｜籌備分會進度</title>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6R66G555ZY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "G-6R66G555ZY");
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red:#E8001D; --bg:#0a0a0f; --surface:#13131c; --border:rgba(255,255,255,0.07);
+  --text:#f0f0f5; --muted:#8a8a96; --gold:#C9A84C; --green:#1D9E75; --orange:#EF9F27; --blue:#5B9BD5;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
+
+.header { background:linear-gradient(135deg,#FAF8F4 0%,#FAF8F4 100%); padding:28px 20px 24px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; }
+.header::after { content:'2026'; position:absolute; right:-10px; top:50%; transform:translateY(-50%); font-family:'Oswald',sans-serif; font-size:100px; font-weight:900; color:rgba(232,0,29,0.04); letter-spacing:-2px; pointer-events:none; }
+.header-eyebrow { font-family:'Oswald',sans-serif; font-size:10px; letter-spacing:4px; color:var(--red); margin-bottom:6px; }
+.header-title { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:var(--ink); line-height:1.2; margin-bottom:4px; }
+.header-title em { color:var(--red); font-style:normal; }
+.header-sub { font-size:13px; color:var(--muted); letter-spacing:1px; }
+
+.nav-bar { background:var(--card); border-bottom:1px solid rgba(13,13,20,0.12); padding:10px 16px; display:flex; gap:8px; align-items:center; overflow-x:auto; scrollbar-width:none; position:sticky; top:0; z-index:50; }
+.nav-bar::-webkit-scrollbar { display:none; }
+.nav-btn { padding:8px 14px; border-radius:8px; border:1px solid rgba(13,13,20,0.12); background:transparent; color:var(--muted); font-size:13px; font-family:'Noto Sans TC',sans-serif; font-weight:700; cursor:pointer; text-decoration:none; transition:all 0.2s; white-space:nowrap; flex-shrink:0; }
+.nav-btn:hover { border-color:#E8001D; color:var(--red-text); }
+.nav-btn.active { background:#E8001D; border-color:#E8001D; color:#fff; }
+
+.main { padding:20px 12px 60px; max-width:760px; margin:0 auto; }
+
+/* 總覽列 */
+.stats-row { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:28px; }
+.stat-pill { border:1.5px solid; border-radius:99px; padding:7px 16px; font-size:14px; font-weight:700; }
+
+/* 分會卡片 */
+.branch-card { background:var(--surface); border-radius:16px; border-left:5px solid var(--accent,var(--orange)); border-top:1.5px solid var(--border); border-right:1.5px solid var(--border); border-bottom:1.5px solid var(--border); margin-bottom:20px; padding:20px 16px; animation:fadeUp 0.4s ease both; }
+
+@keyframes fadeUp { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+
+.card-head { display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; flex-wrap:wrap; gap:8px; }
+.branch-name-row { display:flex; align-items:baseline; gap:10px; }
+.branch-name { font-family:'Oswald',sans-serif; font-size:26px; font-weight:700; color:var(--gold-text); }
+.branch-tag { font-size:13px; color:var(--muted); }
+.branch-roles { text-align:right; font-size:14px; color:var(--text); line-height:1.6; }
+.new-badge { display:inline-block; border:1.5px solid var(--green); color:var(--green); border-radius:99px; padding:4px 12px; font-size:13px; font-weight:700; margin-bottom:6px; }
+
+.pill-row { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:16px; }
+.pill { border:1.5px solid; border-radius:99px; padding:5px 14px; font-size:13px; font-weight:700; }
+
+.progress-num-row { display:flex; justify-content:flex-end; align-items:baseline; gap:4px; margin-bottom:8px; }
+.progress-num { font-family:'Oswald',sans-serif; font-size:36px; font-weight:900; color:var(--accent,var(--orange)); }
+.progress-denom { font-size:18px; color:var(--muted); }
+.progress-track { width:100%; height:9px; border-radius:5px; background:var(--card); overflow:hidden; margin-bottom:8px; }
+.progress-fill { height:100%; background:var(--accent,var(--orange)); border-radius:5px; transition:width 0.6s ease; }
+.progress-meta { display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:18px; }
+
+.member-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:16px; }
+.member-row { background:var(--card); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; font-size:14px; gap:2px; min-width:0; }
+.member-row.is-new { background:#E8EBEA; }
+.member-name { font-weight:700; }
+.member-name.new { color:var(--green); }
+.member-role { color:var(--muted); font-size:12px; }
+
+.dna-label { font-size:13px; color:var(--muted); font-weight:700; margin-bottom:10px; }
+.dna-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(100px,1fr)); gap:8px; }
+.dna-chip { border:1.5px solid var(--blue); color:var(--blue); border-radius:8px; padding:9px 6px; text-align:center; font-size:13px; font-weight:700; }
+
+@media(max-width:600px){
+  .member-grid { grid-template-columns:1fr 1fr; }
+  .member-row { padding:9px 10px; }
+  .branch-roles { text-align:left; }
+  .card-head { flex-direction:column; }
+  .dna-grid { grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); }
+}
+
+/* ── 電腦版優化 ── */
+@media(min-width:768px){
+  .header { padding:44px 40px 38px; }
+  .header-eyebrow { font-size:12px; letter-spacing:5px; }
+  .header-title { font-size:38px; }
+  .header-sub { font-size:15px; }
+
+  .main { max-width:1200px; padding:40px 32px 72px; }
+
+  .stats-row { gap:14px; margin-bottom:36px; }
+  .stat-pill { font-size:15px; padding:9px 20px; }
+
+  #cardsWrap { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:24px; align-items:start; }
+  .branch-card { margin-bottom:0; padding:28px 26px; }
+
+  .branch-name { font-size:30px; }
+  .branch-tag { font-size:14px; }
+  .branch-roles { font-size:15px; }
+
+  .progress-num { font-size:42px; }
+  .progress-denom { font-size:20px; }
+
+  .member-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+  .member-row { font-size:15px; padding:10px 14px; }
+  .member-role { font-size:13px; }
+
+  .dna-grid { grid-template-columns:repeat(2,1fr); }
+  .dna-chip { font-size:14px; padding:10px 8px; }
+
+  .footer-note { font-size:14px; padding:28px; }
+}
+
+@media(min-width:1400px){
+  .main { max-width:1400px; }
+}
+
+.footer-note { text-align:center; padding:20px; font-size:13px; color:var(--muted); border-top:1px solid var(--border); line-height:1.8; }
+.card-link{display:block;margin-top:16px;padding:11px;text-align:center;border:1.5px solid var(--accent);border-radius:10px;color:var(--accent);font-weight:700;font-size:14px;text-decoration:none}
+.card-link:active{opacity:.7}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">BNI 聚團隊</div>
+  <h1 class="header-title">籌備分會 <em>成員進度</em></h1>
+  <div class="header-sub">用夢想組建團隊｜用團隊實現夢想</div>
+</div>
+
+
+<div class="main">
+  <div class="stats-row" id="statsRow"></div>
+  <div id="cardsWrap"></div>
+</div>
+
+<div class="footer-note" id="footerNote"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════
+   ✏️ 每次更新，只要改這裡的資料就好，改完 Commit 即完成
+   ════════════════════════════════════════════════════════ */
+const REPORT_DATE = "2026.11.01";
+const TARGET_DATE = "9/30";
+
+const chapters = [
+  {
+    name: "聚美好", tag: "線上分會",
+    director: "吳宗憲", ambassador: "余明興",
+    target: 36, targetDate: "11/30",
+    nextTarget: { date: "12/31", n: 50 },
+    goalText: "每年引薦金額 5 億以上",
+    briefing: null,
+    newMember: null,
+    members: [
+      ["周淑芬","花藝設計與教學"], ["周元德","風水命理"],
+      ["周明松","產物保險"],       ["夏權衛","雙北不動產仲介"],
+      ["劉彥彤","幹細胞外泌體"],   ["吳依凡","舞蹈表演與教學"],
+      ["謝樹人","營養保健品"],
+    ],
+    dna: ["余明興","陳臣勝","江宜真","林煜珵"],
+  },
+  {
+    name: "聚盛", tag: "線上分會",
+    director: "Steven", ambassador: "李佩玲",
+    target: 50, targetDate: "11/30",
+    nextTarget: { date: "12/31", n: 75 },
+    goalText: "每年引薦金額 5 億以上",
+    briefing: "11/9、11/19 說明會",
+    newMember: ["朱冠和"],
+    members: [
+      ["張嘉仁","精品眼鏡"], ["宋恩廷","會計服務業"],
+      ["凃秀菊","有機食品開發與代理"], ["黃仲睿","食品凍乾製造"],
+      ["林盟凱","客製網頁系統開發"], ["林書玄","玻璃加工"],
+      ["徐宇珩","精油洗沐用品"], ["陳恭將","電腦設備與維護"],
+      ["古心瑜","理財壽險"], ["葉欣","食品團購批發"],
+      ["陳遵傑","包租代管平台"], ["游尚勳","北區系統櫃工程"],
+      ["鄧皓昇","產物保險"], ["鄭淯勻","馬來電視購物上架"], ["王健行","滴雞精外銷"],
+      ["朱冠和","塔羅占卜師"],
+    ],
+    dna: ["李佩玲","虞彩驊","陳虹君","萬翎甄","黃郁婷","陳力銓","朱唯良","詹蕎瑀","廖灝明","林道然"],
+    link: { text: "查看產業服務鏈總覽 →", url: "jusheng-chains.html" },
+  },
+];
+/* ════════════════════════════════════════════════════════
+   以下為渲染邏輯，不需要修改
+   ════════════════════════════════════════════════════════ */
+
+const GREEN = "#1D9E75", ORANGE = "#EF9F27";
+
+function accentColor(pct) { return pct >= 25 ? GREEN : ORANGE; }
+
+function render() {
+  const totalMembers = chapters.reduce((s,c)=>s+c.members.length,0);
+  const totalTarget = chapters.reduce((s,c)=>s+c.target,0);
+  const remain = totalTarget - totalMembers;
+
+  const statsRow = document.getElementById('statsRow');
+  const stats = [
+    [`${chapters.length} 籌備分會`, "#8a8a96"],
+    [`${totalMembers} 位成員`, GREEN],
+    [`階段目標 ${totalTarget} 人`, "#E05555"],
+    [`尚需 ${remain} 位`, ORANGE],
+  ];
+  statsRow.innerHTML = stats.map(([t,c]) =>
+    `<div class="stat-pill" style="color:${c};border-color:${c}">${t}</div>`
+  ).join('');
+
+  const wrap = document.getElementById('cardsWrap');
+  wrap.innerHTML = chapters.map(ch => {
+    const n = ch.members.length;
+    const pct = Math.round(n / ch.target * 100);
+    const accent = accentColor(pct);
+    const membersHtml = ch.members.map(([name, role]) => {
+      const newList = Array.isArray(ch.newMember) ? ch.newMember : (ch.newMember ? [ch.newMember] : []);
+      const isNew = newList.includes(name);
+      return `<div class="member-row ${isNew?'is-new':''}">
+        <span class="member-name ${isNew?'new':''}">${name}</span>
+        <span class="member-role">${role}</span>
+      </div>`;
+    }).join('');
+    const dnaHtml = ch.dna.map(d => `<div class="dna-chip">${d}</div>`).join('');
+    const newListBadge = Array.isArray(ch.newMember) ? ch.newMember : (ch.newMember ? [ch.newMember] : []);
+    const newBadge = newListBadge.length ? `<div class="new-badge">新成員加入 ${newListBadge.join('、')} ✓</div>` : '';
+
+    return `
+    <div class="branch-card" style="--accent:${accent}">
+      <div class="card-head">
+        <div class="branch-name-row">
+          <span class="branch-name">${ch.name}</span>
+          <span class="branch-tag">${ch.tag}</span>
+        </div>
+        <div class="branch-roles">
+          ${newBadge}
+          <div>董顧 ${ch.director}</div>
+          <div>大使 ${ch.ambassador}</div>
+        </div>
+      </div>
+      <div class="pill-row">
+        <div class="pill" style="color:#C0392B;border-color:#E05555">${ch.targetDate || TARGET_DATE} 目標 ${ch.target} 人</div>
+        ${ch.nextTarget ? `<div class="pill" style="color:#C0392B;border-color:#E05555">${ch.nextTarget.date} 目標 ${ch.nextTarget.n} 人</div>` : ''}
+        ${ch.goalText ? `<div class="pill" style="color:var(--gold-text);border-color:#C9A84C">🎯 ${ch.goalText}</div>` : ''}
+        ${ch.briefing ? `<div class="pill" style="color:#5B9BD5;border-color:#5B9BD5">${ch.briefing}</div>` : ''}
+      </div>
+      <div class="progress-num-row">
+        <span class="progress-num">${n}</span>
+        <span class="progress-denom">/${ch.target}</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" style="width:${Math.min(pct,100)}%"></div></div>
+      <div class="progress-meta"><span>${pct}%　達成</span><span>尚需 ${ch.target - n} 位</span></div>
+      <div class="member-grid">${membersHtml}</div>
+      <div class="dna-label">DnA 籌備團隊</div>
+      <div class="dna-grid">${dnaHtml}</div>
+      ${ch.link ? `<a class="card-link" href="${ch.link.url}">${ch.link.text}</a>` : ''}
+    </div>`;
+  }).join('');
+
+  document.getElementById('footerNote').innerHTML =
+    `聚團隊　BNI 新北市西A區　·　${REPORT_DATE}`;
+}
+
+render();
+
+document.addEventListener('DOMContentLoaded', function() {
+  var nav = document.querySelector('.nav-bar');
+  var active = document.querySelector('.nav-btn.active');
+  if (nav && active) {
+    nav.scrollLeft = active.offsetLeft - (nav.offsetWidth/2) + (active.offsetWidth/2);
+  }
+});
+</script>
+</body>
+</html>
