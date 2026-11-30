@@ -167,6 +167,24 @@ a.tool.on:hover{transform:translateY(-3px)}
 @media(max-width:900px){.cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:600px){.cases{grid-template-columns:1fr}}
 section{scroll-margin-top:96px}
+
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.act{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0}
+.act .pic{position:relative;flex:none;width:100%;aspect-ratio:16/10;background:#0D0D14}
+.act .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.act .cnt{position:absolute;right:14px;bottom:14px;background:rgba(13,13,20,.78);color:#fff;font-size:14px;padding:6px 14px;border-radius:20px}
+.act .info{padding:24px 28px 28px;display:flex;flex-direction:column;gap:8px}
+.act .dt{font-family:'Oswald',sans-serif;font-size:22px;color:var(--red);letter-spacing:1px}
+.act b{font-size:26px;line-height:1.4}
+.act p{font-size:17px;color:var(--soft)}
+.act:hover{transform:translateY(-3px)}
+.lb{position:fixed;inset:0;background:rgba(13,13,20,.94);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 16px 24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
+.lb .cap{color:#fff;margin-top:16px;font-size:17px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:24px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+@media(max-width:700px){.acts{grid-template-columns:1fr}.act b{font-size:22px}}
 </style>
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
@@ -220,6 +238,29 @@ section{scroll-margin-top:96px}
     <div class="mile red"><h3>2035</h3><div class="row"><div class="num">3,000<small>人</small></div><div class="num">50<small>個分會</small></div><div class="num">200+ 億<small>引薦價值</small></div></div></div>
   </div>
 </section>
+
+<section id="events" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">RECENT EVENTS</div><h2 class="serif">近期活動</h2></div>
+  <div class="acts" id="actGrid"></div>
+</section>
+<div class="lb" id="lb"><button class="x" type="button" aria-label="關閉">×</button><button class="pv" type="button" aria-label="上一張">‹</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><button class="nx" type="button" aria-label="下一張">›</button></div>
+<script>
+(function(){
+  /* 新增活動：複製一組 {…} 即可。date=日期，t=標題，d=一句說明，imgs=照片檔名（第一張當封面） */
+  var ACTS=[
+    {date:"11/11",t:"第一屆億元講座　你的生意，下一個突破",d:"BNI 聚團隊區域講座｜台北新板希爾頓酒店",imgs:["act-1111-2.jpg","act-1111-3.jpg","act-1111-1.jpg"]},
+    {date:"09/19",t:"區域聯合團健活動",d:"凝聚團隊，向心力滿分",imgs:["act-0919-1.jpg","act-0919-2.jpg","act-0919-3.jpg"]}
+  ];
+  var grid=document.getElementById("actGrid"),lb=document.getElementById("lb"),im=document.getElementById("lbImg"),cap=document.getElementById("lbCap"),ca=0,ci=0;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  grid.innerHTML=ACTS.map(function(a,i){return '<button type="button" class="act" data-i="'+i+'"><div class="pic"><img src="'+esc(a.imgs[0])+'" alt="'+esc(a.t)+'" loading="lazy"><span class="cnt">'+a.imgs.length+' 張照片</span></div><div class="info"><span class="dt">'+esc(a.date)+'</span><b class="serif">'+esc(a.t)+'</b><p>'+esc(a.d)+'</p></div></button>'}).join("");
+  function show(){var a=ACTS[ca];im.src=a.imgs[ci];cap.textContent=a.t+"　"+(ci+1)+" / "+a.imgs.length}
+  function step(n){var L=ACTS[ca].imgs.length;ci=(ci+n+L)%L;show()}
+  grid.addEventListener("click",function(e){var b=e.target.closest(".act");if(!b)return;ca=+b.getAttribute("data-i");ci=0;show();lb.classList.add("on")});
+  lb.addEventListener("click",function(e){if(e.target.closest(".x")||e.target===lb)lb.classList.remove("on");else if(e.target.closest(".pv"))step(-1);else if(e.target.closest(".nx"))step(1)});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+})();
+</script>
 
 <section id="cases" class="wrap">
   <div class="head"><div class="eyebrow" style="color:var(--red)">TESTIMONIALS</div><h2 class="serif">BNI 見證案例</h2></div>
