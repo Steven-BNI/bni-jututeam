@@ -89,3 +89,21 @@ table{color:var(--ink)}
 .content:has(> .menu-card) .menu-card{min-height:132px}
 .content:has(> .menu-card) .back-link{margin-top:8px}
 @media(max-width:700px){.content:has(> .menu-card){grid-template-columns:1fr;gap:14px!important;padding:24px 16px 80px!important}.content:has(> .menu-card) .menu-card{min-height:0}}
+
+/* ---------- DnA 成員下拉選單 ---------- */
+.msel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.msel select{flex:1 1 260px;max-width:420px;min-width:0;font:inherit;font-size:18px;font-weight:700;padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.msel select:focus{border-color:var(--gold);outline:none}
+.msel-nav{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+.msel-nav:hover{border-color:var(--red);color:var(--red-text)}
+.msel-count{font-size:15px;color:var(--muted)}
+@media(max-width:600px){.msel select{flex:1 1 0;max-width:none;font-size:17px}.msel-count{flex-basis:100%;order:5}}
+
+/* ---------- DnA 規則頁：多欄卡片排版 ---------- */
+.content:has(> .foundation-card){max-width:none!important;margin:0!important;padding:32px clamp(16px,6.7vw,96px) 72px!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.content:has(> .foundation-card) > .section-title{grid-column:1/-1;margin:14px 0 2px!important;font-size:22px}
+.content:has(> .foundation-card) > .section-title:first-child{margin-top:0!important}
+.content:has(> .foundation-card) > .foundation-card,.content:has(> .foundation-card) > .role-card{margin:0!important;background:#fff!important;border:1px solid var(--line);box-shadow:0 1px 3px rgba(13,13,20,.04)}
+.content:has(> .foundation-card) > .foundation-card{border-left:3px solid var(--red)}
+.content:has(> .foundation-card) > :not(.section-title):not(.foundation-card):not(.role-card){grid-column:1/-1}
+@media(max-width:600px){.content:has(> .foundation-card){padding:20px 16px 72px!important;gap:12px}}

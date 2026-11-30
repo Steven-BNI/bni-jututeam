@@ -272,7 +272,7 @@ body { background: var(--bg); color: var(--text); font-family: 'Noto Sans TC', s
   <div id="readonlyNotice"></div>
   <div class="member-bar">
     <div class="member-bar-label">DnA 成員</div>
-    <div class="member-scroll" id="memberScroll"></div>
+    <div class="member-scroll" id="memberScroll" style="display:block;overflow:visible"></div>
   </div>
   <div id="overviewWrap"></div>
   <div class="section-label">五大地基</div>
@@ -668,12 +668,25 @@ function renderMonths() {
 }
 
 function renderMembers() {
-  document.getElementById('memberScroll').innerHTML = MEMBERS.filter(m => !isMonthLocked(m, curMonth)).map(m => {
-    return `<button class="member-btn ${m.id===curMember?'active':''}" onclick="setMember('${m.id}')">
-      <span class="m-name">${m.name}</span>
-      <span class="m-role">${m.role}</span>
-    </button>`;
-  }).join('');
+  const list = MEMBERS.filter(m => !isMonthLocked(m, curMonth));
+  const inList = list.some(m => m.id === curMember);
+  const cur = getMember();
+  let opts = list.map(m => `<option value="${m.id}" ${m.id===curMember?'selected':''}>${m.name}｜${m.role}</option>`).join('');
+  if (!inList && cur) opts = `<option value="${cur.id}" selected>${cur.name}｜${cur.role}（本月未啟用）</option>` + opts;
+  const idx = list.findIndex(m => m.id === curMember);
+  document.getElementById('memberScroll').innerHTML = `<div class="msel">
+    <button type="button" class="msel-nav" onclick="stepMember(-1)" aria-label="上一位">‹</button>
+    <select id="memberSelect" onchange="setMember(this.value)" aria-label="選擇 DnA 成員">${opts}</select>
+    <button type="button" class="msel-nav" onclick="stepMember(1)" aria-label="下一位">›</button>
+    <span class="msel-count">${idx>=0 ? (idx+1)+' / '+list.length : '共 '+list.length+' 位'}</span>
+  </div>`;
+}
+function stepMember(d) {
+  const list = MEMBERS.filter(m => !isMonthLocked(m, curMonth));
+  if (!list.length) return;
+  let i = list.findIndex(m => m.id === curMember);
+  i = i < 0 ? 0 : (i + d + list.length) % list.length;
+  setMember(list[i].id);
 }
 
 function renderReadonlyNotice() {
