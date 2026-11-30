@@ -17,8 +17,8 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background:var(--card);
-    color:var(--ink);
+    background: #0d0d0d;
+    color: #fff;
     font-family: 'Noto Sans TC', sans-serif;
     min-height: 100vh;
     padding: 0;
@@ -33,7 +33,7 @@
 
   /* ── Header ── */
   .header {
-    background:linear-gradient(135deg, #E8E7E6, #EAE8E6);
+    background: linear-gradient(135deg, #1a1200, #2c1e00);
     border-radius: 0;
     padding: 48px 10% 40px;
     position: relative;
@@ -55,7 +55,7 @@
     font-size: 10px;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color:var(--gold-text);
+    color: #c9a341;
     font-weight: 700;
     margin-bottom: 8px;
   }
@@ -64,14 +64,14 @@
     font-size: clamp(40px, 6vw, 72px);
     letter-spacing: 2px;
     line-height: 1;
-    color:var(--ink);
+    color: #fff;
     max-width: 600px;
   }
-  .header h1 span { color:var(--gold-text); }
+  .header h1 span { color: #c9a341; }
   .header-desc {
     margin-top: 10px;
     font-size: 13px;
-    color:var(--muted);
+    color: #999;
     line-height: 1.6;
     max-width: 100%;
   }
@@ -85,7 +85,7 @@
     border-radius: 8px;
     padding: 7px 14px;
     font-size: 12px;
-    color:var(--gold-text);
+    color: #c9a341;
     font-weight: 700;
   }
   .header-fixed .bullet {
@@ -98,8 +98,8 @@
   /* ── Form Card ── */
   .form-card {
     max-width: 100%;
-    background:#E8E8E8;
-    border:1px solid var(--line);
+    background: #141414;
+    border: 1px solid #222;
     border-top: none;
     padding: 28px 32px 32px;
   }
@@ -108,7 +108,7 @@
     font-size: 10px;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color:var(--muted);
+    color: #555;
     font-weight: 700;
     margin-bottom: 18px;
   }
@@ -118,7 +118,7 @@
     align-items: center;
     gap: 14px;
     margin-bottom: 14px;
-    background:var(--card);
+    background: #1a1a1a;
     border: 1px solid #242424;
     border-radius: 12px;
     padding: 14px 16px;
@@ -130,7 +130,7 @@
   .item-icon {
     width: 48px; height: 48px;
     border-radius: 12px;
-    background:#E8E8E6;
+    background: #1e1800;
     border: 1px solid #2e2200;
     display: flex; align-items: center; justify-content: center;
     font-size: 22px;
@@ -145,7 +145,7 @@
   }
   .item-note {
     font-size: 14px;
-    color:var(--muted);
+    color: #666;
     margin-top: 3px;
   }
   .item-input-wrap {
@@ -156,10 +156,10 @@
   }
   .item-input {
     width: 72px;
-    background:var(--card);
-    border:1.5px solid var(--line);
+    background: #0d0d0d;
+    border: 1.5px solid #2a2a2a;
     border-radius: 8px;
-    color:var(--gold-text);
+    color: #c9a341;
     font-family: 'Bebas Neue', sans-serif;
     font-size: 26px;
     text-align: center;
@@ -173,16 +173,16 @@
   .item-input:focus { border-color: #c9a341; }
   .item-unit {
     font-size: 14px;
-    color:var(--muted);
+    color: #666;
     white-space: nowrap;
   }
 
   /* custom free item */
   .item-custom-label {
-    background:var(--card);
-    border:1.5px solid var(--line);
+    background: #0d0d0d;
+    border: 1.5px solid #2a2a2a;
     border-radius: 8px;
-    color:var(--muted);
+    color: #aaa;
     font-family: 'Noto Sans TC', sans-serif;
     font-size: 12px;
     padding: 7px 10px;
@@ -191,26 +191,26 @@
     min-width: 0;
     transition: border-color .2s;
   }
-  .item-custom-label:focus { border-color: #c9a341; color:var(--ink); }
-  .item-custom-label::placeholder { color:var(--muted); }
+  .item-custom-label:focus { border-color: #c9a341; color: #fff; }
+  .item-custom-label::placeholder { color: #444; }
 
   /* divider */
   .divider {
     height: 1px;
-    background:linear-gradient(90deg, transparent, #FFFFFF, transparent);
+    background: linear-gradient(90deg, transparent, #222, transparent);
     margin: 24px 0;
   }
 
   /* ── Result ── */
   .result-card {
-    background:#E8E8E8;
-    border:1px solid var(--line);
+    background: #141414;
+    border: 1px solid #222;
     border-top: none;
     padding: 0 32px 32px;
   }
 
   .result-bar-section {
-    background:var(--card);
+    background: #1a1a1a;
     border: 1px solid #242424;
     border-radius: 14px;
     padding: 22px 20px;
@@ -222,18 +222,18 @@
     align-items: baseline;
     margin-bottom: 12px;
   }
-  .result-bar-title { font-size: 12px; color:var(--muted); }
+  .result-bar-title { font-size: 12px; color: #666; }
   .result-bar-pct {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 42px;
-    color:var(--gold-text);
+    color: #c9a341;
     letter-spacing: 1px;
     line-height: 1;
   }
-  .result-bar-pct span { font-size: 20px; color:var(--muted); }
+  .result-bar-pct span { font-size: 20px; color: #666; }
   .big-bar-bg {
     height: 14px;
-    background:var(--card);
+    background: #111;
     border-radius: 99px;
     overflow: hidden;
     margin-bottom: 10px;
@@ -249,7 +249,7 @@
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color:var(--muted);
+    color: #444;
   }
 
   .result-summary {
@@ -259,25 +259,25 @@
     margin-bottom: 20px;
   }
   .summary-box {
-    background:var(--card);
+    background: #1a1a1a;
     border: 1px solid #242424;
     border-radius: 12px;
     padding: 16px;
   }
-  .summary-box-label { font-size: 10px; color:var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .summary-box-label { font-size: 10px; color: #555; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
   .summary-box-val {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 30px;
-    color:var(--ink);
+    color: #fff;
     letter-spacing: 1px;
     line-height: 1;
   }
-  .summary-box-val.gold { color:var(--gold-text); }
-  .summary-box-sub { font-size: 11px; color:var(--muted); margin-top: 3px; }
+  .summary-box-val.gold { color: #c9a341; }
+  .summary-box-sub { font-size: 11px; color: #444; margin-top: 3px; }
 
   /* ── CTA ── */
   .cta-section {
-    background:linear-gradient(135deg, #E8E8E6, #EAE9E6);
+    background: linear-gradient(135deg, #1e1600, #2c2000);
     border: 1px solid #3a2e00;
     border-radius: 14px;
     padding: 22px 22px;
@@ -290,7 +290,7 @@
     margin-bottom: 16px;
     text-align: center;
   }
-  .cta-q-text em { font-style: normal; color:var(--gold-text); }
+  .cta-q-text em { font-style: normal; color: #c9a341; }
   .btn-group {
     display: flex;
     gap: 10px;
@@ -299,9 +299,9 @@
     margin-bottom: 16px;
   }
   .pct-btn {
-    background:#E8E8E6;
+    background: #1e1800;
     border: 1.5px solid #3a2e00;
-    color:var(--gold-text);
+    color: #c9a341;
     font-family: 'Bebas Neue', sans-serif;
     font-size: 20px;
     letter-spacing: 1px;
@@ -310,30 +310,30 @@
     cursor: pointer;
     transition: all .2s;
   }
-  .pct-btn:hover { background:#EAE9E6; border-color: #c9a341; }
+  .pct-btn:hover { background: #2c2200; border-color: #c9a341; }
   .pct-btn.active { background: #c9a341; color: #0d0d0d; border-color: #c9a341; }
 
   .roi-result {
     display: none;
-    background:var(--card);
+    background: #0d0d0d;
     border-radius: 12px;
     padding: 16px 18px;
     border: 1px solid #2a2200;
   }
-  .roi-result-label { font-size: 10px; color:var(--muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .roi-result-label { font-size: 10px; color: #555; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
   .roi-result-title {
     font-family: 'Bebas Neue', sans-serif;
     font-size: 26px;
-    color:var(--gold-text);
+    color: #c9a341;
     letter-spacing: 1px;
     line-height: 1.2;
     margin-bottom: 8px;
   }
-  .roi-result-body { font-size: 13px; color:var(--muted); line-height: 1.7; }
+  .roi-result-body { font-size: 13px; color: #999; line-height: 1.7; }
 
   /* ── Footer ── */
   .footer-card {
-    background:var(--card);
+    background: #0d0d0d;
     border: 1px solid #1a1a1a;
     border-top: none;
     border-radius: 0;
@@ -345,7 +345,7 @@
     gap: 6px;
   }
   .footer-brand { font-size: 10px; color: #333; letter-spacing: 2px; text-transform: uppercase; }
-  .footer-brand span { color:var(--gold-text); }
+  .footer-brand span { color: #c9a341; }
   .footer-note { font-size: 10px; color: #2a2a2a; }
 
   /* reset btn */
@@ -354,8 +354,8 @@
     width: 100%;
     margin-top: 18px;
     background: transparent;
-    border:1px solid var(--line);
-    color:var(--muted);
+    border: 1px solid #2a2a2a;
+    color: #444;
     font-family: 'Noto Sans TC', sans-serif;
     font-size: 12px;
     padding: 10px;
@@ -364,7 +364,7 @@
     transition: all .2s;
     letter-spacing: 1px;
   }
-  .reset-btn:hover { border-color: #555; color:var(--muted); }
+  .reset-btn:hover { border-color: #555; color: #888; }
 
   /* ── Nav Bar ── */
   
@@ -410,8 +410,8 @@
 }
 /* ── 統一導覽列 ── */
 .nav-bar {
-  background:var(--card);
-  border-bottom:1px solid rgba(13,13,20,0.12);
+  background: #13131a;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   padding: 10px 16px;
   display: flex;
   gap: 8px;
@@ -426,9 +426,9 @@
 .nav-btn {
   padding: 8px 14px;
   border-radius: 8px;
-  border:1px solid rgba(13,13,20,0.12);
+  border: 1px solid rgba(255,255,255,0.1);
   background: transparent;
-  color:var(--muted);
+  color: #7a7a99;
   font-size: 13px;
   font-family: 'Noto Sans TC', sans-serif;
   font-weight: 700;
@@ -438,12 +438,9 @@
   white-space: nowrap;
   flex-shrink: 0;
 }
-.nav-btn:hover { border-color: #E8001D; color:var(--red-text); }
+.nav-btn:hover { border-color: #E8001D; color: #E8001D; }
 .nav-btn.active { background: #E8001D; border-color: #E8001D; color: #fff; }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/site.js"></script>
 </head>
 <body>
   
@@ -453,7 +450,7 @@
   <!-- Header -->
   <div class="header">
   
-    <div class="header-eyebrow" style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:4px;color:var(--red-text);margin-bottom:6px;">BNI 聚團隊</div>
+    <div class="header-eyebrow" style="font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:4px;color:#E8001D;margin-bottom:6px;">BNI 聚團隊</div>
     <div class="header-tag" style="display:none">BNI 時間效益試算</div>
     <h1>你真正投入了<br><span>多少時間？</span></h1>
     <div class="header-desc">填入你每週在 BNI 各項活動的實際時間，<br>立刻看見你的投資佔比與業績 ROI。</div>
@@ -463,6 +460,17 @@
     </div>
   </div>
 
+<nav class="nav-bar">
+  <a href="/bni-jututeam/" class="nav-btn">🏠 首頁</a>
+  <a href="/bni-jututeam/training.html" class="nav-btn">🎓 培訓公告</a>
+  <a href="/bni-jututeam/weekly.html" class="nav-btn">📋 分會週報</a>
+  <a href="/bni-jututeam/calendar.html" class="nav-btn">📅 行事曆</a>
+  <a href="/bni-jututeam/founding.html" class="nav-btn">🚀 籌備進度</a>
+  <a href="/bni-jututeam/members.html" class="nav-btn">👥 成員介紹</a>
+  <a href="/bni-jututeam/gold.html" class="nav-btn">🥇 金質獎章</a>
+  <a href="/bni-jututeam/calculator.html" class="nav-btn active">📊 時間效益試算</a>
+  <a href="/bni-jututeam/dna-home.html" class="nav-btn">🔒 DnA 專區</a>
+</nav>
 
   <!-- Form -->
   <div class="form-card">

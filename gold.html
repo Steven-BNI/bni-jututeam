@@ -24,20 +24,20 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-
 
 .header { position:relative; z-index:1; text-align:left; padding:28px 20px 24px; border-bottom:2px solid var(--gold); overflow:hidden; }
 .header::after { content:'GOLD'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:'Oswald',sans-serif; font-size:180px; font-weight:900; color:rgba(201,168,76,0.04); letter-spacing:-4px; white-space:nowrap; pointer-events:none; }
-.header-eyebrow { font-family:'Oswald',sans-serif; font-size: 17px; letter-spacing:5px; color:var(--gold-text); margin-bottom:12px; }
-.header-title { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:var(--ink); line-height:1.2; margin-bottom:4px; }
-.header-title em { color:var(--gold-text); font-style:normal; }
+.header-eyebrow { font-family:'Oswald',sans-serif; font-size: 17px; letter-spacing:5px; color:var(--gold); margin-bottom:12px; }
+.header-title { font-family:'Oswald',sans-serif; font-size:28px; font-weight:700; color:#fff; line-height:1.2; margin-bottom:4px; }
+.header-title em { color:var(--gold); font-style:normal; }
 .header-sub { font-size: 17px; color:var(--muted); letter-spacing:2px; }
 
 .main { position:relative; z-index:1; padding:24px 24px 60px; max-width:1200px; margin:0 auto; }
 
 
-.stat-chip span { color:var(--gold-text); font-weight:700; font-size:16px; }
+.stat-chip span { color:var(--gold); font-weight:700; font-size:16px; }
 .section-header { display:flex; align-items:center; gap:16px; margin-bottom:20px; }
 .section-badge { display:flex; align-items:center; gap:8px; padding:8px 20px; border-radius:99px; font-family:'Oswald',sans-serif; font-size: 16px; font-weight:700; letter-spacing:1px; white-space:nowrap; }
 .section-badge.double { background:rgba(255,215,0,0.12); border:1px solid rgba(255,215,0,0.4); color:var(--double-gold); }
-.section-badge.single { background:var(--gold-dim); border:1px solid rgba(201,168,76,0.4); color:var(--gold-text); }
-.section-line { flex:1; height:1px; background:rgba(13,13,20,0.056); }
+.section-badge.single { background:var(--gold-dim); border:1px solid rgba(201,168,76,0.4); color:var(--gold); }
+.section-line { flex:1; height:1px; background:rgba(255,255,255,0.08); }
 .cards-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:16px; margin-bottom:48px; }
 .double-wrap { display:flex; justify-content:flex-start; margin-bottom:40px; }
 .member-card { background:var(--surface); border-radius:16px; overflow:hidden; border:1px solid var(--border); transition:all 0.3s; position:relative; animation:fadeUp 0.5s ease both; }
@@ -45,22 +45,22 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-
 .double-card { display:flex; border-color:rgba(255,215,0,0.3); max-width:480px; width:100%; }
 .double-card:hover { border-color:var(--double-gold); box-shadow:0 12px 40px rgba(255,215,0,0.2); }
 @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
-.member-photo { width:100%; aspect-ratio:1; object-fit:cover; object-position:top center; background:var(--card); display:block; }
+.member-photo { width:100%; aspect-ratio:1; object-fit:cover; object-position:top center; background:#1e1e2e; display:block; }
 .double-card .member-photo { width:150px; height:150px; aspect-ratio:auto; flex-shrink:0; }
-.photo-placeholder { width:100%; aspect-ratio:1; background:linear-gradient(135deg,#FFFFFF,#EAEAEC); display:flex; align-items:center; justify-content:center; font-size:40px; color:var(--muted); }
+.photo-placeholder { width:100%; aspect-ratio:1; background:linear-gradient(135deg,#1e1e2e,#2a2a3e); display:flex; align-items:center; justify-content:center; font-size:40px; color:var(--muted); }
 .double-card .photo-placeholder { width:150px; height:150px; aspect-ratio:auto; flex-shrink:0; }
 .card-info { padding:14px 12px; }
 .double-card .card-info { padding:20px; display:flex; flex-direction:column; justify-content:center; flex:1; }
 .medal-badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; letter-spacing:1px; padding:3px 8px; border-radius:99px; margin-bottom:8px; }
 .medal-badge.double { background:rgba(255,215,0,0.15); color:var(--double-gold); border:1px solid rgba(255,215,0,0.3); }
-.medal-badge.single { background:var(--gold-dim); color:var(--gold-text); border:1px solid rgba(201,168,76,0.3); }
-.member-name { font-size:16px; font-weight:700; color:var(--ink); margin-bottom:3px; }
+.medal-badge.single { background:var(--gold-dim); color:var(--gold); border:1px solid rgba(201,168,76,0.3); }
+.member-name { font-size:16px; font-weight:700; color:#fff; margin-bottom:3px; }
 .double-card .member-name { font-size:22px; margin-bottom:6px; }
 .member-chapter { font-size: 17px; color:var(--muted); margin-bottom:3px; }
-.member-profession { font-size: 16px; color:var(--gold-text); margin-bottom:8px; }
+.member-profession { font-size: 16px; color:var(--gold); margin-bottom:8px; }
 .double-card .member-profession { font-size: 17px; margin-bottom:10px; }
 .member-count { font-family:'Oswald',sans-serif; font-size: 17px; color:var(--muted); }
-.member-count strong { font-size:18px; color:var(--gold-text); }
+.member-count strong { font-size:18px; color:var(--gold); }
 .double-card .member-count strong { font-size:26px; color:var(--double-gold); }
 .member-card::before { content:''; position:absolute; top:0; right:0; width:40px; height:40px; background:linear-gradient(225deg,rgba(201,168,76,0.15) 0%,transparent 60%); pointer-events:none; }
 .double-card::before { background:linear-gradient(225deg,rgba(255,215,0,0.2) 0%,transparent 60%); }
@@ -70,8 +70,8 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-
 
 /* ── 統一導覽列 ── */
 .nav-bar {
-  background:var(--card);
-  border-bottom:1px solid rgba(13,13,20,0.12);
+  background: #13131a;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
   padding: 10px 16px;
   display: flex;
   gap: 8px;
@@ -86,9 +86,9 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-
 .nav-btn {
   padding: 8px 14px;
   border-radius: 8px;
-  border:1px solid rgba(13,13,20,0.12);
+  border: 1px solid rgba(255,255,255,0.1);
   background: transparent;
-  color:var(--muted);
+  color: #7a7a99;
   font-size: 13px;
   font-family: 'Noto Sans TC', sans-serif;
   font-weight: 700;
@@ -98,12 +98,9 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-
   white-space: nowrap;
   flex-shrink: 0;
 }
-.nav-btn:hover { border-color: #E8001D; color:var(--red-text); }
+.nav-btn:hover { border-color: #E8001D; color: #E8001D; }
 .nav-btn.active { background: #E8001D; border-color: #E8001D; color: #fff; }
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css">
-<script defer src="assets/site.js"></script>
 </head>
 <body>
 
@@ -114,7 +111,19 @@ body { background:var(--bg); color:var(--text); font-family:'Noto Sans TC',sans-
 </div>
 
 
+
+<nav class="nav-bar">
+  <a href="/bni-jututeam/" class="nav-btn">🏠 首頁</a>
+  <a href="/bni-jututeam/dna-home.html" class="nav-btn">🔒 DnA 專區</a>
+  <a href="/bni-jututeam/founding.html" class="nav-btn">🚀 籌備進度</a>
+  <a href="/bni-jututeam/training.html" class="nav-btn">🎓 培訓公告</a>
+  <a href="/bni-jututeam/calendar.html" class="nav-btn">📅 行事曆</a>
+  <a href="/bni-jututeam/gold.html" class="nav-btn active">🥇 金質獎章</a>
+  <a href="/bni-jututeam/members.html" class="nav-btn">👥 成員介紹</a>
+</nav>
+
 <div class="main">
+  </div>
 
   <!-- 雙金質 -->
   <div class="section-header">
