@@ -88,6 +88,18 @@ section h2{font-size:clamp(34px,3.6vw,52px);line-height:1.25;margin-top:12px}
 .ch .r:last-of-type{margin-bottom:6px}
 .ch.prep{background:var(--paper);border-style:dashed}
 .ch.prep .top b{font-size:32px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.kpi .kp{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kpi .kp span{font-size:13px;letter-spacing:2px;color:var(--soft);font-weight:700;white-space:nowrap}
+.kpi .kp b{font-size:28px;color:var(--red-text,#C70018);line-height:1.2;white-space:nowrap}
+.kpi .kp b i{font-style:normal;font-family:'Noto Sans TC',sans-serif;font-size:14px;color:var(--ink);margin-left:3px;font-weight:700}
+.kpi .per{font-size:12px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px}
+.sumbar{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;background:var(--ink);color:var(--paper);border-radius:18px;padding:22px 32px;margin-bottom:24px}
+.sumbar small{font-size:14px;letter-spacing:3px;color:var(--gold);font-weight:700;width:100%}
+.sumbar div{display:flex;align-items:baseline;gap:8px}
+.sumbar b{font-size:clamp(30px,3.6vw,44px)}
+.sumbar span{font-size:16px;color:var(--cream)}
+.foot-note{margin-top:28px;font-size:15px;color:var(--soft)}
 .note{display:flex;align-items:center;gap:16px;margin-top:40px;font-size:19px;color:var(--soft);flex-wrap:wrap}
 .tag{background:var(--ink);color:var(--gold);font-size:15px;font-weight:700;letter-spacing:3px;padding:6px 16px;border-radius:20px}
 
@@ -137,6 +149,24 @@ a.tool.on:hover{transform:translateY(-3px)}
 }
 @media(max-width:600px){.chapters{grid-template-columns:1fr}}
 @media(min-width:601px) and (max-width:1100px){.chapters:not(.two){grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.cases-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.cases-tabs button{font:inherit;font-size:17px;font-weight:700;padding:10px 24px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cases-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.case{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.case .vid{position:relative;aspect-ratio:16/9;background:#0D0D14;cursor:pointer}
+.case .vid img,.case .vid video{width:100%;height:100%;object-fit:cover;display:block}
+.case .vid .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(232,0,29,.92);display:flex;align-items:center;justify-content:center}
+.case .vid .play:after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.case .info{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.case .tg{font-size:14px;letter-spacing:2px;color:var(--red);font-weight:700}
+.case b{font-size:22px;line-height:1.4}
+.case p{font-size:16px;color:var(--soft)}
+.cases-empty{grid-column:1/-1;padding:40px;text-align:center;color:#8a8576;border:1px dashed var(--line);border-radius:20px}
+@media(max-width:900px){.cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){.cases{grid-template-columns:1fr}}
+section{scroll-margin-top:96px}
 </style>
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
@@ -176,9 +206,10 @@ a.tool.on:hover{transform:translateY(-3px)}
 
 <section id="chapters" class="wrap" style="padding-top:0">
   <div class="head"><div class="eyebrow" style="color:var(--red)">CHAPTERS</div><h2 class="serif">分會與例會資訊</h2></div>
-  <div class="chapters"><div class="ch"><div class="top"><b class="serif">聚財</b><i class="">實體</i></div><div class="r"><span>成立</span><p>2015 年 3 月 6 日</p></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>本會期主席</span><p>洪世煌｜網紅行銷</p></div><div class="r"><span>例會</span><p>每週五　6:45–8:30</p></div><div class="r"><span>地點</span><p>新板希爾頓宴會廳 2 樓 DE 廳（有時因場地關係會微調）</p></div><a class="fb" href="https://www.facebook.com/jucai.chapter" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚財分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚大</b><i class="">實體</i></div><div class="r"><span>成立</span><p>2024 年 4 月 24 日</p></div><div class="r"><span>董事顧問</span><p>林綉蓉　董事顧問</p></div><div class="r"><span>本會期主席</span><p>陳顗淋｜產物保險</p></div><div class="r"><span>例會</span><p>每週三　6:45–8:30</p></div><div class="r"><span>地點</span><p>板橋晶宴會館 8 樓采劇場（有時因場地關係會微調）</p></div><a class="fb" href="https://www.facebook.com/judachapter" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚大分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚富</b><i class="">實體</i></div><div class="r"><span>成立</span><p>2025 年 3 月 14 日</p></div><div class="r"><span>董事顧問</span><p>吳宗憲　董事顧問</p></div><div class="r"><span>本會期主席</span><p>楊凱雯｜企業律師</p></div><div class="r"><span>例會</span><p>每週三　6:45–8:30</p></div><div class="r"><span>地點</span><p>TCCC 台灣文創訓練中心 新北板橋館（有時因場地關係會微調）</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61566983488769" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚富分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚道</b><i class="">實體</i></div><div class="r"><span>成立</span><p>2026 年 2 月 1 日</p></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>本會期主席</span><p>柯昀希｜體態管理</p></div><div class="r"><span>例會</span><p>每週二　6:45–8:30</p></div><div class="r"><span>地點</span><p>新板希爾頓 3 樓會議室 4（有時因場地關係會微調）</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61585491971064" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚道分會臉書</span><em>→</em></a></div></div>
+  <div class="chapters"><div class="ch"><div class="top"><b class="serif">聚財</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">3,622<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">7,425 萬</b></div><div class="per">統計期間　2025/12/1 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2015 年 3 月 6 日</p></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>本會期主席</span><p>洪世煌｜網紅行銷</p></div><div class="r"><span>例會</span><p>每週五　6:45–8:30</p></div><div class="r"><span>地點</span><p>新板希爾頓　宴會廳 2 樓 DE 廳</p></div><a class="fb" href="https://www.facebook.com/jucai.chapter" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚財分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚大</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">1,441<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">1.03 億</b></div><div class="per">統計期間　2025/12/1 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2024 年 4 月 24 日</p></div><div class="r"><span>董事顧問</span><p>林綉蓉　董事顧問</p></div><div class="r"><span>本會期主席</span><p>陳顗淋｜產物保險</p></div><div class="r"><span>例會</span><p>每週三　6:45–8:30</p></div><div class="r"><span>地點</span><p>板橋晶宴會館　8 樓采劇場</p></div><a class="fb" href="https://www.facebook.com/judachapter" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚大分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚富</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">330<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">2,120 萬</b></div><div class="per">統計期間　2025/12/1 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2025 年 3 月 14 日</p></div><div class="r"><span>董事顧問</span><p>吳宗憲　董事顧問</p></div><div class="r"><span>本會期主席</span><p>楊凱雯｜企業律師</p></div><div class="r"><span>例會</span><p>每週三　6:45–8:30</p></div><div class="r"><span>地點</span><p>TCCC 台灣文創訓練中心　新北板橋館</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61566983488769" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚富分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚道</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">979<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">3,118 萬</b></div><div class="per">統計期間　2026/2/1 成立 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2026 年 2 月 1 日</p></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>本會期主席</span><p>柯昀希｜體態管理</p></div><div class="r"><span>例會</span><p>每週二　6:45–8:30</p></div><div class="r"><span>地點</span><p>新板希爾頓　3 樓會議室 4</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61585491971064" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚道分會臉書</span><em>→</em></a></div></div>
   <div class="note"><span class="tag">籌備中</span><span>歡迎來賓與夥伴一起加入共同創立</span></div>
   <div class="chapters two"><div class="ch prep"><div class="top"><b class="serif">聚盛籌備會</b><i class="on">線上</i></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>例會</span><p>每週四　6:45–8:15</p></div><div class="r"><span>地點</span><p>ZOOM（連結請洽分會）</p></div><div class="r"><span>首場正式例會</span><p>2027 年 1 月 7 日</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61594759066416" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚盛籌備會臉書</span><em>→</em></a></div><div class="ch prep"><div class="top"><b class="serif">聚美好籌備會</b><i class="on">線上</i></div><div class="r"><span>董事顧問</span><p>吳宗憲　董事顧問</p></div><div class="r"><span>例會</span><p>每週四　6:45–8:15</p></div><div class="r"><span>地點</span><p>ZOOM（連結請洽分會）</p></div></div></div>
+<p class="foot-note">例會場地偶有調整，請以分會通知為準。</p>
 </section>
 
 <section class="dark wrap">
@@ -190,11 +221,42 @@ a.tool.on:hover{transform:translateY(-3px)}
   </div>
 </section>
 
+<section id="cases" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">TESTIMONIALS</div><h2 class="serif">BNI 見證案例</h2></div>
+  <div class="cases" id="caseGrid"></div>
+</section>
+
+<script>
+(function(){
+  /* 要增減影片，只要改這個清單：t=標題，d=說明，f=影片檔名，p=封面圖檔名 */
+  var CASES=[
+    {ch:"",t:"BNI 見證影片",d:"",f:"case-juful.mp4",p:"case-juful.jpg"},
+    {ch:"",t:"一場早餐會議，改寫了我的 BNI 人生",d:"HKIC 2019 ｜美容儀器製造商",f:"case-hkic.mp4",p:"case-hkic.jpg"},
+    {ch:"",t:"由普通會員到領導團隊副主席",d:"陳漢文 Ivan Chan ｜辦公室設計",f:"case-ivan.mp4",p:"case-ivan.jpg"},
+    {ch:"",t:"糖葫蘆見證案例",d:"夜市攤商的 BNI 故事",f:"case-tanghulu.mp4",p:"case-tanghulu.jpg"},
+    {ch:"",t:"300 壯士",d:"從農夫到 BNI 會員",f:"case-300.mp4",p:"case-300.jpg"}
+  ];
+  var grid=document.getElementById("caseGrid");
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    var list=CASES;
+    grid.innerHTML=list.length?list.map(function(c,i){
+      return '<div class="case"><div class="vid" data-f="'+esc(c.f)+'"><img src="'+esc(c.p)+'" alt="'+esc(c.t)+'" loading="lazy"><span class="play"></span></div><div class="info">'+'<span class="tg">BNI 見證</span>'+'<b class="serif">'+esc(c.t)+'</b>'+(c.d?'<p>'+esc(c.d)+'</p>':'')+'</div></div>';
+    }).join(""):'';
+  }
+  grid.addEventListener("click",function(e){
+    var v=e.target.closest(".vid");if(!v||v.querySelector("video"))return;
+    v.innerHTML='<video src="'+v.getAttribute("data-f")+'" controls autoplay playsinline preload="auto"></video>';
+  });
+  render();
+})();
+</script>
+
 <section id="tools" class="wrap">
   <div class="head"><div class="eyebrow" style="color:var(--red)">RESOURCES</div><h2 class="serif">夥伴的工具箱</h2></div>
   <div class="tools">
     <a class="tool on" href="training.html"><small>TRAINING</small><b>培訓公告</b><p>報名、行事曆、延期申請</p></a>
-    <div class="tool"><small>CASES</small><b>成功案例</b><p>夥伴怎麼把引薦變成生意</p><span class="soon">即將上線</span></div>
+    <a class="tool on" href="#cases"><small>CASES</small><b>見證案例</b><p>夥伴怎麼把引薦變成生意</p></a>
     <div class="tool"><small>SLIDES</small><b>簡報與資料</b><p>區域簡報、培訓講義</p><span class="soon">即將上線</span></div>
     <div class="tool"><small>VIDEOS</small><b>影片</b><p>說明會、分享、活動花絮</p><span class="soon">即將上線</span></div>
   </div>
