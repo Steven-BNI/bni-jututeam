@@ -171,7 +171,8 @@ section{scroll-margin-top:96px}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
 .act{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0}
 .act .pic{position:relative;flex:none;width:100%;aspect-ratio:16/10;background:#0D0D14}
-.act .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.act .pic{overflow:hidden}
+.act .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .act .cnt{position:absolute;right:14px;bottom:14px;background:rgba(13,13,20,.78);color:#fff;font-size:14px;padding:6px 14px;border-radius:20px}
 .act .info{padding:24px 28px 28px;display:flex;flex-direction:column;gap:8px}
 .act .dt{font-family:'Oswald',sans-serif;font-size:22px;color:var(--red);letter-spacing:1px}
@@ -272,7 +273,7 @@ section{padding-top:56px;padding-bottom:56px}
 (function(){
   /* 新增活動：複製一組 {…} 即可。date=日期，t=標題，d=一句說明，imgs=照片檔名（第一張當封面） */
   var ACTS=[
-    {date:"2026/11/11",t:"第一屆億元講座　你的生意，下一個突破",d:"BNI 聚團隊區域講座｜台北新板希爾頓酒店",imgs:["act-1111-2.jpg","act-1111-3.jpg","act-1111-1.jpg"]},
+    {date:"2026/11/11",t:"第一屆億元講座　你的生意，下一個突破",d:"BNI 聚團隊區域講座｜台北新板希爾頓酒店",imgs:["act-1111-4.jpg","act-1111-2.jpg","act-1111-3.jpg","act-1111-1.jpg"]},
     {date:"2026/09/19",t:"區域聯合團健活動",d:"凝聚團隊，向心力滿分",imgs:["act-0919-1.jpg","act-0919-2.jpg","act-0919-3.jpg"]}
   ];
   var grid=document.getElementById("actGrid"),lb=document.getElementById("lb"),im=document.getElementById("lbImg"),cap=document.getElementById("lbCap"),ca=0,ci=0;
