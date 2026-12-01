@@ -125,3 +125,5 @@ table{color:var(--ink)}
   .sn-partner>button.sn-cta{display:block!important;width:100%;margin:12px 0 0;text-align:left!important;border:0!important;border-bottom:2px solid var(--gold)!important;border-radius:0!important;padding:14px 10px!important;pointer-events:none}
   .sn-menu .sn-drop a.sep{color:var(--gold);border-top:0}
 }
+
+.sn-partner>button.sn-cta.cur{background:var(--gold);color:var(--ink)!important}
