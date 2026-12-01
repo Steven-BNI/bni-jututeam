@@ -11,185 +11,303 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BNI 聚團隊｜當責 · 連結 · 成效</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;600;700&display=swap" rel="stylesheet">
+<title>BNI 新北市西A區｜聚團隊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --red: #E8001D;
-  --bg: #0d0d14;
-  --surface: #16161f;
-  --border: rgba(255,255,255,0.08);
-  --muted: #7a7a99;
-  --green: #00d97e;
-  --yellow: #ffd94a;
+:root{--red:#E8001D;--ink:#0D0D14;--gold:#C9A84C;--paper:#FAF8F4;--line:#E6E1D6;--soft:#4A4A55;--cream:#D8D2C2}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.serif{font-family:'Noto Serif TC',serif;font-weight:900}
+.num{font-family:'Oswald',sans-serif;font-weight:700;line-height:1}
+.wrap{padding-left:clamp(20px,6.7vw,96px);padding-right:clamp(20px,6.7vw,96px)}
+.eyebrow{font-family:'Oswald',sans-serif;font-size:15px;letter-spacing:6px;font-weight:500}
+
+/* 導覽 */
+.nav{background:var(--ink);color:var(--paper);height:88px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.brand b{display:block;font-size:24px;line-height:1.1}
+.brand small{display:block;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:3px;color:var(--gold)}
+.menu{display:flex;align-items:center;gap:36px;font-size:17px;color:var(--cream)}
+.menu a:hover{color:#fff}
+.btn-member{border:2px solid var(--gold);color:var(--gold);font-weight:700;padding:8px 24px;border-radius:30px}
+.btn-member:hover{background:var(--gold);color:var(--ink)}
+
+/* 英雄 */
+.hero{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;padding-top:96px}
+.hero .big{position:absolute;right:-120px;top:-80px;font-size:900px;line-height:1;color:rgba(232,0,29,.10);pointer-events:none}
+.hero-in{position:relative;max-width:860px;display:flex;flex-direction:column;gap:28px}
+.hero .loc{font-family:'Oswald',sans-serif;font-size:16px;letter-spacing:8px;color:var(--gold)}
+.hero h1{font-size:clamp(32px,4.4vw,64px);line-height:1.2}
+.hero .sub{font-size:clamp(22px,2.4vw,34px);color:var(--gold);letter-spacing:.3em;margin-top:-8px}
+.hero p{font-size:clamp(18px,1.7vw,24px);line-height:1.7;color:var(--cream);max-width:700px}
+.cta{display:flex;gap:16px;flex-wrap:wrap;margin-top:8px}
+.b-red{background:var(--red);color:#fff;font-size:20px;font-weight:700;padding:16px 40px;border-radius:40px}
+.b-red:hover{background:#c4001a}
+.b-line{border:2px solid var(--gold);color:var(--gold);font-size:20px;font-weight:700;padding:14px 40px;border-radius:40px}
+.b-line:hover{background:var(--gold);color:var(--ink)}
+.stats{position:relative;margin-top:96px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(201,168,76,.35)}
+.stat{padding:40px 0 40px 40px;border-left:1px solid rgba(201,168,76,.35)}
+.stat:first-child{padding-left:0;border-left:0}
+.stat .num{font-size:clamp(40px,5vw,72px)}
+.stat .num span{font-size:.5em}
+.stat div:last-child{font-size:19px;color:var(--gold);margin-top:6px}
+
+/* 區塊 */
+section{padding-top:104px;padding-bottom:104px}
+section h2{font-size:clamp(34px,3.6vw,52px);line-height:1.25;margin-top:12px}
+.head{margin-bottom:48px}
+.vision{background:var(--ink);color:var(--paper);border-radius:24px;padding:48px 56px}
+.vision small{display:block;font-size:16px;letter-spacing:6px;color:var(--gold);font-weight:700;margin-bottom:16px}
+.vision p{font-size:clamp(26px,3vw,44px);line-height:1.35}
+.mission{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);margin-top:48px}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end}
+.mcard small{font-size:14px;letter-spacing:4px;color:var(--red);font-weight:700}
+.mcard p{font-size:clamp(26px,2.5vw,36px)}
+.mcard.red{background:var(--red);color:#fff}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--gold)}
+
+.chapters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.chapters.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:20px}
+.ch{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.ch .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ch .top b{font-size:40px;color:var(--red);line-height:1.1}
+.ch .top i{font-style:normal;font-size:14px;font-weight:700;letter-spacing:2px;border:1.5px solid var(--ink);border-radius:20px;padding:2px 12px;white-space:nowrap}
+.ch .top i.on{background:var(--ink);color:var(--gold);border-color:var(--ink)}
+.ch .r span{display:block;font-size:13px;letter-spacing:2px;color:var(--soft);font-weight:700}
+.ch .r p{font-size:17px;line-height:1.5}
+.fb{margin-top:auto;display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:16px;padding:13px 18px;border-radius:14px;transition:background .15s}
+.fb svg{flex-shrink:0;color:var(--gold)}
+.fb span{flex:1}
+.fb em{font-style:normal;color:var(--gold)}
+.fb:hover{background:var(--red)}
+.fb:hover svg,.fb:hover em{color:#fff}
+.ch .r:last-of-type{margin-bottom:6px}
+.ch.prep{background:var(--paper);border-style:dashed}
+.ch.prep .top b{font-size:32px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.kpi .kp{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.kpi .kp span{font-size:13px;letter-spacing:2px;color:var(--soft);font-weight:700;white-space:nowrap}
+.kpi .kp b{font-size:28px;color:var(--red-text,#C70018);line-height:1.2;white-space:nowrap}
+.kpi .kp b i{font-style:normal;font-family:'Noto Sans TC',sans-serif;font-size:14px;color:var(--ink);margin-left:3px;font-weight:700}
+.kpi .per{font-size:12px;color:var(--soft);border-top:1px dashed var(--line);padding-top:8px}
+.sumbar{display:flex;flex-wrap:wrap;gap:12px 40px;align-items:baseline;background:var(--ink);color:var(--paper);border-radius:18px;padding:22px 32px;margin-bottom:24px}
+.sumbar small{font-size:14px;letter-spacing:3px;color:var(--gold);font-weight:700;width:100%}
+.sumbar div{display:flex;align-items:baseline;gap:8px}
+.sumbar b{font-size:clamp(30px,3.6vw,44px)}
+.sumbar span{font-size:16px;color:var(--cream)}
+.foot-note{margin-top:28px;font-size:15px;color:var(--soft)}
+.note{display:flex;align-items:center;gap:16px;margin-top:40px;font-size:19px;color:var(--soft);flex-wrap:wrap}
+.tag{background:var(--ink);color:var(--gold);font-size:15px;font-weight:700;letter-spacing:3px;padding:6px 16px;border-radius:20px}
+
+.dark{background:var(--ink);color:var(--paper)}
+.miles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.mile{border:1px solid rgba(201,168,76,.45);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:28px}
+.mile.red{background:var(--red);border-color:var(--red)}
+.mile h3{font-family:'Oswald',sans-serif;font-size:32px;color:var(--gold)}
+.mile.red h3{color:#fff}
+.mile .num{font-size:clamp(36px,3.4vw,48px)}
+.mile small{display:block;font-size:17px;color:var(--cream);margin-top:8px;font-family:'Noto Sans TC',sans-serif;font-weight:400}
+.mile.red small{color:#FFE3E6}
+.mile .row{display:flex;flex-direction:column;gap:18px}
+
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;min-height:200px;display:flex;flex-direction:column;gap:12px}
+.tool small{font-size:14px;letter-spacing:4px;color:var(--red);font-weight:700}
+.tool b{font-size:28px}
+.tool p{font-size:17px;color:var(--soft)}
+a.tool.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+a.tool.on small{color:var(--gold)}
+a.tool.on p{color:var(--cream)}
+a.tool.on:hover{transform:translateY(-3px)}
+.tool .soon{margin-top:auto;font-size:14px;color:#8a8576}
+
+.join{background:var(--red);color:#fff;padding-top:80px;padding-bottom:80px;display:flex;align-items:center;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.join h2{font-size:clamp(30px,3.4vw,48px);margin:0 0 12px}
+.join p{font-size:22px;color:#FFE3E6}
+.b-dark{background:var(--ink);color:#fff;font-size:22px;font-weight:700;padding:18px 48px;border-radius:44px;white-space:nowrap}
+
+
+@media(max-width:900px){
+  .nav{height:72px}
+  .menu a:not(.btn-member){display:none}
+  .hero{padding-top:64px}
+  .hero .big{font-size:520px;right:-80px}
+  .stats{margin-top:56px}
+  .stat{padding:28px 0 28px 16px}
+  .stat div:last-child{font-size:14px}
+  section{padding-top:72px;padding-bottom:72px}
+  .vision{padding:32px 28px}
+  .mission{grid-template-columns:1fr;gap:12px}
+  .arrow{transform:rotate(90deg);height:28px}
+  .chapters,.tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .chapters.two{grid-template-columns:1fr}
+    .miles{grid-template-columns:1fr}
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-body { background:var(--bg); color:#fff; font-family:'Noto Sans TC',sans-serif; min-height:100vh; }
+@media(max-width:600px){.chapters{grid-template-columns:1fr}}
+@media(min-width:601px) and (max-width:1100px){.chapters:not(.two){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Header */
-.header { background:linear-gradient(135deg,#0d0d14 0%,#1a0a0f 100%); padding:40px 24px 36px; border-bottom:2px solid var(--red); position:relative; overflow:hidden; text-align:center; }
-.header::before { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:radial-gradient(ellipse at 50% 0%, rgba(232,0,29,0.08) 0%, transparent 70%); }
-.header::after { content:'BNI'; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-family:'Oswald',sans-serif; font-size:200px; font-weight:900; color:rgba(232,0,29,0.04); letter-spacing:-4px; white-space:nowrap; pointer-events:none; }
-.header-eyebrow { font-family:'Oswald',sans-serif; font-size:11px; letter-spacing:6px; color:var(--red); margin-bottom:12px; position:relative; }
-.header-title { font-family:'Oswald',sans-serif; font-size:42px; font-weight:700; color:#fff; line-height:1.1; margin-bottom:8px; position:relative; }
-.header-title em { color:var(--red); font-style:normal; }
-.header-sub { font-size:15px; color:var(--muted); position:relative; letter-spacing:2px; }
+.cases-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.cases-tabs button{font:inherit;font-size:17px;font-weight:700;padding:10px 24px;border-radius:30px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.cases-tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.case{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.case .vid{position:relative;aspect-ratio:16/9;background:#0D0D14;cursor:pointer}
+.case .vid img,.case .vid video{width:100%;height:100%;object-fit:cover;display:block}
+.case .vid .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:rgba(232,0,29,.92);display:flex;align-items:center;justify-content:center}
+.case .vid .play:after{content:"";border-left:20px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.case .info{padding:20px 24px 24px;display:flex;flex-direction:column;gap:8px}
+.case .tg{font-size:14px;letter-spacing:2px;color:var(--red);font-weight:700}
+.case b{font-size:22px;line-height:1.4}
+.case p{font-size:16px;color:var(--soft)}
+.cases-empty{grid-column:1/-1;padding:40px;text-align:center;color:#8a8576;border:1px dashed var(--line);border-radius:20px}
+@media(max-width:900px){.cases{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:600px){.cases{grid-template-columns:1fr}}
+section{scroll-margin-top:96px}
 
-/* Main content */
-.main { padding:24px 16px 40px; max-width:600px; margin:0 auto; }
-
-/* Section label */
-.section-label { font-size:13px; color:var(--muted); letter-spacing:3px; margin:24px 0 12px; }
-
-/* Menu cards */
-.menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:8px; }
-.menu-card { background:var(--surface); border-radius:14px; padding:22px 18px; text-decoration:none; color:#fff; display:flex; flex-direction:column; gap:10px; border:1px solid var(--border); transition:all 0.2s; position:relative; overflow:hidden; }
-.menu-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:var(--accent,var(--border)); transition:opacity 0.2s; }
-.menu-card:hover { border-color:var(--accent,var(--red)); transform:translateY(-2px); }
-.menu-icon { font-size:32px; }
-.menu-name { font-size:17px; font-weight:700; color:#fff; }
-.menu-desc { font-size:13px; color:var(--muted); line-height:1.6; }
-
-/* Card accent colors */
-.card-weekly { --accent: #00d97e; }
-.card-training { --accent: #ffd94a; }
-.card-calendar { --accent: #7c7cff; }
-.card-members { --accent: #ff9f40; }
-
-/* Full width card */
-.menu-card-full { grid-column: 1 / -1; flex-direction:row; align-items:center; gap:16px; }
-.menu-card-full .menu-icon { font-size:32px; flex-shrink:0; }
-.menu-card-full .menu-info { flex:1; }
-.menu-card-full .menu-arrow { color:var(--muted); font-size:20px; flex-shrink:0; }
-
-/* DNA section */
-.dna-card { background:#13131a; border:1px solid rgba(232,0,29,0.3); border-radius:14px; padding:20px 16px; text-decoration:none; color:#fff; display:flex; align-items:center; gap:16px; transition:all 0.2s; margin-top:8px; }
-.dna-card:hover { border-color:var(--red); background:#1a0a0f; }
-.dna-icon { font-size:28px; flex-shrink:0; }
-.dna-info { flex:1; }
-.dna-name { font-size:17px; font-weight:700; color:var(--red); margin-bottom:4px; }
-.dna-desc { font-size:13px; color:var(--muted); line-height:1.6; }
-.dna-arrow { color:var(--red); font-size:20px; flex-shrink:0; }
-
-/* Footer */
-.footer { text-align:center; padding:24px 16px; color:var(--muted); font-size:13px; letter-spacing:2px; border-top:1px solid var(--border); }
-
-/* ── 電腦版優化 ── */
-@media (min-width: 768px) {
-  .main { max-width: 900px; padding: 40px 32px; }
-  .menu-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .menu-card { padding: 28px 24px; }
-  .menu-icon { font-size: 40px; }
-  .menu-name { font-size: 19px; }
-  .menu-desc { font-size: 14px; }
-  .header { padding: 60px 40px 50px; }
-  .header-title { font-size: 64px; }
-  .header-sub { font-size: 18px; letter-spacing: 4px; }
-  .dna-card { padding: 28px 24px; }
-  .dna-name { font-size: 20px; }
-  .dna-desc { font-size: 14px; }
-  .section-label { font-size: 15px; margin: 36px 0 16px; }
-}
-@media (min-width: 1100px) {
-  .main { max-width: 1100px; }
-  .menu-grid { grid-template-columns: repeat(4, 1fr); }
-}
-/* ── 統一導覽列 ── */
-.nav-bar {
-  background: #13131a;
-  border-bottom: 1px solid rgba(255,255,255,0.08);
-  padding: 10px 16px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  overflow-x: auto;
-  scrollbar-width: none;
-  position: sticky;
-  top: 0;
-  z-index: 50;
-}
-.nav-bar::-webkit-scrollbar { display: none; }
-.nav-btn {
-  padding: 8px 14px;
-  border-radius: 8px;
-  border: 1px solid rgba(255,255,255,0.1);
-  background: transparent;
-  color: #7a7a99;
-  font-size: 13px;
-  font-family: 'Noto Sans TC', sans-serif;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: none;
-  transition: all 0.2s;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.nav-btn:hover { border-color: #E8001D; color: #E8001D; }
-.nav-btn.active { background: #E8001D; border-color: #E8001D; color: #fff; }
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.act{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0}
+.act .pic{position:relative;flex:none;width:100%;aspect-ratio:16/10;background:#0D0D14}
+.act .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.act .cnt{position:absolute;right:14px;bottom:14px;background:rgba(13,13,20,.78);color:#fff;font-size:14px;padding:6px 14px;border-radius:20px}
+.act .info{padding:24px 28px 28px;display:flex;flex-direction:column;gap:8px}
+.act .dt{font-family:'Oswald',sans-serif;font-size:22px;color:var(--red);letter-spacing:1px}
+.act b{font-size:26px;line-height:1.4}
+.act p{font-size:17px;color:var(--soft)}
+.act:hover{transform:translateY(-3px)}
+.lb{position:fixed;inset:0;background:rgba(13,13,20,.94);z-index:200;display:none;align-items:center;justify-content:center;flex-direction:column;padding:56px 16px 24px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:8px}
+.lb .cap{color:#fff;margin-top:16px;font-size:17px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:24px;cursor:pointer}
+.lb .x{top:14px;right:14px}.lb .pv{left:14px;top:50%}.lb .nx{right:14px;top:50%}
+@media(max-width:700px){.acts{grid-template-columns:1fr}.act b{font-size:22px}}
 </style>
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-eyebrow">新北市西A區</div>
-  <div class="header-title">BNI <em>聚團隊</em></div>
-  <div class="header-sub">當責 · 連結 · 成效</div>
-</div>
-
-<div class="main">
-
-  <div class="section-label">功能選單</div>
-
-  <div class="menu-grid">
-    <a href="/bni-jututeam/dna-home.html" class="menu-card" style="--accent:#E8001D">
-      <div class="menu-icon">🔒</div>
-      <div class="menu-name">DnA 專區</div>
-      <div class="menu-desc">董事顧問・大使<br>需要密碼才能進入</div>
-    </a>
-
-    <a href="/bni-jututeam/founding.html" class="menu-card" style="--accent:#00d97e">
-      <div class="menu-icon">🚀</div>
-      <div class="menu-name">籌備分會進度</div>
-      <div class="menu-desc">用夢想組建團隊<br>用團隊實現夢想</div>
-    </a>
-
-    <a href="/bni-jututeam/training.html" class="menu-card card-training">
-      <div class="menu-icon">🎓</div>
-      <div class="menu-name">培訓公告</div>
-      <div class="menu-desc">近期培訓場次<br>報名進度・嘉賓介紹</div>
-    </a>
-
-    <a href="/bni-jututeam/calendar.html" class="menu-card card-calendar">
-      <div class="menu-icon">📅</div>
-      <div class="menu-name">區域行事曆</div>
-      <div class="menu-desc">區域培訓・總部活動<br>各分會大型活動</div>
-    </a>
-
-    <a href="/bni-jututeam/gold.html" class="menu-card" style="--accent:#C9A84C">
-      <div class="menu-icon">🥇</div>
-      <div class="menu-name">金質獎章榮耀牆</div>
-      <div class="menu-desc">雙金質・金質<br>獎章得主</div>
-    </a>
-
-    <a href="/bni-jututeam/members.html" class="menu-card card-members">
-      <div class="menu-icon">👥</div>
-      <div class="menu-name">成員介紹</div>
-      <div class="menu-desc">聚團隊成員資料<br>專業別・聯絡資訊</div>
-    </a>
+<main id="top">
+<div class="hero wrap">
+  <div class="big serif">聚</div>
+  <div class="hero-in">
+    <div class="loc">板橋　土城　三峽</div>
+    <h1 class="serif">BNI 新北市西A區</h1>
+    <div class="sub serif">聚團隊</div>
+    <div class="cta">
+      <a class="b-red" href="#about">認識聚團隊</a>
+      <a class="b-line" href="training.html">看培訓與活動</a>
+    </div>
   </div>
-
+  <div class="stats">
+    <div class="stat"><div class="num">1,200</div><div>2028 年區域人數</div></div>
+    <div class="stat"><div class="num">24</div><div>2028 年分會數</div></div>
+    <div class="stat"><div class="num">60+<span>億</span></div><div>2028 年引薦價值</div></div>
+  </div>
 </div>
 
-<div class="footer">BNI 聚團隊 · 新北市西A區</div>
+<section id="about" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">VISION · MISSION</div><h2 class="serif">我們為什麼存在</h2></div>
+  <div class="vision"><small>區域願景</small><p class="serif">打造可複製、可傳承、可長期運作的商務系統</p></div>
+  <div class="mission">
+    <div class="mcard"><small>區域使命</small><p class="serif">以當責為底</p></div>
+    <div class="arrow">→</div>
+    <div class="mcard"><small>&nbsp;</small><p class="serif">連結為橋</p></div>
+    <div class="arrow">→</div>
+    <div class="mcard red"><small>&nbsp;</small><p class="serif">成效為目的</p></div>
+  </div>
+</section>
+
+<section id="chapters" class="wrap" style="padding-top:0">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">CHAPTERS</div><h2 class="serif">分會與例會資訊</h2></div>
+  <div class="chapters"><div class="ch"><div class="top"><b class="serif">聚財</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">3,622<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">7,425 萬</b></div><div class="per">統計期間　2025/12/1 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2015 年 3 月 6 日</p></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>本會期主席</span><p>洪世煌｜網紅行銷</p></div><div class="r"><span>例會</span><p>每週五　6:45–8:30</p></div><div class="r"><span>地點</span><p>新板希爾頓　宴會廳 2 樓 DE 廳</p></div><a class="fb" href="https://www.facebook.com/jucai.chapter" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚財分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚大</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">1,441<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">1.03 億</b></div><div class="per">統計期間　2025/12/1 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2024 年 4 月 24 日</p></div><div class="r"><span>董事顧問</span><p>林綉蓉　董事顧問</p></div><div class="r"><span>本會期主席</span><p>陳顗淋｜產物保險</p></div><div class="r"><span>例會</span><p>每週三　6:45–8:30</p></div><div class="r"><span>地點</span><p>板橋晶宴會館　8 樓采劇場</p></div><a class="fb" href="https://www.facebook.com/judachapter" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚大分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚富</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">330<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">2,120 萬</b></div><div class="per">統計期間　2025/12/1 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2025 年 3 月 14 日</p></div><div class="r"><span>董事顧問</span><p>吳宗憲　董事顧問</p></div><div class="r"><span>本會期主席</span><p>楊凱雯｜企業律師</p></div><div class="r"><span>例會</span><p>每週三　6:45–8:30</p></div><div class="r"><span>地點</span><p>TCCC 台灣文創訓練中心　新北板橋館</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61566983488769" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚富分會臉書</span><em>→</em></a></div><div class="ch"><div class="top"><b class="serif">聚道</b><i class="">實體</i></div><div class="kpi"><div class="kp"><span>累計引薦</span><b class="num">979<i>筆</i></b></div><div class="kp"><span>引薦金額</span><b class="num">3,118 萬</b></div><div class="per">統計期間　2026/2/1 成立 – 2026/11/30</div></div><div class="r"><span>成立</span><p>2026 年 2 月 1 日</p></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>本會期主席</span><p>柯昀希｜體態管理</p></div><div class="r"><span>例會</span><p>每週二　6:45–8:30</p></div><div class="r"><span>地點</span><p>新板希爾頓　3 樓會議室 4</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61585491971064" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚道分會臉書</span><em>→</em></a></div></div>
+  <div class="note"><span class="tag">籌備中</span><span>歡迎來賓與夥伴一起加入共同創立</span></div>
+  <div class="chapters two"><div class="ch prep"><div class="top"><b class="serif">聚盛籌備會</b><i class="on">線上</i></div><div class="r"><span>董事顧問</span><p>周令璿　執行董事</p></div><div class="r"><span>例會</span><p>每週四　6:45–8:15</p></div><div class="r"><span>地點</span><p>ZOOM（連結請洽分會）</p></div><div class="r"><span>首場正式例會</span><p>2027 年 1 月 7 日</p></div><a class="fb" href="https://www.facebook.com/profile.php?id=61594759066416" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.5-3.3h-3.3V8.4c0-.9.4-1.7 1.8-1.7h1.6V3.8c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.7H7.600v3.300h2.800V22h3.100z"/></svg><span>聚盛籌備會臉書</span><em>→</em></a></div><div class="ch prep"><div class="top"><b class="serif">聚美好籌備會</b><i class="on">線上</i></div><div class="r"><span>董事顧問</span><p>吳宗憲　董事顧問</p></div><div class="r"><span>例會</span><p>每週四　6:45–8:15</p></div><div class="r"><span>地點</span><p>ZOOM（連結請洽分會）</p></div></div></div>
+<p class="foot-note">例會場地偶有調整，請以分會通知為準。</p>
+</section>
+
+<section class="dark wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--gold)">MILESTONES</div><h2 class="serif">三個里程碑，走向 3,000 人</h2></div>
+  <div class="miles">
+    <div class="mile"><h3>2028</h3><div class="row"><div class="num">1,200<small>人</small></div><div class="num">24<small>個分會</small></div><div class="num">60+ 億<small>引薦價值</small></div></div></div>
+    <div class="mile"><h3>2032</h3><div class="row"><div class="num">2,000<small>人</small></div><div class="num">36<small>個分會</small></div><div class="num">100+ 億<small>引薦價值</small></div></div></div>
+    <div class="mile red"><h3>2035</h3><div class="row"><div class="num">3,000<small>人</small></div><div class="num">50<small>個分會</small></div><div class="num">200+ 億<small>引薦價值</small></div></div></div>
+  </div>
+</section>
+
+<section id="events" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">RECENT EVENTS</div><h2 class="serif">近期活動</h2></div>
+  <div class="acts" id="actGrid"></div>
+</section>
+<div class="lb" id="lb"><button class="x" type="button" aria-label="關閉">×</button><button class="pv" type="button" aria-label="上一張">‹</button><img id="lbImg" alt=""><div class="cap" id="lbCap"></div><button class="nx" type="button" aria-label="下一張">›</button></div>
+<script>
+(function(){
+  /* 新增活動：複製一組 {…} 即可。date=日期，t=標題，d=一句說明，imgs=照片檔名（第一張當封面） */
+  var ACTS=[
+    {date:"2026/11/11",t:"第一屆億元講座　你的生意，下一個突破",d:"BNI 聚團隊區域講座｜台北新板希爾頓酒店",imgs:["act-1111-2.jpg","act-1111-3.jpg","act-1111-1.jpg"]},
+    {date:"2026/09/19",t:"區域聯合團健活動",d:"凝聚團隊，向心力滿分",imgs:["act-0919-1.jpg","act-0919-2.jpg","act-0919-3.jpg"]}
+  ];
+  var grid=document.getElementById("actGrid"),lb=document.getElementById("lb"),im=document.getElementById("lbImg"),cap=document.getElementById("lbCap"),ca=0,ci=0;
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  grid.innerHTML=ACTS.map(function(a,i){return '<button type="button" class="act" data-i="'+i+'"><div class="pic"><img src="'+esc(a.imgs[0])+'" alt="'+esc(a.t)+'" loading="lazy"><span class="cnt">'+a.imgs.length+' 張照片</span></div><div class="info"><span class="dt">'+esc(a.date)+'</span><b class="serif">'+esc(a.t)+'</b><p>'+esc(a.d)+'</p></div></button>'}).join("");
+  function show(){var a=ACTS[ca];im.src=a.imgs[ci];cap.textContent=a.t+"　"+(ci+1)+" / "+a.imgs.length}
+  function step(n){var L=ACTS[ca].imgs.length;ci=(ci+n+L)%L;show()}
+  grid.addEventListener("click",function(e){var b=e.target.closest(".act");if(!b)return;ca=+b.getAttribute("data-i");ci=0;show();lb.classList.add("on")});
+  lb.addEventListener("click",function(e){if(e.target.closest(".x")||e.target===lb)lb.classList.remove("on");else if(e.target.closest(".pv"))step(-1);else if(e.target.closest(".nx"))step(1)});
+  document.addEventListener("keydown",function(e){if(!lb.classList.contains("on"))return;if(e.key==="Escape")lb.classList.remove("on");if(e.key==="ArrowLeft")step(-1);if(e.key==="ArrowRight")step(1)});
+})();
+</script>
+
+<section id="cases" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">TESTIMONIALS</div><h2 class="serif">BNI 見證案例</h2></div>
+  <div class="cases" id="caseGrid"></div>
+</section>
 
 <script>
-document.addEventListener('DOMContentLoaded', function() {
-  var nav = document.querySelector('.nav-bar');
-  var active = document.querySelector('.nav-btn.active');
-  if (nav && active) {
-    nav.scrollLeft = active.offsetLeft - (nav.offsetWidth/2) + (active.offsetWidth/2);
+(function(){
+  /* 要增減影片，只要改這個清單：t=標題，d=說明，f=影片檔名，p=封面圖檔名 */
+  var CASES=[
+    {ch:"",t:"香港工程組 Power Team",d:"香港 Amazing 分會",f:"case-juful.mp4",p:"case-juful.jpg"},
+    {ch:"",t:"深圳朱芳　外銷台灣",d:"深圳 威信分會",f:"case-hkic.mp4",p:"case-hkic.jpg"},
+    {ch:"",t:"香港裝修工到慈善家",d:"香港 Unity 分會",f:"case-ivan.mp4",p:"case-ivan.jpg"},
+    {ch:"",t:"糖葫蘆邁向全球市場",d:"花東區 太魯閣分會",f:"case-tanghulu.mp4",p:"case-tanghulu.jpg"},
+    {ch:"",t:"農產外銷 Power Team　300 壯士",d:"高雄市中心區",f:"case-300.mp4",p:"case-300.jpg"}
+  ];
+  var grid=document.getElementById("caseGrid");
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function render(){
+    var list=CASES;
+    grid.innerHTML=list.length?list.map(function(c,i){
+      return '<div class="case"><div class="vid" data-f="'+esc(c.f)+'"><img src="'+esc(c.p)+'" alt="'+esc(c.t)+'" loading="lazy"><span class="play"></span></div><div class="info">'+'<span class="tg">BNI 見證</span>'+'<b class="serif">'+esc(c.t)+'</b>'+(c.d?'<p>'+esc(c.d)+'</p>':'')+'</div></div>';
+    }).join(""):'';
   }
-});
+  grid.addEventListener("click",function(e){
+    var v=e.target.closest(".vid");if(!v||v.querySelector("video"))return;
+    v.innerHTML='<video src="'+v.getAttribute("data-f")+'" controls autoplay playsinline preload="auto"></video>';
+  });
+  render();
+})();
 </script>
+
+<section id="tools" class="wrap">
+  <div class="head"><div class="eyebrow" style="color:var(--red)">RESOURCES</div><h2 class="serif">夥伴的工具箱</h2></div>
+  <div class="tools">
+    <a class="tool on" href="training.html"><small>TRAINING</small><b>培訓公告</b><p>報名、行事曆、延期申請</p></a>
+    <a class="tool on" href="#cases"><small>CASES</small><b>見證案例</b><p>夥伴怎麼把引薦變成生意</p></a>
+    <div class="tool"><small>SLIDES</small><b>簡報與資料</b><p>區域簡報、培訓講義</p><span class="soon">即將上線</span></div>
+    <div class="tool"><small>VIDEOS</small><b>影片</b><p>說明會、分享、活動花絮</p><span class="soon">即將上線</span></div>
+  </div>
+</section>
+
+<div class="join wrap">
+  <div><h2 class="serif">想了解怎麼加入聚團隊？</h2><p>歡迎來參加說明會，來賓請洽邀約人。</p></div>
+  <a class="b-dark" href="founding.html">看籌備分會進度</a>
+</div>
+</main>
+
 </body>
 </html>

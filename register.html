@@ -70,7 +70,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      color: var(--gold);
+      color:var(--gold-text);
       text-decoration: none;
       font-size: 17px;
       font-weight: 500;
@@ -84,7 +84,7 @@
       margin-left: auto;
       font-family: 'DM Serif Display', serif;
       font-size: 17px;
-      color: var(--gold);
+      color:var(--gold-text);
       letter-spacing: 0.08em;
       opacity: 0.8;
     }
@@ -109,7 +109,7 @@
     .training-tag {
       display: inline-block;
       background: var(--gold-dim);
-      color: var(--gold);
+      color:var(--gold-text);
       font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.12em;
@@ -120,7 +120,7 @@
     .training-name {
       font-size: 20px;
       font-weight: 700;
-      color: #fff;
+      color:var(--ink);
       margin-bottom: 8px;
       line-height: 1.4;
     }
@@ -136,7 +136,7 @@
       font-size: 17px;
       color: var(--text-dim);
     }
-    .training-meta-item svg { width: 14px; height: 14px; color: var(--gold); flex-shrink: 0; }
+    .training-meta-item svg { width: 14px; height: 14px; color:var(--gold-text); flex-shrink: 0; }
 
     /* ── 進度步驟 ── */
     .steps {
@@ -168,7 +168,7 @@
     }
     .step.active .step-circle {
       border-color: var(--gold);
-      color: var(--gold);
+      color:var(--gold-text);
       background: var(--gold-dim);
       box-shadow: 0 0 12px rgba(201,168,76,0.3);
     }
@@ -183,7 +183,7 @@
       white-space: nowrap;
       letter-spacing: 0.03em;
     }
-    .step.active .step-label { color: var(--gold); }
+    .step.active .step-label { color:var(--gold-text); }
     .step.done .step-label { color: var(--green); }
     .step-line {
       flex: 1;
@@ -211,10 +211,10 @@
       font-size: 17px;
       font-weight: 700;
       margin-bottom: 16px;
-      color: #fff;
+      color:var(--ink);
     }
     .section-title span {
-      color: var(--gold);
+      color:var(--gold-text);
     }
 
     .identity-cards {
@@ -259,7 +259,7 @@
     .identity-label {
       font-size: 17px;
       font-weight: 700;
-      color: #fff;
+      color:var(--ink);
       margin-bottom: 3px;
     }
     .identity-desc {
@@ -269,7 +269,7 @@
     .identity-price {
       font-size: 18px;
       font-weight: 900;
-      color: var(--gold);
+      color:var(--gold-text);
       white-space: nowrap;
     }
     .identity-price.free { color: var(--green); font-size: 17px; }
@@ -307,7 +307,7 @@
       border-color: var(--gold);
       box-shadow: 0 0 0 3px rgba(201,168,76,0.12);
     }
-    .form-input::placeholder { color: #444; }
+    .form-input::placeholder { color:var(--muted); }
     select.form-input {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
@@ -349,7 +349,7 @@
     .fee-total-amount {
       font-size: 24px;
       font-weight: 900;
-      color: var(--gold);
+      color:var(--gold-text);
     }
     .fee-total-amount.free { color: var(--green); font-size: 18px; }
 
@@ -396,7 +396,7 @@
     }
     .btn-secondary:hover {
       border-color: var(--gold);
-      color: var(--gold);
+      color:var(--gold-text);
     }
 
     .btn-row {
@@ -420,7 +420,7 @@
     .notice-gold {
       background: var(--gold-dim);
       border: 1px solid var(--border);
-      color: var(--gold);
+      color:var(--gold-text);
     }
 
     /* ── 確認頁 ── */
@@ -434,7 +434,7 @@
     .confirm-row {
       display: flex;
       padding: 13px 16px;
-      border-bottom: 1px solid rgba(255,255,255,0.04);
+      border-bottom:1px solid rgba(13,13,20,0.12);
     }
     .confirm-row:last-child { border-bottom: none; }
     .confirm-row-key {
@@ -449,7 +449,7 @@
       color: var(--text);
       word-break: break-all;
     }
-    .confirm-row-val.highlight { color: var(--gold); font-weight: 700; }
+    .confirm-row-val.highlight { color:var(--gold-text); font-weight: 700; }
 
     /* ── 付款方式選擇 ── */
     .pay-method-wrap { margin: 16px 0; display: flex; flex-direction: column; gap: 10px; }
@@ -471,8 +471,8 @@
     /* ATM 轉帳說明 */
     .atm-box { background: rgba(201,168,76,0.06); border: 1.5px solid rgba(201,168,76,0.3); border-radius: 12px; padding: 16px; margin-top: 12px; display: none; }
     .atm-box.show { display: block; }
-    .atm-title { font-size: 12px; letter-spacing: 2px; color: var(--gold); font-weight: 700; margin-bottom: 12px; font-family: 'Oswald', sans-serif; }
-    .atm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+    .atm-title { font-size: 12px; letter-spacing: 2px; color:var(--gold-text); font-weight: 700; margin-bottom: 12px; font-family: 'Oswald', sans-serif; }
+    .atm-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom:1px solid rgba(13,13,20,0.12); font-size: 14px; }
     .atm-row:last-of-type { border-bottom: none; }
     .atm-key { color: var(--muted); }
     .atm-val { font-weight: 700; color: var(--text); font-family: 'Oswald', sans-serif; letter-spacing: 1px; }
@@ -530,7 +530,7 @@
     .success-title {
       font-size: 22px;
       font-weight: 700;
-      color: #fff;
+      color:var(--ink);
     }
     .success-desc {
       font-size: 16px;
@@ -553,10 +553,13 @@
       text-align: center;
       margin-top: 40px;
       font-size: 16px;
-      color: #444;
+      color:var(--muted);
       line-height: 1.8;
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script defer src="site.js"></script>
 </head>
 <body>
 
@@ -795,7 +798,7 @@
         <div class="atm-row"><span class="atm-key">帳號</span><span class="atm-val">265-03-500266-2</span></div>
         <div class="atm-row"><span class="atm-key">戶名</span><span class="atm-val">佳訊達國際開發有限公司</span></div>
         <div class="atm-note">⚠️ 請確認轉帳完成後，填入轉帳末五碼供核對。</div>
-        <div style="margin-top:10px; padding:12px 14px; background:rgba(230,160,48,0.1); border:1.5px solid #E6A030; border-radius:8px; font-size:13px; color:#E6A030; line-height:1.7;">
+        <div style="margin-top:10px; padding:12px 14px; background:rgba(230,160,48,0.1); border:1.5px solid #E6A030; border-radius:8px; font-size:13px; color:var(--yellow); line-height:1.7;">
           ⏰ <strong>請於 <span id="atm-deadline-text">--</span> 前完成轉帳。</strong>逾期系統將自動取消此筆報名、釋放名額，屆時需要重新報名（無法沿用原本的報名資料）。
         </div>
         <div class="atm-input-wrap">
@@ -845,7 +848,7 @@
 
 
   <div class="page-footer">
-    BNI 聚團隊 · 新北市西區 A 區<br>
+    BNI 新北市西A區 · 聚團隊<br>
     如有問題請聯繫您的分會聯絡人
   </div>
 </div>
@@ -931,9 +934,9 @@ function init() {
   var priceEl = document.getElementById('price-general');
   if (state.training.feeActive > 0) {
     if (state.training.isEarly) {
-      priceEl.innerHTML = '<span style="color:#3dba8a;font-weight:700">NT$ ' + state.training.feeActive.toLocaleString() + '</span>'
-        + ' <span style="text-decoration:line-through;color:#7a7a99;font-size:13px">NT$ ' + state.training.feeGeneral.toLocaleString() + '</span>'
-        + '<br><span style="font-size:12px;color:#3dba8a">🐤 早鳥優惠，截止 ' + state.training.earlyDL + '</span>';
+      priceEl.innerHTML = '<span style="color:var(--green);font-weight:700">NT$ ' + state.training.feeActive.toLocaleString() + '</span>'
+        + ' <span style="text-decoration:line-through;color:var(--muted);font-size:13px">NT$ ' + state.training.feeGeneral.toLocaleString() + '</span>'
+        + '<br><span style="font-size:12px;color:var(--green)">🐤 早鳥優惠，截止 ' + state.training.earlyDL + '</span>';
     } else {
       priceEl.textContent = 'NT$ ' + state.training.feeActive.toLocaleString();
     }
@@ -1317,8 +1320,8 @@ function showClosed(reason) {
   document.querySelector('.page-wrap').innerHTML =
     '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;text-align:center;gap:20px;padding:32px 16px;">'
     + '<div style="font-size:52px;">🔒</div>'
-    + '<div style="font-size:22px;font-weight:700;color:#fff;">' + reason + '</div>'
-    + '<div style="font-size:14px;color:#888;line-height:1.9;">如有疑問請聯繫您的分會聯絡人</div>'
+    + '<div style="font-size:22px;font-weight:700;color:var(--ink);">' + reason + '</div>'
+    + '<div style="font-size:14px;color:var(--muted);line-height:1.9;">如有疑問請聯繫您的分會聯絡人</div>'
     + '<a href="training.html" style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#C9A84C,#E8C96A);color:#000;text-decoration:none;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:700;">← 返回培訓公告</a>'
     + '</div>';
 }
