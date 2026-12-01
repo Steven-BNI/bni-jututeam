@@ -35,6 +35,11 @@ a{color:inherit}
 .sn-drop{display:none;position:absolute;right:0;top:calc(100% + 8px);background:#fff;color:var(--ink);border-radius:12px;padding:8px;min-width:190px;box-shadow:0 12px 32px rgba(13,13,20,.25)}
 .sn-more.open .sn-drop{display:block}
 .sn-drop a{display:block;color:var(--ink);padding:10px 14px}
+@media(min-width:901px){
+.sn-menu .sn-drop a{color:var(--ink)}
+.sn-menu .sn-drop a.on{color:var(--red);font-weight:700;box-shadow:none}
+.sn-menu .sn-drop a:hover{color:var(--ink)}
+}
 .sn-drop a:hover{background:var(--paper);color:var(--ink)}
 .sn-cta{border:2px solid var(--gold);color:var(--gold)!important;font-weight:700;border-radius:30px!important;padding:6px 18px!important;margin-left:8px}
 .sn-cta:hover{background:var(--gold)!important;color:var(--ink)!important}
