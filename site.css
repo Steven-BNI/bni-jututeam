@@ -107,3 +107,8 @@ table{color:var(--ink)}
 .content:has(> .foundation-card) > .foundation-card{border-left:3px solid var(--red)}
 .content:has(> .foundation-card) > :not(.section-title):not(.foundation-card):not(.role-card){grid-column:1/-1}
 @media(max-width:600px){.content:has(> .foundation-card){padding:20px 16px 72px!important;gap:12px}}
+
+/* ---------- 頁內的置頂條：改貼在新選單下方，不再蓋住選單 ---------- */
+.month-selector-wrap{top:80px!important;z-index:40!important}
+.month-bar{top:136px!important;z-index:40!important}
+@media(max-width:900px){.month-selector-wrap{top:68px!important}.month-bar{top:124px!important}}
