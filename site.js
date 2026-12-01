@@ -31,6 +31,16 @@
     ];
     more = [];
   }
+  /* 夥伴專區下拉：之後接上 LINE 登入時，只要在這裡加驗證即可 */
+  var partner = [
+    { t: '培訓報名', h: 'training.html' },
+    { t: '行事曆', h: 'calendar.html' },
+    { t: '成員介紹', h: 'members.html' },
+    { t: '時間效益試算', h: 'calculator.html' },
+    { t: '金質獎章榮耀牆', h: 'gold.html' },
+    { t: '籌備分會進度', h: 'founding.html' },
+    { t: 'DnA 專區', h: 'dna-home.html', sep: true }
+  ];
   var html = '<div class="sn-in">' +
     '<a class="sn-brand" href="index.html"><span class="sn-logo">聚</span><span><b>BNI 新北市西A區</b><small>聚團隊</small></span></a>' +
     '<button class="sn-burger" type="button" aria-label="選單">☰</button>' +
@@ -39,7 +49,9 @@
     (isHome ? '' : '<div class="sn-more"><button type="button"' + (moreOn ? ' style="color:#fff;box-shadow:inset 0 -2px 0 #E8001D"' : '') + '>更多 ▾</button><div class="sn-drop">' +
     more.map(function (i) { return '<a href="' + i.h + '"' + on(i.k) + '>' + i.t + '</a>'; }).join('') +
     '</div></div>') +
-    (isHome ? '<a class="sn-cta" href="training.html">夥伴專區</a>' : '<a class="sn-cta" href="dna-home.html">DnA 專區</a>') +
+    (isHome ? '<div class="sn-more sn-partner"><button type="button" class="sn-cta">夥伴專區 ▾</button><div class="sn-drop">' +
+      partner.map(function (i) { return '<a href="' + i.h + '"' + (i.sep ? ' class="sep"' : '') + '>' + i.t + '</a>'; }).join('') +
+      '</div></div>' : '<a class="sn-cta" href="dna-home.html">DnA 專區</a>') +
     '</nav></div>';
 
   var nav = document.createElement('header');

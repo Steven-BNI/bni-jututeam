@@ -117,3 +117,11 @@ table{color:var(--ink)}
 .month-selector-wrap{top:80px!important;z-index:40!important}
 .month-bar{top:136px!important;z-index:40!important}
 @media(max-width:900px){.month-selector-wrap{top:68px!important}.month-bar{top:124px!important}}
+
+/* 首頁「夥伴專區」下拉 */
+.sn-partner>button.sn-cta{margin-left:8px}
+.sn-menu .sn-drop a.sep{margin-top:6px;border-top:1px solid var(--line);border-radius:0 0 8px 8px;color:#8a6d1f;font-weight:700}
+@media(max-width:900px){
+  .sn-partner>button.sn-cta{display:block!important;width:100%;margin:12px 0 0;text-align:left!important;border:0!important;border-bottom:2px solid var(--gold)!important;border-radius:0!important;padding:14px 10px!important;pointer-events:none}
+  .sn-menu .sn-drop a.sep{color:var(--gold);border-top:0}
+}
