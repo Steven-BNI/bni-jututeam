@@ -20,15 +20,26 @@
   function on(k) { return k.indexOf(file) > -1 ? ' class="on"' : ''; }
   var moreOn = more.some(function (m) { return m.k.indexOf(file) > -1; });
 
+  var isHome = ['index.html', '', 'chapters.html', 'cases.html'].indexOf(file) > -1;
+  if (isHome) {
+    /* 首頁與公開頁給訪客看：只放公開內容，內部頁面入口收進「夥伴專區」 */
+    items = [
+      { t: '分會資訊', h: 'chapters.html', k: ['chapters.html'] },
+      { t: '見證案例', h: 'cases.html', k: ['cases.html'] },
+      { t: '近期活動', h: 'index.html#events', k: [] },
+      { t: '認識聚團隊', h: 'index.html#about', k: [] }
+    ];
+    more = [];
+  }
   var html = '<div class="sn-in">' +
     '<a class="sn-brand" href="index.html"><span class="sn-logo">聚</span><span><b>BNI 新北市西A區</b><small>聚團隊</small></span></a>' +
     '<button class="sn-burger" type="button" aria-label="選單">☰</button>' +
     '<nav class="sn-menu">' +
     items.map(function (i) { return '<a href="' + i.h + '"' + on(i.k) + '>' + i.t + '</a>'; }).join('') +
-    '<div class="sn-more"><button type="button"' + (moreOn ? ' style="color:#fff;box-shadow:inset 0 -2px 0 #E8001D"' : '') + '>更多 ▾</button><div class="sn-drop">' +
+    (isHome ? '' : '<div class="sn-more"><button type="button"' + (moreOn ? ' style="color:#fff;box-shadow:inset 0 -2px 0 #E8001D"' : '') + '>更多 ▾</button><div class="sn-drop">' +
     more.map(function (i) { return '<a href="' + i.h + '"' + on(i.k) + '>' + i.t + '</a>'; }).join('') +
-    '</div></div>' +
-    '<a class="sn-cta" href="dna-home.html">DnA 專區</a>' +
+    '</div></div>') +
+    (isHome ? '<a class="sn-cta" href="training.html">夥伴專區</a>' : '<a class="sn-cta" href="dna-home.html">DnA 專區</a>') +
     '</nav></div>';
 
   var nav = document.createElement('header');
@@ -40,8 +51,10 @@
     if (old) { old.replaceWith(nav); } else { document.body.insertBefore(nav, document.body.firstChild); }
     nav.querySelector('.sn-burger').addEventListener('click', function () { nav.classList.toggle('open'); });
     var mb = nav.querySelector('.sn-more > button');
+    if (mb) {
     mb.addEventListener('click', function (e) { e.stopPropagation(); mb.parentNode.classList.toggle('open'); });
     document.addEventListener('click', function () { mb.parentNode.classList.remove('open'); });
+    }
 
     if (!document.querySelector('.footer, .sf')) {
       var f = document.createElement('footer');
