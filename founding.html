@@ -155,7 +155,7 @@ const chapters = [
     target: 36, targetDate: "11/30",
     nextTarget: { date: "12/31", n: 50 },
     goalText: "每年引薦金額 5 億以上",
-    briefing: null,
+    briefing: "每週三說明會　12/9、12/16、12/23、12/30",
     newMember: null,
     members: [
       ["周淑芬","花藝設計與教學"], ["周元德","風水命理"],
@@ -168,10 +168,10 @@ const chapters = [
   {
     name: "聚盛", tag: "線上分會",
     director: "Steven", ambassador: "李佩玲",
-    target: 50, targetDate: "11/30",
-    nextTarget: { date: "12/31", n: 75 },
+    target: 36, targetDate: "12/31",
+    tiers: [["名人堂",36],["白金",50],["鈦金",75],["鑽石",100]],
     goalText: "每年引薦金額 5 億以上",
-    briefing: "11/9、11/19 說明會",
+    briefing: "說明會 12/3、12/10、12/19、12/23、12/28　21:00",
     newMember: ["陳宣穎","李昆峯"],
     members: [
       ["張嘉仁","精品眼鏡"], ["宋恩廷","會計服務業"],
@@ -243,7 +243,7 @@ function render() {
         </div>
       </div>
       <div class="pill-row">
-        <div class="pill" style="color:#C0392B;border-color:#E05555">${ch.targetDate || TARGET_DATE} 目標 ${ch.target} 人</div>
+        ${ch.tiers ? ch.tiers.map(([nm,t],i) => `<div class="pill" style="color:#C0392B;border-color:#E05555">${i===0 ? (ch.targetDate+' 認列　') : ''}${nm} ${t} 人</div>`).join('') : `<div class="pill" style="color:#C0392B;border-color:#E05555">${ch.targetDate || TARGET_DATE} 目標 ${ch.target} 人</div>`}
         ${ch.nextTarget ? `<div class="pill" style="color:#C0392B;border-color:#E05555">${ch.nextTarget.date} 目標 ${ch.nextTarget.n} 人</div>` : ''}
         ${ch.goalText ? `<div class="pill" style="color:var(--gold-text);border-color:#C9A84C">🎯 ${ch.goalText}</div>` : ''}
         ${ch.briefing ? `<div class="pill" style="color:#5B9BD5;border-color:#5B9BD5">${ch.briefing}</div>` : ''}
