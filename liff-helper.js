@@ -53,7 +53,7 @@
     return profile;
   }
 
-  async function saveLineProfileToGas(profile) {
+  async function saveLineProfileToGas(profile, extra) {
     var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
     if (!gasUrl) {
       return {
@@ -63,11 +63,16 @@
       };
     }
 
+    extra = extra || {};
     var payload = {
       action: 'saveLineUser',
       userId: profile.userId,
       displayName: profile.displayName,
-      pictureUrl: profile.pictureUrl || ''
+      pictureUrl: profile.pictureUrl || '',
+      name: extra.name || '',
+      chapter: extra.chapter || '',
+      phone: extra.phone || '',
+      email: extra.email || ''
     };
 
     var res = await fetch(gasUrl, {
@@ -83,11 +88,26 @@
     };
   }
 
+  async function fetchLineUserFromGas(userId) {
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
+    if (!gasUrl || !userId) {
+      return { ok: false, skipped: true, user: null };
+    }
+    var url = gasUrl + '?action=getLineUser&userId=' + encodeURIComponent(userId);
+    var res = await fetch(url);
+    var data = await res.json();
+    return {
+      ok: data && data.status === 'ok',
+      found: !!(data && data.found),
+      user: (data && data.user) || null
+    };
+  }
+
   global.BNI_LIFF = {
     getCachedProfile: getCachedProfile,
     setCachedProfile: setCachedProfile,
     initAndGetLineProfile: initAndGetLineProfile,
-    saveLineProfileToGas: saveLineProfileToGas
+    saveLineProfileToGas: saveLineProfileToGas,
+    fetchLineUserFromGas: fetchLineUserFromGas
   };
 })(window);
-
