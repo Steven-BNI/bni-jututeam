@@ -856,6 +856,9 @@
 <!-- ══════════════════════════════════════
      JavaScript
 ══════════════════════════════════════ -->
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="config.js"></script>
+<script src="liff-helper.js"></script>
 <script>
 // ═══════════════════════════════════════
 // 設定區（管理員請修改此區）
@@ -1335,7 +1338,71 @@ function showClosed(reason) {
   } else {
     init();
   }
+  autoFillMemberProfile();
 })();
+
+function matchChapterOption(chapter) {
+  if (!chapter) return '';
+  var sel = document.getElementById('input-chapter');
+  if (!sel) return '';
+  var c = String(chapter).trim();
+  for (var i = 0; i < sel.options.length; i++) {
+    if (sel.options[i].value === c) return c;
+  }
+  var normalized = c.replace(/籌備會$/, '').replace(/分會$/, '');
+  for (var j = 0; j < sel.options.length; j++) {
+    var opt = sel.options[j].value;
+    if (opt && opt.replace(/分會$/, '') === normalized) return opt;
+  }
+  return '';
+}
+
+function applyMemberFields(data) {
+  if (!data) return;
+  var nameEl = document.getElementById('input-name');
+  var chapEl = document.getElementById('input-chapter');
+  var phoneEl = document.getElementById('input-phone');
+  var emailEl = document.getElementById('input-email');
+  if (nameEl && !nameEl.value && data.name) nameEl.value = data.name;
+  if (chapEl && !chapEl.value && data.chapter) {
+    var matched = matchChapterOption(data.chapter);
+    if (matched) chapEl.value = matched;
+  }
+  if (phoneEl && !phoneEl.value && data.phone) phoneEl.value = data.phone;
+  if (emailEl && !emailEl.value && data.email) emailEl.value = data.email;
+}
+
+async function autoFillMemberProfile() {
+  try {
+    var localMember = JSON.parse(localStorage.getItem('bni_member_profile') || 'null');
+    if (localMember) applyMemberFields(localMember);
+
+    if (!window.BNI_LIFF) return;
+    var cachedLine = window.BNI_LIFF.getCachedProfile();
+    var userId = cachedLine && cachedLine.userId;
+
+    if (!userId && typeof liff !== 'undefined') {
+      var p = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: false });
+      if (p && !p.notLoggedIn && p.userId) userId = p.userId;
+    }
+    if (!userId) return;
+
+    var res = await window.BNI_LIFF.fetchLineUserFromGas(userId);
+    if (res && res.ok && res.found && res.user) {
+      applyMemberFields(res.user);
+      try {
+        localStorage.setItem('bni_member_profile', JSON.stringify({
+          name: res.user.name || '',
+          chapter: res.user.chapter || '',
+          phone: res.user.phone || '',
+          email: res.user.email || ''
+        }));
+      } catch (e) {}
+    }
+  } catch (e) {
+    // 自動帶入失敗時不影響正常手動報名
+  }
+}
 
 
 </script>
