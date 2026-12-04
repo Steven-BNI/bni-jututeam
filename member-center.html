@@ -310,11 +310,18 @@
           currentProfile = profile;
           displayNameEl.textContent = profile.displayName || 'LINE 夥伴';
           userIdBox.textContent = 'userId：' + (profile.userId || '');
-          if (profile.pictureUrl) avatar.src = profile.pictureUrl;
+          if (profile.pictureUrl) {
+            avatar.src = profile.pictureUrl;
+          } else {
+            avatar.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#374151"/><circle cx="32" cy="24" r="11" fill="#d1d5db"/><path d="M12 56c3-11 11-16 20-16s17 5 20 16" fill="#d1d5db"/></svg>');
+          }
           saveBtn.disabled = false;
 
           // 先載入本機暫存，再嘗試從 Google 試算表讀取最新資料
           fillForm(loadLocalMember());
+          if (!nameInput.value && profile.displayName) {
+            nameInput.value = profile.displayName;
+          }
           setStatus('已登入 LINE，正在讀取您的會員資料...', '');
 
           var gasRes = await window.BNI_LIFF.fetchLineUserFromGas(profile.userId);
@@ -344,3 +351,4 @@
   </script>
 </body>
 </html>
+

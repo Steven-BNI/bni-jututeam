@@ -43,6 +43,10 @@ a{color:inherit}
 .sn-drop a:hover{background:var(--paper);color:var(--ink)}
 .sn-cta{border:2px solid var(--gold);color:var(--gold)!important;font-weight:700;border-radius:30px!important;padding:6px 18px!important;margin-left:8px}
 .sn-cta:hover{background:var(--gold)!important;color:var(--ink)!important}
+.sn-member{display:inline-flex!important;align-items:center;gap:8px;padding:4px 12px 4px 6px!important;border-radius:999px!important;border:1px solid rgba(201,168,76,.45);background:rgba(255,255,255,.06);color:#FAF8F4!important;font-size:14px;font-weight:700;margin-left:8px;max-width:160px}
+.sn-member span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sn-avatar{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1.5px solid var(--gold);flex-shrink:0}
+.sn-avatar-ico{width:26px;height:26px;border-radius:50%;background:rgba(201,168,76,.2);display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
 .sn-burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer;padding:6px 10px}
 @media(max-width:900px){
   .sn-in{height:68px}
