@@ -60,7 +60,7 @@
       try { lastTry = Number(sessionStorage.getItem(LOGIN_GUARD_KEY) || '0'); } catch (e) {}
       var recentlyTried = (Date.now() - lastTry) < 15000;
 
-      if (options.autoLogin !== false && !hasOAuthReturn && !recentlyTried) {
+      if (options.autoLogin === true && !global.liff.isInClient() && !hasOAuthReturn && !recentlyTried) {
         startLineLogin();
         return null;
       }

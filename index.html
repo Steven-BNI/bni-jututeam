@@ -9,7 +9,11 @@
   target = target.replace(/^\/+/, '');
   if (!target || target === 'index.html' || /^(https?:)?\/\//i.test(target) || /^javascript:/i.test(target)) return;
   if (/^[a-zA-Z0-9_\-\/\.]+\.html([?#].*)?$/.test(target)) {
-    window.location.replace(target);
+    params.delete('liff.state');
+    params.delete('page');
+    var rest = params.toString();
+    var sep = target.indexOf('?') === -1 ? '?' : '&';
+    window.location.replace(rest ? (target + sep + rest) : target);
   }
 })();
 </script>

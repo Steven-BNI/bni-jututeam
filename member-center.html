@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>會員中心｜BNI 聚團隊</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <script src="config.js"></script>
-  <script src="liff-helper.js"></script>
+  <script src="config.js?v=2"></script>
+  <script src="liff-helper.js?v=2"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -310,7 +310,7 @@
 
       (async function init() {
         try {
-          var profile = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: true });
+          var profile = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: false });
           if (!profile) return; // 正在導向 LINE 登入
           if (profile.notLoggedIn) {
             displayNameEl.textContent = '尚未登入 LINE';
