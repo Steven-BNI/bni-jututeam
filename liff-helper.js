@@ -4,6 +4,7 @@
 // ============================================================================
 (function (global) {
   var STORAGE_KEY = 'bni_line_profile';
+  var LOGIN_GUARD_KEY = 'bni_liff_login_ts';
 
   function getCachedProfile() {
     try {
@@ -22,6 +23,24 @@
     }
   }
 
+  function cleanUrlForLogin() {
+    var u = new URL(global.location.href);
+    u.searchParams.delete('code');
+    u.searchParams.delete('state');
+    u.searchParams.delete('liffClientId');
+    u.searchParams.delete('liffRedirectUri');
+    u.searchParams.delete('error');
+    u.searchParams.delete('error_description');
+    return u.toString();
+  }
+
+  function startLineLogin() {
+    try {
+      sessionStorage.setItem(LOGIN_GUARD_KEY, String(Date.now()));
+    } catch (e) {}
+    global.liff.login({ redirectUri: cleanUrlForLogin() });
+  }
+
   async function initAndGetLineProfile(options) {
     options = options || {};
     var liffId = (global.BNI_CONFIG && global.BNI_CONFIG.LIFF_ID) || '';
@@ -35,13 +54,20 @@
     await global.liff.init({ liffId: liffId });
 
     if (!global.liff.isLoggedIn()) {
-      if (options.autoLogin !== false) {
-        global.liff.login({ redirectUri: global.location.href });
+      var params = new URLSearchParams(global.location.search);
+      var hasOAuthReturn = params.has('code') || params.has('error');
+      var lastTry = 0;
+      try { lastTry = Number(sessionStorage.getItem(LOGIN_GUARD_KEY) || '0'); } catch (e) {}
+      var recentlyTried = (Date.now() - lastTry) < 15000;
+
+      if (options.autoLogin !== false && !hasOAuthReturn && !recentlyTried) {
+        startLineLogin();
         return null;
       }
-      return null;
+      return { notLoggedIn: true };
     }
 
+    try { sessionStorage.removeItem(LOGIN_GUARD_KEY); } catch (e) {}
     var p = await global.liff.getProfile();
     var profile = {
       userId: p.userId || '',
@@ -107,6 +133,7 @@
     getCachedProfile: getCachedProfile,
     setCachedProfile: setCachedProfile,
     initAndGetLineProfile: initAndGetLineProfile,
+    startLineLogin: startLineLogin,
     saveLineProfileToGas: saveLineProfileToGas,
     fetchLineUserFromGas: fetchLineUserFromGas
   };

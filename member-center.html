@@ -173,7 +173,7 @@
 
     <div class="card">
       <div class="hero">
-        <img id="avatar" class="avatar" alt="LINE 頭像" />
+        <img id="avatar" class="avatar" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23374151'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23d1d5db'/%3E%3Cpath d='M12 56c3-11 11-16 20-16s17 5 20 16' fill='%23d1d5db'/%3E%3C/svg%3E" alt="LINE 頭像" />
         <div class="hero-info">
           <h1 id="displayName">正在登入 LINE...</h1>
           <div class="hero-sub">BNI 聚團隊｜會員中心</div>
@@ -213,6 +213,7 @@
         </div>
 
         <button class="btn-save" id="saveBtn" type="submit" disabled>儲存我的資料</button>
+        <button class="btn-save" id="loginBtn" type="button" style="display:none;background:#06C755;">點此登入 LINE 帳號</button>
 
         <div class="status" id="statusBox">正在透過 LINE LIFF 驗證您的身分...</div>
       </form>
@@ -235,8 +236,13 @@
       var phoneInput = document.getElementById('phoneInput');
       var emailInput = document.getElementById('emailInput');
       var saveBtn = document.getElementById('saveBtn');
+      var loginBtn = document.getElementById('loginBtn');
       var statusBox = document.getElementById('statusBox');
       var form = document.getElementById('memberForm');
+
+      loginBtn.addEventListener('click', function () {
+        window.BNI_LIFF.startLineLogin();
+      });
 
       var currentProfile = null;
 
@@ -306,6 +312,14 @@
         try {
           var profile = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: true });
           if (!profile) return; // 正在導向 LINE 登入
+          if (profile.notLoggedIn) {
+            displayNameEl.textContent = '尚未登入 LINE';
+            userIdBox.textContent = '請點下方按鈕進行 LINE 授權登入';
+            saveBtn.style.display = 'none';
+            loginBtn.style.display = 'block';
+            setStatus('請點擊「點此登入 LINE 帳號」完成授權（若仍無法登入，請確認 LINE Developers 的 LIFF Endpoint URL 與網域一致）。', 'warn');
+            return;
+          }
 
           currentProfile = profile;
           displayNameEl.textContent = profile.displayName || 'LINE 夥伴';
