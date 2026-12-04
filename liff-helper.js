@@ -1,0 +1,93 @@
+// ============================================================================
+// BNI 聚團隊 - 共用 LIFF 抓取與存檔工具
+// 需先載入：LINE LIFF SDK + config.js
+// ============================================================================
+(function (global) {
+  var STORAGE_KEY = 'bni_line_profile';
+
+  function getCachedProfile() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function setCachedProfile(profile) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
+    } catch (e) {
+      // ignore storage quota errors
+    }
+  }
+
+  async function initAndGetLineProfile(options) {
+    options = options || {};
+    var liffId = (global.BNI_CONFIG && global.BNI_CONFIG.LIFF_ID) || '';
+    if (!liffId) {
+      throw new Error('尚未在 config.js 設定 LIFF_ID');
+    }
+    if (typeof global.liff === 'undefined') {
+      throw new Error('尚未載入 LINE LIFF SDK');
+    }
+
+    await global.liff.init({ liffId: liffId });
+
+    if (!global.liff.isLoggedIn()) {
+      if (options.autoLogin !== false) {
+        global.liff.login({ redirectUri: global.location.href });
+        return null;
+      }
+      return null;
+    }
+
+    var p = await global.liff.getProfile();
+    var profile = {
+      userId: p.userId || '',
+      displayName: p.displayName || '',
+      pictureUrl: p.pictureUrl || '',
+      updatedAt: new Date().toISOString()
+    };
+    setCachedProfile(profile);
+    return profile;
+  }
+
+  async function saveLineProfileToGas(profile) {
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
+    if (!gasUrl) {
+      return {
+        ok: false,
+        skipped: true,
+        message: '尚未在 config.js 設定 MAIN_GAS_URL，目前僅暫存於瀏覽器本機。'
+      };
+    }
+
+    var payload = {
+      action: 'saveLineUser',
+      userId: profile.userId,
+      displayName: profile.displayName,
+      pictureUrl: profile.pictureUrl || ''
+    };
+
+    var res = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    var data = await res.json();
+    return {
+      ok: data && (data.status === 'ok' || data.success === true),
+      data: data,
+      message: (data && data.message) || '已儲存至試算表'
+    };
+  }
+
+  global.BNI_LIFF = {
+    getCachedProfile: getCachedProfile,
+    setCachedProfile: setCachedProfile,
+    initAndGetLineProfile: initAndGetLineProfile,
+    saveLineProfileToGas: saveLineProfileToGas
+  };
+})(window);
+

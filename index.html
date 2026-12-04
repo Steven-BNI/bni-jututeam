@@ -1,6 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
+<script>
+(function() {
+  var params = new URLSearchParams(window.location.search);
+  var target = params.get('liff.state') || params.get('page') || '';
+  if (!target) return;
+  target = target.replace(/^\/+/, '');
+  if (!target || target === 'index.html' || /^(https?:)?\/\//i.test(target) || /^javascript:/i.test(target)) return;
+  if (/^[a-zA-Z0-9_\-\/\.]+\.html([?#].*)?$/.test(target)) {
+    window.location.replace(target);
+  }
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-6R66G555ZY"></script>
 <script>
