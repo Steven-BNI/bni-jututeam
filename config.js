@@ -8,7 +8,7 @@ var BNI_ENVIRONMENTS = {
   // 測試環境：請填入測試帳號（例如 ly3cboss@gmail.com）部署的新網址與試算表 ID
   // 留空 '' 時不會寫入任何正式資料庫，確保正式資料安全。
   test: {
-    MAIN_GAS_URL: '',
+    MAIN_GAS_URL: 'https://script.google.com/macros/s/AKfycbw_oBJiRPMDgyOxznlD6fRSBta8jP42aSAsqRtWwxJUFejmV1SX14tjnzfKNNf0ONQ/exec',
     HANDBOOK_GAS_URL: '',
     DASHBOARD_SHEET_ID: '',
     WEEKLY_SHEET_ID: '',
