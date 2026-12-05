@@ -199,6 +199,11 @@ section{scroll-margin-top:96px}
 .coming .go{align-self:flex-start;margin-top:10px;background:var(--red);color:#fff;font-weight:700;font-size:17px;padding:11px 28px;border-radius:30px}
 .coming .go:hover{background:#fff;color:var(--ink)}
 @media(max-width:700px){.soon{grid-template-columns:1fr;gap:18px;margin-bottom:36px}.coming{padding:24px 22px 26px}}
+
+.coming .qr{position:absolute;right:26px;bottom:26px;background:#fff;border-radius:14px;padding:10px 10px 6px;text-align:center;width:128px}
+.coming .qr img{display:block;width:100%;height:auto}
+.coming .qr small{display:block;color:var(--ink);font-size:13px;font-weight:700;margin-top:2px}
+@media(max-width:700px){.coming .qr{display:none}}
 </style>
 <link rel="stylesheet" href="site.css">
 <script defer src="site.js"></script>
@@ -255,10 +260,10 @@ section{padding-top:56px;padding-bottom:56px}
   ];
   /* 即將舉行：link 留空就不顯示按鈕 */
   var SOON=[
-    {bd:"聚團隊率隊參加",date:"2026/12/15–16",t:"BNI 廣東首屆商業國際年會",d:"16 位夥伴同行｜深圳坪山燕子湖國際會展中心",link:"",btn:"參訪手冊 →"},
-    {bd:"預約早鳥通知",date:"2027/4/13（二）",t:"第二屆億元企業講座",d:"13:00–17:00｜台北新板希爾頓酒店宴會廳",link:"billion.html",btn:"預約早鳥通知 →"}
+    {bd:"聚團隊率隊參加",date:"2026/12/15–16",t:"BNI 廣東首屆商業國際年會",d:"16 位夥伴同行｜深圳坪山燕子湖國際會展中心",link:"guangdong-2026-handbook.pdf",btn:"參訪手冊 PDF →"},
+    {bd:"預約早鳥通知",date:"2027/4/13（二）",t:"第二屆億元企業講座",d:"13:00–17:00｜台北新板希爾頓酒店宴會廳",link:"billion.html",btn:"預約早鳥通知 →",qr:"billion-qr.svg"}
   ];
-  document.getElementById("soonGrid").innerHTML=SOON.map(function(a){return '<div class="coming"><span class="bd">'+esc2(a.bd)+'</span><span class="dt">'+esc2(a.date)+'</span><b class="serif">'+esc2(a.t)+'</b><p>'+esc2(a.d)+'</p>'+(a.link?'<a class="go" href="'+esc2(a.link)+'"'+(a.link.indexOf("http")===0?' target="_blank" rel="noopener"':'')+'>'+esc2(a.btn)+'</a>':'')+'</div>'}).join("");
+  document.getElementById("soonGrid").innerHTML=SOON.map(function(a){return '<div class="coming"><span class="bd">'+esc2(a.bd)+'</span><span class="dt">'+esc2(a.date)+'</span><b class="serif">'+esc2(a.t)+'</b><p>'+esc2(a.d)+'</p>'+(a.link?'<a class="go" href="'+esc2(a.link)+'"'+(/^http|\.pdf$/.test(a.link)?' target="_blank" rel="noopener"':'')+'>'+esc2(a.btn)+'</a>':'')+(a.qr?'<div class="qr"><img src="'+esc2(a.qr)+'" alt="掃描預約 QR Code"><small>手機掃描預約</small></div>':'')+'</div>'}).join("");
   function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   var grid=document.getElementById("actGrid"),lb=document.getElementById("lb"),im=document.getElementById("lbImg"),cap=document.getElementById("lbCap"),ca=0,ci=0;
   function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
