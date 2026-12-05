@@ -261,7 +261,7 @@ section{padding-top:56px;padding-bottom:56px}
   /* 即將舉行：link 留空就不顯示按鈕 */
   var SOON=[
     {bd:"聚團隊率隊參加",date:"2026/12/15–16",t:"BNI 廣東首屆商業國際年會",d:"16 位夥伴同行｜深圳坪山燕子湖國際會展中心",link:"guangdong-2026-handbook.pdf",btn:"參訪手冊 PDF →"},
-    {bd:"預約早鳥通知",date:"2027/4/13（二）",t:"第二屆億元企業講座",d:"13:00–17:00｜台北新板希爾頓酒店宴會廳",link:"billion.html",btn:"預約早鳥通知 →",qr:"billion-qr.svg"}
+    {bd:"預約早鳥通知",date:"2027/4/13（二）",t:"第二屆億元企業講座",d:"13:00–17:00｜台北新板希爾頓酒店宴會廳",link:"billion.html",btn:"預約早鳥通知 →"}
   ];
   document.getElementById("soonGrid").innerHTML=SOON.map(function(a){return '<div class="coming"><span class="bd">'+esc2(a.bd)+'</span><span class="dt">'+esc2(a.date)+'</span><b class="serif">'+esc2(a.t)+'</b><p>'+esc2(a.d)+'</p>'+(a.link?'<a class="go" href="'+esc2(a.link)+'"'+(/^http|\.pdf$/.test(a.link)?' target="_blank" rel="noopener"':'')+'>'+esc2(a.btn)+'</a>':'')+(a.qr?'<div class="qr"><img src="'+esc2(a.qr)+'" alt="掃描預約 QR Code"><small>手機掃描預約</small></div>':'')+'</div>'}).join("");
   function esc2(x){return String(x).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
