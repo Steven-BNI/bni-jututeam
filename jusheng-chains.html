@@ -28,7 +28,7 @@
   --line:#3A4866; --hl:#3A3120;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:15px;line-height:1.55}
 .wrap{max-width:1360px;margin:0 auto;padding:28px 20px 48px}
@@ -74,8 +74,22 @@ h1 small{display:block;font-size:.45em;font-weight:600;color:var(--gold);letter-
 .chip.p{border:1.5px solid var(--gold);background:var(--gold-soft);color:var(--ink);font-weight:500}
 .chip.p i{font-style:normal;font-size:11.5px;color:var(--gold)}
 .chain .no{margin:0 0 2px;font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700}
-.overview{margin:0 auto 20px;max-width:900px;background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
-.overview img{display:block;width:100%;height:auto}
+.overview{margin:0 0 22px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px 16px 6px}
+.ov-note{margin:0;font-size:13px;color:var(--muted)}
+#ovSvg{display:block;width:100%;max-width:1040px;height:auto;margin:0 auto}
+#ovSvg a{cursor:pointer}
+#ovSvg a:hover circle.node,#ovSvg a:focus circle.node{stroke-width:5}
+.ov-list{display:none}
+@media (max-width:760px){
+  #ovSvg{display:none}
+  .overview{padding:12px}
+  .ov-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}
+  .ov-list a{display:block;text-decoration:none;color:var(--ink);border:1.5px solid var(--gold);border-radius:6px;padding:8px 10px;background:var(--card)}
+  .ov-list a.in{border-width:2.5px}
+  .ov-list b{display:block;color:var(--navy);font-size:15px;line-height:1.35}
+  .ov-list em{font-style:normal;color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.08em}
+  .ov-list span{display:block;font-size:12px;color:var(--muted)}
+}
 .chip.o.rep{border-color:var(--gold);background:var(--card);color:var(--gold);font-weight:500}
 .count{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-top:12px;
   padding-top:8px;border-top:1px solid var(--line)}
@@ -107,7 +121,11 @@ section.rep p{margin:0 0 12px;color:var(--muted);font-size:14px}
     <p class="summary" id="summary"></p>
   </header>
 
-  <figure class="overview"><img src="jusheng-overview.png" alt="聚盛八大產業服務鏈總覽：內圈為說明會主打五條，外圈為其他三條" width="1600" height="900"></figure>
+  <section class="overview" aria-label="八大產業服務鏈總覽">
+    <p class="ov-note">內圈：說明會主打五條　外圈：其他服務鏈　點圓圈可跳到該服務鏈</p>
+    <svg id="ovSvg" role="img" aria-label="聚盛八大產業服務鏈總覽圖"></svg>
+    <div id="ovList" class="ov-list"></div>
+  </section>
 
   <div class="legend">
     <span><i class="sw f"></i>已到位夥伴</span>
@@ -181,7 +199,7 @@ document.getElementById("summary").innerHTML =
 const esc = s => s.replace(/[&<>"]/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const grid = document.getElementById("grid");
 grid.innerHTML = chains.map((c,i) => `
-  <article class="chain" data-members="${c.filled.map(f=>f[1]).join(",")}">
+  <article class="chain" id="chain-${c.no}" data-members="${c.filled.map(f=>f[1]).join(",")}">
     <p class="no">${c.no}　${c.inner?"說明會主打":"其他服務鏈"}</p>
     <h2>${esc(c.name)}</h2>
     <p class="cust">服務客群：${esc(c.cust)}${c.note?`<br><b style="color:var(--gold)">★ ${esc(c.note)}</b>`:""}</p>
@@ -190,6 +208,40 @@ grid.innerHTML = chains.map((c,i) => `
     <div class="row">${c.open.map(o=>`<span class="chip o${repSet.has(o)?" rep":""}">${esc(o)}</span>`).join("")}</div>
     <div class="count"><span>已到位 ${new Set(c.filled.map(f=>f[1])).size} 位${(c.pending||[]).length?`・審核中 ${c.pending.length}`:""}</span><span>待邀請 ${c.open.length} 個</span></div>
   </article>`).join("");
+
+
+// 總覽圖（由上方資料自動產生，人數會自動更新）
+(function(){
+  const pos = {"01":[0,-210],"02":[200,-65],"03":[123,170],"04":[-123,170],"05":[-200,-65],"06":[-450,95],"07":[450,95],"08":[0,300]};
+  const NAMES = {"01":["推進海外"],"02":["台灣團購與","員工福利"],"03":["全台房產投資","與修繕"],"04":["專業形象與","高資產理財"],"05":["新創企業開業","與營運服務"],"06":["品牌行銷曝光"],"07":["營造建商"],"08":["企業空間建置"]};
+  const cx = 600, cy = 330, rHub = 80, rIn = 84, rOut = 72;
+  const lines2 = c => NAMES[c.no] || [c.name];
+  let L = "", N = "";
+  chains.forEach(c => {
+    const [px,py] = pos[c.no]; const x = cx + px, y = cy + py; const r = c.inner ? rIn : rOut;
+    L += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${c.inner?"var(--navy)":"var(--line)"}" stroke-width="${c.inner?2.5:1.5}"/>`;
+    const nm = lines2(c); const pend = (c.pending||[]).length;
+    const f = new Set(c.filled.map(z=>z[1])).size;
+    const st = `已到位 ${f}${pend?`・審核 ${pend}`:""}`;
+    const fs = c.inner ? 19 : 18;
+    const top = y - (nm.length*fs + 20 + 20)/2 + 12;
+    N += `<a href="#chain-${c.no}" aria-label="${c.no} ${c.name}"><circle class="node" cx="${x}" cy="${y}" r="${r}" fill="var(--card)" stroke="#B08D3A" stroke-width="${c.inner?3.5:2.5}"/>`
+      + `<text x="${x}" y="${top}" text-anchor="middle" font-size="15" font-weight="700" fill="#B08D3A" letter-spacing="1">${c.no}</text>`
+      + nm.map((t,i)=>`<text x="${x}" y="${top+24+i*(fs+3)}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="var(--navy)">${esc(t)}</text>`).join("")
+      + `<text x="${x}" y="${top+24+nm.length*(fs+3)+4}" text-anchor="middle" font-size="13.5" fill="var(--muted)">${st}</text>`
+      + `<text x="${x}" y="${top+24+nm.length*(fs+3)+22}" text-anchor="middle" font-size="13.5" fill="var(--muted)">待邀請 ${c.open.length}</text></a>`;
+  });
+  const hub = `<circle cx="${cx}" cy="${cy}" r="${rHub}" fill="#17335E" stroke="#B08D3A" stroke-width="4"/>`
+    + `<text x="${cx}" y="${cy-2}" text-anchor="middle" font-size="27" font-weight="900" fill="#fff" font-family="Noto Serif TC,serif">聚盛籌備</text>`
+    + `<text x="${cx}" y="${cy+28}" text-anchor="middle" font-size="16" fill="#E9D7A6">產業服務鏈</text>`;
+  const svg = document.getElementById("ovSvg");
+  svg.setAttribute("viewBox","70 30 1060 680");
+  svg.innerHTML = L + hub + N;
+  document.getElementById("ovList").innerHTML = chains.map(c => {
+    const f = new Set(c.filled.map(z=>z[1])).size, pend=(c.pending||[]).length;
+    return `<a href="#chain-${c.no}" class="${c.inner?"in":""}"><em>${c.no}${c.inner?"　主打":""}</em><b>${esc(c.name)}</b><span>已到位 ${f}${pend?`・審核 ${pend}`:""}・待邀請 ${c.open.length}</span></a>`;
+  }).join("");
+})();
 
 const filter = document.getElementById("filter");
 memberList.forEach(([who,{job,n}]) => {
