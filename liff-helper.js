@@ -80,12 +80,12 @@
   }
 
   async function saveLineProfileToGas(profile, extra) {
-    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
     if (!gasUrl) {
       return {
         ok: false,
         skipped: true,
-        message: '尚未在 config.js 設定 MAIN_GAS_URL，目前僅暫存於瀏覽器本機。'
+        message: '尚未在 config.js 設定 LINE_USER_GAS_URL，目前僅暫存於瀏覽器本機。'
       };
     }
 
@@ -115,7 +115,7 @@
   }
 
   async function fetchLineUserFromGas(userId) {
-    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
     if (!gasUrl || !userId) {
       return { ok: false, skipped: true, user: null };
     }
@@ -129,10 +129,10 @@
     };
   }
 
-  // 培訓報名副本：只在測試環境寫入 MAIN_GAS_URL（正式環境的 MAIN_GAS_URL 是正式後台，不送）
+  // 培訓報名副本：只在測試環境寫入 LINE_USER_GAS_URL（正式環境不送）
   // 最多等 4 秒，不影響正式報名與付款跳轉
   async function saveRegistrationCopyToGas(payload) {
-    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
     if (global.BNI_ENV !== 'test' || !gasUrl) {
       return { ok: false, skipped: true };
     }

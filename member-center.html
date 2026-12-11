@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>會員中心｜BNI 聚團隊</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <script src="config.js?v=2"></script>
-  <script src="liff-helper.js?v=2"></script>
+  <script src="config.js?v=4"></script>
+  <script src="liff-helper.js?v=4"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -294,7 +294,7 @@
           if (res.ok) {
             setStatus('✅ 您的會員資料已儲存成功並同步至 Google 試算表！', 'ok');
           } else if (res.skipped) {
-            setStatus('⚠️ 資料已暫存於本機瀏覽器（尚未設定 config.js 的 MAIN_GAS_URL，故尚未寫入試算表）。', 'warn');
+            setStatus('✅ 資料已儲存在這支手機，之後報名會自動帶入。（會員資料庫尚未開通，暫不同步）', 'warn');
           } else {
             setStatus('❌ 試算表儲存失敗：' + res.message, 'err');
           }
@@ -338,7 +338,7 @@
 
           var gasRes = await window.BNI_LIFF.fetchLineUserFromGas(profile.userId);
           if (gasRes.skipped) {
-            setStatus('已登入 LINE（目前尚未設定 MAIN_GAS_URL，暫以本機瀏覽器紀錄顯示與儲存）。', 'warn');
+            setStatus('已登入 LINE。資料會先儲存在這支手機（會員資料庫尚未開通）。', 'warn');
           } else if (gasRes.ok && gasRes.found && gasRes.user) {
             fillForm(gasRes.user);
             saveLocalMember({
