@@ -3,7 +3,48 @@
 // 支援：
 // 1. POST action='saveLineUser'：新增或更新 LINE 使用者與基本資料（姓名/分會/手機/Email）
 // 2. GET  action='getLineUser'&userId=xxx：依 userId 查詢已存資料供表單自動帶入
+// 3. POST action='saveRegistration'：培訓報名副本（正式版照常寫入，這裡另存一份對照）
 // ============================================================================
+var REG_SHEET_NAME = '培訓報名';
+var REG_HEADERS = [
+  '寫入時間', 'userId', 'LINE顯示名稱',
+  '培訓名稱', '培訓日期', '地點',
+  '姓名', '分會', '手機', 'Email', '餐點',
+  '身份', '金額', '付款方式', 'ATM末五碼',
+  '正式寫入結果', '正式回應訊息', '前端送出時間'
+];
+
+function getRegSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(REG_SHEET_NAME);
+  if (!sh) {
+    sh = ss.insertSheet(REG_SHEET_NAME);
+    sh.appendRow(REG_HEADERS);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, REG_HEADERS.length)
+      .setFontWeight('bold')
+      .setBackground('#CF2030')
+      .setFontColor('#ffffff');
+  }
+  return sh;
+}
+
+function saveRegistration_(body) {
+  function s(v) { return v === undefined || v === null ? '' : String(v).trim(); }
+  var now = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyy-MM-dd HH:mm:ss');
+  var row = [
+    now, s(body.userId), s(body.displayName),
+    s(body.trainingName), s(body.trainingDate), s(body.location),
+    s(body.name), s(body.chapter), s(body.phone), s(body.email), s(body.meal),
+    s(body.identity), s(body.fee), s(body.payMethod), s(body.atmLast5),
+    s(body.prodStatus), s(body.prodMessage), s(body.timestamp)
+  ];
+  var sh = getRegSheet_();
+  var r = sh.getLastRow() + 1;
+  // 整列設為純文字，避免手機開頭 0、ATM 末五碼被吃掉
+  sh.getRange(r, 1, 1, REG_HEADERS.length).setNumberFormat('@').setValues([row]);
+  return jsonOut_({ status: 'ok', message: '已寫入培訓報名副本' });
+}
 var LINE_SHEET_NAME = 'LINE使用者';
 var LINE_HEADERS = [
   'userId', '顯示名稱', '頭像網址',
@@ -78,6 +119,9 @@ function doGet(e) {
 function doPost(e) {
   try {
     var body = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    if (body.action === 'saveRegistration') {
+      return saveRegistration_(body);
+    }
     if (body.action !== 'saveLineUser') {
       return jsonOut_({ status: 'error', message: '未知的 action' });
     }

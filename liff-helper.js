@@ -129,7 +129,33 @@
     };
   }
 
+  // 培訓報名副本：只在測試環境寫入 MAIN_GAS_URL（正式環境的 MAIN_GAS_URL 是正式後台，不送）
+  // 最多等 4 秒，不影響正式報名與付款跳轉
+  async function saveRegistrationCopyToGas(payload) {
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.MAIN_GAS_URL) || '';
+    if (global.BNI_ENV !== 'test' || !gasUrl) {
+      return { ok: false, skipped: true };
+    }
+    var body = JSON.stringify(Object.assign({}, payload, { action: 'saveRegistration' }));
+    var send = fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: body,
+      keepalive: true
+    }).then(function (r) { return r.json(); })
+      .then(function (d) { return { ok: !!(d && d.status === 'ok'), data: d }; });
+    var timeout = new Promise(function (resolve) {
+      setTimeout(function () { resolve({ ok: false, timeout: true }); }, 4000);
+    });
+    try {
+      return await Promise.race([send, timeout]);
+    } catch (e) {
+      return { ok: false, error: e && e.message };
+    }
+  }
+
   global.BNI_LIFF = {
+    saveRegistrationCopyToGas: saveRegistrationCopyToGas,
     getCachedProfile: getCachedProfile,
     setCachedProfile: setCachedProfile,
     initAndGetLineProfile: initAndGetLineProfile,

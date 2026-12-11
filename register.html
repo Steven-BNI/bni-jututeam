@@ -857,8 +857,8 @@
      JavaScript
 ══════════════════════════════════════ -->
 <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-<script src="config.js"></script>
-<script src="liff-helper.js"></script>
+<script src="config.js?v=3"></script>
+<script src="liff-helper.js?v=3"></script>
 <script>
 // ═══════════════════════════════════════
 // 設定區（管理員請修改此區）
@@ -1234,6 +1234,9 @@ async function submitRegistration() {
     });
     const data = await res.json();
 
+    // 測試環境：另抄一份到測試試算表「培訓報名」分頁（失敗不影響正式報名）
+    await copyRegistrationToTestSheet(payload, data);
+
     if (data.status !== 'ok') throw new Error(data.message || '寫入失敗');
 
     if (state.payMethod === 'atm') {
@@ -1340,6 +1343,21 @@ function showClosed(reason) {
   }
   autoFillMemberProfile();
 })();
+
+async function copyRegistrationToTestSheet(payload, prodResult) {
+  try {
+    if (!window.BNI_LIFF || !window.BNI_LIFF.saveRegistrationCopyToGas) return;
+    var line = window.BNI_LIFF.getCachedProfile() || {};
+    await window.BNI_LIFF.saveRegistrationCopyToGas(Object.assign({}, payload, {
+      userId: line.userId || '',
+      displayName: line.displayName || '',
+      prodStatus: (prodResult && prodResult.status) || '',
+      prodMessage: (prodResult && prodResult.message) || ''
+    }));
+  } catch (e) {
+    // 副本寫入失敗時不影響正式報名
+  }
+}
 
 function matchChapterOption(chapter) {
   if (!chapter) return '';
