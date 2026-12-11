@@ -55,6 +55,10 @@ var result   = params.get('result')   || '';
 var tradeNo  = params.get('trade_no') || params.get('order_no') || '';
 var amount   = params.get('amount')   || '';
 var name     = params.get('name')     || '';
+function esc(x){return String(x).replace(/[&<>"'`]/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+tradeNo = /^[A-Za-z0-9_\-]{1,40}$/.test(tradeNo) ? tradeNo : '';
+amount  = /^\d{1,7}$/.test(amount) ? amount : '';
+name    = name.slice(0,30);
 
 function render(type) {
   var icon  = document.getElementById('icon');
@@ -70,9 +74,9 @@ function render(type) {
     desc.textContent  = '您的付款已完成，感謝您的報名。稍後將會收到確認通知。';
     if (tradeNo || amount) {
       var rows = '';
-      if (name)    rows += '<div class="info-row"><span class="info-label">姓名</span><span class="info-value">' + name + '</span></div>';
+      if (name)    rows += '<div class="info-row"><span class="info-label">姓名</span><span class="info-value">' + esc(name) + '</span></div>';
       if (amount)  rows += '<div class="info-row"><span class="info-label">付款金額</span><span class="info-value green">NT$ ' + parseInt(amount).toLocaleString() + '</span></div>';
-      if (tradeNo) rows += '<div class="info-row"><span class="info-label">交易編號</span><span class="info-value" style="font-size:12px">' + tradeNo + '</span></div>';
+      if (tradeNo) rows += '<div class="info-row"><span class="info-label">交易編號</span><span class="info-value" style="font-size:12px">' + esc(tradeNo) + '</span></div>';
       info.innerHTML = '<div class="info-box">' + rows + '</div>';
     }
     btns.innerHTML = '<a href="training.html" class="btn btn-gold">返回培訓公告</a>';
@@ -92,7 +96,7 @@ function render(type) {
     title.className   = 'title';
     desc.textContent  = '我們正在確認您的付款狀態，通常在幾分鐘內完成。如有疑問請聯繫分會聯絡人。';
     if (tradeNo) {
-      info.innerHTML = '<div class="info-box"><div class="info-row"><span class="info-label">交易編號</span><span class="info-value" style="font-size:12px">' + tradeNo + '</span></div></div>';
+      info.innerHTML = '<div class="info-box"><div class="info-row"><span class="info-label">交易編號</span><span class="info-value" style="font-size:12px">' + esc(tradeNo) + '</span></div></div>';
     }
     btns.innerHTML = '<a href="training.html" class="btn btn-gold">返回培訓公告</a>';
   }
