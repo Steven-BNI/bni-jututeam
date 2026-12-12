@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINE 身分綁定測試｜BNI 聚團隊</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="config.js?v=4"></script>
+  <script src="liff-helper.js?v=4"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: #f5f6f8;
+      color: #222;
+      padding: 20px 16px;
+    }
+    .card {
+      max-width: 460px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+    .header {
+      background: #C8102E;
+      color: #fff;
+      padding: 18px 20px;
+    }
+    .header h1 { margin: 0; font-size: 18px; }
+    .header p { margin: 6px 0 0; font-size: 13px; opacity: 0.9; }
+    .body { padding: 20px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: #fff3cd;
+      color: #856404;
+      margin-bottom: 14px;
+    }
+    .profile-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      margin-bottom: 16px;
+    }
+    .avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+      flex-shrink: 0;
+    }
+    .info-row {
+      margin-bottom: 10px;
+      font-size: 14px;
+      word-break: break-all;
+    }
+    .label { color: #666; font-size: 12px; display: block; }
+    .val { font-weight: 600; color: #111; }
+    .status {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      margin-top: 14px;
+      background: #eef2ff;
+      color: #1e3a8a;
+    }
+    .status.ok { background: #ecfdf5; color: #065f46; }
+    .status.warn { background: #fffbeb; color: #92400e; }
+    .status.err { background: #fef2f2; color: #991b1b; }
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #06C755;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <h1>BNI 聚團隊｜LINE 身分取得與存檔</h1>
+      <p>LIFF userId &amp; 顯示名稱測試頁</p>
+    </div>
+    <div class="body">
+      <div class="badge" id="envBadge">環境：檢查中...</div>
+
+      <div class="profile-box">
+        <img id="avatar" class="avatar" alt="LINE 頭像" />
+        <div>
+          <div class="info-row">
+            <span class="label">LINE 顯示名稱</span>
+            <span class="val" id="displayName">讀取中...</span>
+          </div>
+          <div class="info-row" style="margin-bottom:0;">
+            <span class="label">LINE userId</span>
+            <span class="val" id="userId">讀取中...</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="saveBtn" disabled>手動重新存檔到試算表</button>
+      <div class="status" id="statusBox">正在初始化 LINE LIFF...</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var envBadge = document.getElementById('envBadge');
+      var avatar = document.getElementById('avatar');
+      var displayNameEl = document.getElementById('displayName');
+      var userIdEl = document.getElementById('userId');
+      var statusBox = document.getElementById('statusBox');
+      var saveBtn = document.getElementById('saveBtn');
+      var currentProfile = null;
+
+      envBadge.textContent = '環境：' + (window.BNI_ENV || 'unknown') +
+        ' ｜ LIFF：' + ((window.BNI_CONFIG && window.BNI_CONFIG.LIFF_ID) || '未設定');
+
+      function setStatus(msg, type) {
+        statusBox.textContent = msg;
+        statusBox.className = 'status' + (type ? ' ' + type : '');
+      }
+
+      async function saveToSheet(profile) {
+        setStatus('已抓到 LINE 資料並暫存於本機，正在存檔至 Google 試算表...', '');
+        try {
+          var res = await window.BNI_LIFF.saveLineProfileToGas(profile);
+          if (res.ok) {
+            setStatus('✅ 成功！已取得 LINE 資料並存檔至 Google 試算表。', 'ok');
+          } else if (res.skipped) {
+            setStatus('⚠️ ' + res.message, 'warn');
+          } else {
+            setStatus('❌ 試算表回傳異常：' + res.message, 'err');
+          }
+        } catch (err) {
+          setStatus('❌ 存檔至試算表失敗：' + err.message, 'err');
+        }
+      }
+
+      saveBtn.addEventListener('click', function () {
+        if (currentProfile) saveToSheet(currentProfile);
+      });
+
+      (async function start() {
+        try {
+          var profile = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: true });
+          if (!profile) return; // 正在導向 LINE 登入
+          currentProfile = profile;
+          displayNameEl.textContent = profile.displayName || '(無名稱)';
+          userIdEl.textContent = profile.userId || '(無 userId)';
+          if (profile.pictureUrl) avatar.src = profile.pictureUrl;
+          saveBtn.disabled = false;
+          await saveToSheet(profile);
+        } catch (err) {
+          displayNameEl.textContent = '讀取失敗';
+          userIdEl.textContent = '讀取失敗';
+          setStatus('❌ LIFF 初始化失敗：' + err.message, 'err');
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
+

@@ -17,8 +17,29 @@
     { t: 'BNI活動行事曆', h: 'calendar.html', k: ['calendar.html'] },
     { t: '金質獎章榮耀牆', h: 'gold.html', k: ['gold.html'] },
     { t: '時間效益試算', h: 'calculator.html', k: ['calculator.html'] },
+    { t: '會員中心', h: 'member-center.html', k: ['member-center.html'] },
     { t: 'DnA 專區', h: 'dna-home.html', k: ['dna-home.html', 'dna-index.html', 'dna-rules.html', 'dashboard.html', 'weekly.html'], sep: true }
   ];
+
+  function getSavedMember() {
+    var line = null, member = null;
+    try { line = JSON.parse(localStorage.getItem('bni_line_profile') || 'null'); } catch (e) {}
+    try { member = JSON.parse(localStorage.getItem('bni_member_profile') || 'null'); } catch (e) {}
+    var display = (member && member.name) || (line && line.displayName) || '';
+    var avatar = (line && line.pictureUrl) || '';
+    return { display: display, avatar: avatar };
+  }
+
+  function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  var saved = getSavedMember();
+  var memberBadge = '<a href="member-center.html" class="sn-member' + (file === 'member-center.html' ? ' on' : '') + '">' +
+    (saved.avatar ? '<img class="sn-avatar" src="' + escHtml(saved.avatar) + '" alt="">' : '<span class="sn-avatar-ico">👤</span>') +
+    '<span>' + (saved.display ? escHtml(saved.display) : '會員中心') + '</span></a>';
 
   function on(k) { return k.indexOf(file) > -1 ? ' class="on"' : ''; }
   var partnerOn = partner.some(function (m) { return m.k.indexOf(file) > -1; });
@@ -31,6 +52,7 @@
     '<div class="sn-more sn-partner"><button type="button" class="sn-cta' + (partnerOn ? ' cur' : '') + '">夥伴專區 ▾</button><div class="sn-drop">' +
     partner.map(function (i) { return '<a href="' + i.h + '"' + (i.sep ? ' class="sep' + (i.k.indexOf(file) > -1 ? ' on' : '') + '"' : on(i.k)) + '>' + i.t + '</a>'; }).join('') +
     '</div></div>' +
+    memberBadge +
     '</nav></div>';
 
   var nav = document.createElement('header');
