@@ -21,9 +21,9 @@ var BNI_ENVIRONMENTS = {
   // 正式環境：原本線上使用的資料庫與 Apps Script 設定
   prod: {
     MAIN_GAS_URL: 'https://script.google.com/macros/s/AKfycbx4RlPROgjqOPWaI76XZ6Lh4kZIQMww5IeiDTIUM2y8VuBGf9OCPWoQHT4JNTl6OOWPYw/exec',
-    // 正式會員資料試算表：用正式帳號部署 line-user-gas.gs 後，把 /exec 網址貼在這裡。
-    // 留空時會員中心只存在使用者手機本機，不會寫入任何試算表。
-    LINE_USER_GAS_URL: '',
+    // 會員資料試算表：目前與測試環境共用同一份（line-user-gas.gs 部署的 /exec 網址）。
+    // 之後要換成另一份試算表時，只要改這一行。
+    LINE_USER_GAS_URL: 'https://script.google.com/macros/s/AKfycbw_oBJiRPMDgyOxznlD6fRSBta8jP42aSAsqRtWwxJUFejmV1SX14tjnzfKNNf0ONQ/exec',
     HANDBOOK_GAS_URL: 'https://script.google.com/macros/s/AKfycbym_ZJ9nRHSmIKFyNCaaooXWVDgJomRv16KDI-I1qGMnX8deKXkAQN8uJeuruz53qXOcA/exec',
     DASHBOARD_SHEET_ID: '1gD7k1ZI81gSC5FbkiimFAiHm0AvbBQI0k0jFRfKXJsA',
     WEEKLY_SHEET_ID: '1Z6ZUPXNRtmQrE-xMNXoKGrJctz5qzWcI-kdGrtJU1tU',
