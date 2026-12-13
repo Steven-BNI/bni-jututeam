@@ -206,14 +206,12 @@
     return { profile: profile, role: res.role, user: res.user };
   }
 
-  // 培訓報名副本：只在測試環境寫入 LINE_USER_GAS_URL（正式環境不送）
-  // 最多等 4 秒，不影響正式報名與付款跳轉
+  // 培訓報名記錄：寫到會員資料後台（帶 LINE ID token 驗證本人），用來發培訓前提醒
+  // 最多等 4 秒，失敗也不影響正式報名與付款跳轉
   async function saveRegistrationCopyToGas(payload) {
     var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
-    if (global.BNI_ENV !== 'test' || !gasUrl) {
-      return { ok: false, skipped: true };
-    }
-    var body = JSON.stringify(Object.assign({}, payload, { action: 'saveRegistration' }));
+    if (!gasUrl) return { ok: false, skipped: true };
+    var body = JSON.stringify(Object.assign({}, payload, { action: 'saveRegistration', idToken: getIdToken() }));
     var send = fetch(gasUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },

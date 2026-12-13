@@ -4,38 +4,55 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>依身分群發｜BNI 聚團隊</title>
+  <title>群發與自動提醒｜BNI 聚團隊</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <script src="config.js?v=7"></script>
-  <script src="liff-helper.js?v=6"></script>
+  <script src="liff-helper.js?v=7"></script>
   <script src="gate.js?v=2" data-require="member"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { font-family: "Noto Sans TC", -apple-system, "Microsoft JhengHei", sans-serif; background: #0d0d14; color: #f3f4f6; min-height: 100vh; padding: 18px 14px 60px; }
     .wrap { max-width: 520px; margin: 0 auto; }
     h1 { font-size: 20px; margin-bottom: 4px; }
-    .sub { color: #9ca3af; font-size: 13px; margin-bottom: 16px; }
+    .sub { color: #9ca3af; font-size: 13px; margin-bottom: 14px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tabs button { flex: 1; padding: 11px 4px; border-radius: 10px; border: 1px solid #333344; background: #16161f; color: #d1d5db; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .tabs button.on { background: #C9A84C; border-color: #C9A84C; color: #0d0d14; }
     .card { background: #16161f; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
     .card h2 { font-size: 15px; color: #C9A84C; margin-bottom: 10px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
-    .tag { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 999px; border: 1px solid #333344; background: #1d1d28; font-size: 14px; cursor: pointer; user-select: none; }
-    .tag input { display: none; }
-    .tag.on { background: #E8001D; border-color: #E8001D; color: #fff; }
-    .tag small { opacity: .75; font-size: 12px; }
-    .tag.self { border-style: dashed; }
-    textarea { width: 100%; min-height: 170px; border-radius: 10px; border: 1px solid #333344; background: #0f0f17; color: #f3f4f6; padding: 12px; font-size: 15px; line-height: 1.6; font-family: inherit; resize: vertical; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 999px; border: 1px solid #333344; background: #1d1d28; font-size: 14px; cursor: pointer; user-select: none; }
+    .chip.on { background: #E8001D; border-color: #E8001D; color: #fff; }
+    .chip small { opacity: .75; font-size: 12px; }
+    .chip.self { border-style: dashed; }
+    .chip.sq { border-radius: 10px; min-width: 42px; justify-content: center; }
+    textarea, input[type=datetime-local], input[type=date], input[type=time], input[type=number], select {
+      width: 100%; border-radius: 10px; border: 1px solid #333344; background: #0f0f17; color: #f3f4f6; padding: 11px 12px; font-size: 15px; font-family: inherit; color-scheme: dark; }
+    textarea { min-height: 150px; line-height: 1.6; resize: vertical; }
+    .row { display: flex; gap: 10px; margin-top: 10px; }
+    .row > div { flex: 1; }
+    label.lb { display: block; font-size: 12px; color: #9ca3af; margin: 10px 0 5px; }
     .meta { display: flex; justify-content: space-between; color: #9ca3af; font-size: 12px; margin-top: 6px; }
     .who { font-size: 14px; line-height: 1.8; color: #d1d5db; }
     .who b { color: #fff; font-size: 18px; }
     .miss { margin-top: 8px; font-size: 12px; color: #f3d98b; line-height: 1.7; }
-    button.send { width: 100%; padding: 15px; border: 0; border-radius: 12px; background: #06C755; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
-    button.send:disabled { background: #374151; color: #9ca3af; cursor: not-allowed; }
+    .hint { font-size: 12px; color: #9ca3af; line-height: 1.7; margin-top: 8px; }
+    button.go { width: 100%; padding: 15px; border: 0; border-radius: 12px; background: #06C755; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+    button.go:disabled { background: #374151; color: #9ca3af; cursor: not-allowed; }
     .msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.7; display: none; white-space: pre-line; }
     .msg.ok { display: block; background: rgba(6,199,85,.12); border: 1px solid rgba(6,199,85,.4); color: #b7f5cf; }
     .msg.err { display: block; background: rgba(232,0,29,.12); border: 1px solid rgba(232,0,29,.4); color: #fecaca; }
+    .item { border-top: 1px solid #262633; padding: 12px 0; }
+    .item:first-child { border-top: 0; padding-top: 0; }
+    .item .t { font-size: 14px; font-weight: 700; }
+    .item .d { font-size: 12px; color: #9ca3af; margin-top: 3px; line-height: 1.6; }
+    .item .x { font-size: 13px; color: #d1d5db; margin-top: 6px; white-space: pre-line; max-height: 4.8em; overflow: hidden; }
+    .item button { margin-top: 8px; padding: 7px 14px; border-radius: 8px; border: 1px solid #553; background: transparent; color: #fca5a5; font-size: 13px; cursor: pointer; }
+    .switch { display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 700; }
+    .switch input { width: 22px; height: 22px; accent-color: #06C755; }
     .quota { font-size: 12px; color: #9ca3af; margin-top: 10px; }
+    .hide { display: none !important; }
     #loading { text-align: center; color: #9ca3af; padding: 60px 0; }
-    #app { display: none; }
     .back { color: #d1d5db; font-size: 13px; text-decoration: none; display: inline-block; margin-bottom: 14px; }
   </style>
 </head>
@@ -43,129 +60,257 @@
 <div class="wrap">
   <a class="back" href="member-center.html">← 會員中心</a>
   <div id="loading">讀取中…</div>
-  <div id="app">
-    <h1>依身分群發 LINE 訊息</h1>
+  <div id="app" class="hide">
+    <h1>群發與自動提醒</h1>
     <p class="sub">發送人：<span id="meName"></span>｜由官方帳號 @juteam 發出</p>
-
-    <div class="card">
-      <h2>1. 選擇對象（可複選）</h2>
-      <div class="tags" id="tags"></div>
-      <p class="quota" id="quota"></p>
+    <div class="tabs">
+      <button data-tab="send" class="on">發訊息</button>
+      <button data-tab="list">已排程</button>
+      <button data-tab="train">培訓提醒</button>
     </div>
 
-    <div class="card">
-      <h2>2. 訊息內容</h2>
-      <textarea id="text" maxlength="5000" placeholder="輸入要發給夥伴的訊息…"></textarea>
-      <div class="meta"><span>建議第一次先選「只發給我（測試）」</span><span id="len">0 / 5000</span></div>
-    </div>
+    <!-- 發訊息 -->
+    <section id="tab-send">
+      <div class="card">
+        <h2>1. 選擇對象（可複選）</h2>
+        <div class="chips" id="tags"></div>
+        <p class="quota" id="quota"></p>
+      </div>
+      <div class="card">
+        <h2>2. 訊息內容</h2>
+        <textarea id="text" maxlength="5000" placeholder="輸入要發給夥伴的訊息…"></textarea>
+        <div class="meta"><span>第一次建議先選「只發給我（測試）」</span><span id="len">0 / 5000</span></div>
+      </div>
+      <div class="card">
+        <h2>3. 什麼時候發</h2>
+        <div class="chips" id="modes">
+          <span class="chip sq on" data-mode="now">立即</span>
+          <span class="chip sq" data-mode="once">預約一次</span>
+          <span class="chip sq" data-mode="weekly">每週</span>
+          <span class="chip sq" data-mode="biweekly">隔週</span>
+        </div>
+        <div id="m-once" class="hide">
+          <label class="lb">發送時間</label>
+          <input type="datetime-local" id="at" step="300">
+        </div>
+        <div id="m-rep" class="hide">
+          <label class="lb">星期（可複選）</label>
+          <div class="chips" id="wds"></div>
+          <div class="row">
+            <div><label class="lb">時間</label><input type="time" id="rtime" value="20:00" step="300"></div>
+            <div><label class="lb">結束日（可不填）</label><input type="date" id="rend"></div>
+          </div>
+          <div id="bw" class="hide"><label class="lb">隔週：從哪一週開始</label><input type="date" id="rstart"></div>
+        </div>
+        <p class="hint" id="whenHint">按下後馬上送出。</p>
+      </div>
+      <div class="card">
+        <h2>4. 確認收件人</h2>
+        <div class="who" id="who">請先選擇對象</div>
+        <div class="miss" id="miss"></div>
+      </div>
+      <button class="go" id="send" disabled>送出</button>
+      <div class="msg" id="msg"></div>
+    </section>
 
-    <div class="card">
-      <h2>3. 確認收件人</h2>
-      <div class="who" id="who">請先選擇對象</div>
-      <div class="miss" id="miss"></div>
-    </div>
+    <!-- 已排程 -->
+    <section id="tab-list" class="hide">
+      <div class="card"><h2>排程中的訊息</h2><div id="sclist" class="who">讀取中…</div></div>
+      <div class="msg" id="msg2"></div>
+    </section>
 
-    <button class="send" id="send" disabled>送出</button>
-    <div class="msg" id="msg"></div>
+    <!-- 培訓提醒 -->
+    <section id="tab-train" class="hide">
+      <div class="card">
+        <div class="switch"><span>培訓前自動提醒報名者</span><input type="checkbox" id="tron"></div>
+        <p class="hint">開啟後，系統會在每場培訓前，自動發 LINE 給「報名這一場」的夥伴。（需是用 LINE 登入後報名、且報名成功的人）</p>
+        <div class="row">
+          <div><label class="lb">提前幾天</label>
+            <select id="trdays"><option value="0">當天</option><option value="1">前 1 天</option><option value="2">前 2 天</option><option value="3">前 3 天</option><option value="7">前 7 天</option></select></div>
+          <div><label class="lb">幾點發送</label><input type="time" id="trtime" step="300"></div>
+        </div>
+        <label class="lb">訊息內容（{培訓} {日期} {地點} 會自動換成該場資料）</label>
+        <textarea id="trtext"></textarea>
+        <button class="go" id="trsave" style="margin-top:12px">儲存設定</button>
+        <div class="msg" id="msg3"></div>
+      </div>
+      <div class="card"><h2>即將到來的培訓</h2><div id="trlist" class="who">讀取中…</div></div>
+    </section>
   </div>
 </div>
 
 <script>
 (function () {
   var GAS = (window.BNI_CONFIG && window.BNI_CONFIG.LINE_USER_GAS_URL) || '';
-  var selected = [], lastCount = 0, busy = false;
+  var selected = [], lastCount = 0, busy = false, mode = 'now', wds = [];
+  var WD = ['日','一','二','三','四','五','六'];
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
-
   async function post(payload) {
     payload.idToken = (window.liff && liff.getIDToken && liff.getIDToken()) || '';
     var res = await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
     return res.json();
   }
-  function showErr(t) { var m = $('msg'); m.className = 'msg err'; m.textContent = t; }
-  function showOk(t) { var m = $('msg'); m.className = 'msg ok'; m.textContent = t; }
+  function note(id, ok, t) { var m = $(id); m.className = 'msg ' + (ok ? 'ok' : 'err'); m.textContent = t; }
+  function clearNote(id) { $(id).className = 'msg'; }
 
+  // ---- 分頁 ----
+  document.querySelectorAll('.tabs button').forEach(function (b) {
+    b.onclick = function () {
+      document.querySelectorAll('.tabs button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      ['send','list','train'].forEach(function (t) { $('tab-' + t).classList.toggle('hide', t !== b.dataset.tab); });
+      if (b.dataset.tab === 'list') loadList();
+      if (b.dataset.tab === 'train') loadTrain();
+    };
+  });
+
+  // ---- 發送方式 ----
+  WD.forEach(function (w, i) {
+    var el = document.createElement('span'); el.className = 'chip sq'; el.textContent = w;
+    el.onclick = function () { var k = wds.indexOf(i); if (k === -1) wds.push(i); else wds.splice(k, 1); el.classList.toggle('on', k === -1); refreshButton(); };
+    $('wds').appendChild(el);
+  });
+  document.querySelectorAll('#modes .chip').forEach(function (c) {
+    c.onclick = function () {
+      mode = c.dataset.mode;
+      document.querySelectorAll('#modes .chip').forEach(function (x) { x.classList.toggle('on', x === c); });
+      $('m-once').classList.toggle('hide', mode !== 'once');
+      $('m-rep').classList.toggle('hide', mode !== 'weekly' && mode !== 'biweekly');
+      $('bw').classList.toggle('hide', mode !== 'biweekly');
+      $('whenHint').textContent = { now: '按下後馬上送出。', once: '時間到自動送出（約 5 分鐘內）。',
+        weekly: '每週固定時間自動送出，直到結束日或你取消。', biweekly: '每兩週送一次，從選的那一週開始算。' }[mode];
+      clearNote('msg'); refreshButton();
+    };
+  });
+  ['at','rtime','rend','rstart'].forEach(function (id) { $(id).addEventListener('input', refreshButton); });
+
+  function whenReady() {
+    if (mode === 'once') return !!$('at').value;
+    if (mode === 'weekly' || mode === 'biweekly') return wds.length > 0 && !!$('rtime').value;
+    return true;
+  }
   function refreshButton() {
-    var hasText = $('text').value.trim().length > 0;
-    $('send').disabled = busy || !hasText || lastCount < 1;
-    $('send').textContent = lastCount > 0 ? '送出給 ' + lastCount + ' 位' : '送出';
+    var ok = !busy && $('text').value.trim().length > 0 && selected.length > 0 && whenReady() && (mode !== 'now' || lastCount > 0);
+    $('send').disabled = !ok;
+    $('send').textContent = mode === 'now' ? (lastCount > 0 ? '送出給 ' + lastCount + ' 位' : '送出') : '加入排程';
   }
 
-  var previewTimer = null;
+  // ---- 收件人預覽 ----
+  var timer = null;
   function preview() {
-    clearTimeout(previewTimer);
+    clearTimeout(timer);
     if (!selected.length) { lastCount = 0; $('who').textContent = '請先選擇對象'; $('miss').textContent = ''; refreshButton(); return; }
     $('who').textContent = '計算中…';
-    previewTimer = setTimeout(async function () {
+    timer = setTimeout(async function () {
       try {
         var d = await post({ action: 'bcSend', preview: true, tags: selected });
         if (d.status !== 'ok') { $('who').textContent = d.message || '無法計算'; lastCount = 0; refreshButton(); return; }
         lastCount = d.count;
-        $('who').innerHTML = '會送達 <b>' + d.count + '</b> 位' +
-          (d.names && d.names.length ? '<br>' + d.names.map(esc).join('、') : '');
+        $('who').innerHTML = '目前會送達 <b>' + d.count + '</b> 位' + (d.names && d.names.length ? '<br>' + d.names.map(esc).join('、') : '');
         $('miss').innerHTML = d.missing && d.missing.length
-          ? '以下 ' + d.missing.length + ' 位還沒用 LINE 登入會員中心，這次收不到：<br>' + d.missing.map(esc).join('、') : '';
+          ? '以下 ' + d.missing.length + ' 位還沒用 LINE 登入會員中心，收不到：<br>' + d.missing.map(esc).join('、') : '';
       } catch (e) { $('who').textContent = '連線失敗，請重新整理'; lastCount = 0; }
       refreshButton();
     }, 300);
   }
-
   function renderTags(d) {
     var box = $('tags'); box.innerHTML = '';
-    var list = [{ tag: d.selfTag, self: true }].concat(d.tags);
-    list.forEach(function (t) {
-      var el = document.createElement('label');
-      el.className = 'tag' + (t.self ? ' self' : '');
-      el.innerHTML = '<input type="checkbox">' + esc(t.tag) +
-        (t.self ? '' : ' <small>' + t.bound + '/' + t.total + '</small>');
-      el.onclick = function (ev) {
-        ev.preventDefault();
+    [{ tag: d.selfTag, self: true }].concat(d.tags).forEach(function (t) {
+      var el = document.createElement('span');
+      el.className = 'chip' + (t.self ? ' self' : '');
+      el.innerHTML = esc(t.tag) + (t.self ? '' : ' <small>' + t.bound + '/' + t.total + '</small>');
+      el.onclick = function () {
         var i = selected.indexOf(t.tag);
         if (i === -1) selected.push(t.tag); else selected.splice(i, 1);
-        el.classList.toggle('on', i === -1);
-        $('msg').className = 'msg';
-        preview();
+        el.classList.toggle('on', i === -1); clearNote('msg'); preview();
       };
       box.appendChild(el);
     });
     var q = d.quota;
-    $('quota').textContent = '數字＝已登入可收到 / 名單總人數' +
-      (q ? '｜本月已用 ' + q.used + ' 則' + (q.limit != null ? '，額度 ' + q.limit + ' 則' : '') : '');
+    $('quota').textContent = '數字＝已登入可收到 / 名單總人數' + (q ? '｜本月已用 ' + q.used + ' 則' + (q.limit != null ? '，額度 ' + q.limit + ' 則' : '') : '');
   }
-
   $('text').addEventListener('input', function () { $('len').textContent = this.value.length + ' / 5000'; refreshButton(); });
 
-  $('send').addEventListener('click', async function () {
-    var text = $('text').value.trim();
-    if (!text || lastCount < 1) return;
-    if (!confirm('確定要把這則訊息發給 ' + lastCount + ' 位嗎？\n送出後無法收回。')) return;
-    busy = true; refreshButton(); $('send').textContent = '發送中…';
+  $('send').onclick = async function () {
+    var text = $('text').value.trim(), p = { action: 'bcSend', tags: selected, text: text, mode: mode };
+    var ask;
+    if (mode === 'now') ask = '確定要把這則訊息發給 ' + lastCount + ' 位嗎？\n送出後無法收回。';
+    else if (mode === 'once') { p.at = $('at').value; ask = '確定預約在 ' + p.at.replace('T', ' ') + ' 發送？'; }
+    else {
+      p.weekdays = wds.slice(); p.time = $('rtime').value; p.end = $('rend').value; p.start = $('rstart').value;
+      ask = '確定' + (mode === 'biweekly' ? '隔週' : '每週') + wds.slice().sort().map(function (i) { return WD[i]; }).join('、') + ' ' + p.time + ' 自動發送？' + (p.end ? '\n到 ' + p.end + ' 結束。' : '\n會一直發，直到你在「已排程」取消。');
+    }
+    if (!confirm(ask)) return;
+    busy = true; refreshButton(); $('send').textContent = '處理中…';
     try {
-      var d = await post({ action: 'bcSend', tags: selected, text: text });
-      if (d.status === 'ok') { showOk('已送出給 ' + d.sent + ' 位。\n發送紀錄已寫入試算表「群發紀錄」。'); $('text').value = ''; $('len').textContent = '0 / 5000'; }
-      else showErr(d.message || '發送失敗');
-    } catch (e) { showErr('連線失敗，請確認網路後再試。為避免重複，請先到「群發紀錄」確認是否已送出。'); }
+      var d = await post(p);
+      if (d.status === 'ok' && d.scheduled) { note('msg', true, '已加入排程，第一次發送：' + d.next + '\n可在「已排程」查看或取消。'); $('text').value = ''; }
+      else if (d.status === 'ok') { note('msg', true, '已送出給 ' + d.sent + ' 位。\n紀錄已寫入試算表「群發紀錄」。'); $('text').value = ''; }
+      else note('msg', false, d.message || '失敗');
+      $('len').textContent = $('text').value.length + ' / 5000';
+    } catch (e) { note('msg', false, '連線失敗。為避免重複，請先到「群發紀錄」或「已排程」確認是否已成功。'); }
     busy = false; refreshButton();
-  });
+  };
 
+  // ---- 已排程 ----
+  async function loadList() {
+    $('sclist').textContent = '讀取中…';
+    try {
+      var d = await post({ action: 'bcList' });
+      if (d.status !== 'ok') { $('sclist').textContent = d.message || '讀取失敗'; return; }
+      if (!d.list.length) { $('sclist').textContent = '目前沒有排程中的訊息。'; return; }
+      $('sclist').innerHTML = d.list.map(function (x) {
+        return '<div class="item"><div class="t">' + esc(x.desc) + '｜' + esc(x.tags) + '</div>' +
+          '<div class="d">下次發送：' + esc(x.next) + '</div><div class="x">' + esc(x.text) + '</div>' +
+          '<button data-id="' + esc(x.id) + '">取消這個排程</button></div>';
+      }).join('');
+      $('sclist').querySelectorAll('button').forEach(function (b) {
+        b.onclick = async function () {
+          if (!confirm('確定取消？取消後不會再發送。')) return;
+          var r = await post({ action: 'bcCancel', id: b.dataset.id });
+          if (r.status === 'ok') loadList(); else note('msg2', false, r.message || '取消失敗');
+        };
+      });
+    } catch (e) { $('sclist').textContent = '連線失敗'; }
+  }
+
+  // ---- 培訓提醒 ----
+  async function loadTrain() {
+    $('trlist').textContent = '讀取中…';
+    try {
+      var d = await post({ action: 'trGet' });
+      if (d.status !== 'ok') { $('trlist').textContent = d.message || '讀取失敗'; return; }
+      $('tron').checked = d.conf.on; $('trdays').value = String(d.conf.days); $('trtime').value = d.conf.time; $('trtext').value = d.conf.text;
+      $('trlist').innerHTML = d.upcoming.length ? d.upcoming.map(function (x) {
+        return '<div class="item"><div class="t">' + esc(x.name) + '｜' + esc(x.date) + '</div><div class="d">地點：' + esc(x.loc) +
+          '<br>待提醒 ' + x.pending + ' 位' + (x.done ? '，已提醒 ' + x.done + ' 位' : '') + '｜預計發送：' + esc(x.remindAt) + '</div></div>';
+      }).join('') : '目前還沒有用 LINE 報名的培訓紀錄。<br><span style="font-size:12px;color:#9ca3af">（新系統上線後的報名才會出現在這裡）</span>';
+    } catch (e) { $('trlist').textContent = '連線失敗'; }
+  }
+  $('trsave').onclick = async function () {
+    var conf = { on: $('tron').checked, days: +$('trdays').value, time: $('trtime').value, text: $('trtext').value.trim() };
+    $('trsave').disabled = true;
+    try {
+      var d = await post({ action: 'trSave', conf: conf });
+      if (d.status === 'ok') { note('msg3', true, d.conf.on ? '已儲存，自動提醒已開啟。' : '已儲存，自動提醒目前關閉。'); loadTrain(); }
+      else note('msg3', false, d.message || '儲存失敗');
+    } catch (e) { note('msg3', false, '連線失敗'); }
+    $('trsave').disabled = false;
+  };
+
+  // ---- 啟動 ----
   async function start() {
     try {
       var p = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: true });
       if (!p || p.notLoggedIn) return;
       var d = await post({ action: 'bcInfo' });
-      $('loading').style.display = 'none';
-      if (d.status !== 'ok') {
-        $('loading').style.display = 'block';
-        $('loading').textContent = d.code === 'NOT_ADMIN' ? '此頁限管理員使用。' : (d.message || '無法讀取資料');
-        return;
-      }
+      if (d.status !== 'ok') { $('loading').textContent = d.code === 'NOT_ADMIN' ? '此頁限管理員使用。' : (d.message || '無法讀取資料'); return; }
+      $('loading').classList.add('hide');
       $('meName').textContent = d.me;
       renderTags(d);
-      $('app').style.display = 'block';
-      if (!d.tokenReady) showErr('後台還沒設定 LINE_MESSAGING_TOKEN，目前只能預覽人數，無法送出。');
-    } catch (e) {
-      $('loading').textContent = '連線失敗，請重新整理。';
-    }
+      $('app').classList.remove('hide');
+      if (!d.tokenReady) note('msg', false, '後台還沒設定 LINE_MESSAGING_TOKEN，無法送出。');
+    } catch (e) { $('loading').textContent = '連線失敗，請重新整理。'; }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
