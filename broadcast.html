@@ -123,18 +123,18 @@
     <section id="tab-train" class="hide">
       <div class="card">
         <div class="switch"><span>培訓前自動提醒報名者</span><input type="checkbox" id="tron"></div>
-        <p class="hint">開啟後，系統會在每場培訓前，自動發 LINE 給「報名這一場」的夥伴。（需是用 LINE 登入後報名、且報名成功的人）</p>
+        <p class="hint">開啟後，系統依主後台「報名紀錄」，在每場培訓前自動發 LINE 給報名者（含後台手動輸入、延期改場的人；已取消、刷卡未付款的不發）。報名者需在會員名單中、且登入過會員中心。</p>
         <div class="row">
           <div><label class="lb">提前幾天</label>
             <select id="trdays"><option value="0">當天</option><option value="1">前 1 天</option><option value="2">前 2 天</option><option value="3">前 3 天</option><option value="7">前 7 天</option></select></div>
           <div><label class="lb">幾點發送</label><input type="time" id="trtime" step="300"></div>
         </div>
-        <label class="lb">訊息內容（{培訓} {日期} {地點} 會自動換成該場資料）</label>
+        <label class="lb">訊息內容：{姓名} {培訓} {日期} {時間} {地點} {線上資訊} 會自動換成每個人、每一場的資料。{線上資訊}＝培訓公告的 ZOOM 連結／會議ID／密碼，實體場次自動省略。</label>
         <textarea id="trtext"></textarea>
         <button class="go" id="trsave" style="margin-top:12px">儲存設定</button>
         <div class="msg" id="msg3"></div>
       </div>
-      <div class="card"><h2>即將到來的培訓</h2><div id="trlist" class="who">讀取中…</div></div>
+      <div class="card"><h2>即將到來的培訓</h2><div id="trlist" class="who">讀取中…</div><p class="hint" id="trupd"></p></div>
     </section>
   </div>
 </div>
@@ -283,8 +283,10 @@
       $('tron').checked = d.conf.on; $('trdays').value = String(d.conf.days); $('trtime').value = d.conf.time; $('trtext').value = d.conf.text;
       $('trlist').innerHTML = d.upcoming.length ? d.upcoming.map(function (x) {
         return '<div class="item"><div class="t">' + esc(x.name) + '｜' + esc(x.date) + '</div><div class="d">地點：' + esc(x.loc) +
-          '<br>待提醒 ' + x.pending + ' 位' + (x.done ? '，已提醒 ' + x.done + ' 位' : '') + '｜預計發送：' + esc(x.remindAt) + '</div></div>';
-      }).join('') : '目前還沒有用 LINE 報名的培訓紀錄。<br><span style="font-size:12px;color:#9ca3af">（新系統上線後的報名才會出現在這裡）</span>';
+          '<br>待提醒 ' + x.pending + ' 位' + (x.done ? '，已提醒 ' + x.done + ' 位' : '') + '｜預計發送：' + esc(x.remindAt) + '</div>' +
+          (x.missing ? '<div class="miss">對不到 LINE（收不到）：' + esc(x.missing) + '</div>' : '') + '</div>';
+      }).join('') : '目前沒有即將到來的培訓報名。';
+      $('trupd').textContent = d.updated ? '名單每小時由主後台更新，最後更新：' + d.updated : '主後台尚未產生名單（設定好主後台後，約 1 小時內出現）。';
     } catch (e) { $('trlist').textContent = '連線失敗'; }
   }
   $('trsave').onclick = async function () {
