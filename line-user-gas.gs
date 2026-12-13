@@ -339,3 +339,8 @@ function setupSheets() {
   getLineSheet_();
   getRosterSheet_();
 }
+
+// 第一次部署後執行一次：讓 Google 開放「連線至外部服務（LINE 驗證）」權限
+function authorizeLine() {
+  UrlFetchApp.fetch('https://api.line.me/oauth2/v2.1/verify?access_token=test', { muteHttpExceptions: true });
+}

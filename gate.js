@@ -26,7 +26,9 @@
     '#bni-gate .g-sec{background:#f1ede6;color:#0D0D14}' +
     '#bni-gate .g-spin{width:34px;height:34px;border:4px solid #eee;border-top-color:#E8001D;border-radius:50%;' +
     'margin:6px auto 14px;animation:bnig 0.9s linear infinite}' +
-    '@keyframes bnig{to{transform:rotate(360deg)}}';
+    '@keyframes bnig{to{transform:rotate(360deg)}}' +
+    'html.bni-gating:not(.bni-boxed)::before{content:"正在確認會員身分…";position:fixed;inset:0;display:flex;' +
+    'align-items:center;justify-content:center;background:#FAF8F4;color:#444;font:16px system-ui,sans-serif;z-index:99998}';
   document.head.appendChild(css);
   document.documentElement.classList.add('bni-gating');
 
@@ -40,10 +42,12 @@
       document.body.appendChild(g);
     }
     g.innerHTML = '<div class="g-card">' + html + '</div>';
+    document.documentElement.classList.add('bni-boxed');
     return g;
   }
 
   function open() {
+    finished = true;
     document.documentElement.classList.remove('bni-gating');
     var g = document.getElementById('bni-gate');
     if (g) g.remove();
@@ -55,11 +59,14 @@
     return true;
   }
 
-  function showLoading() {
-    box('<div class="g-spin"></div><p style="margin:0">正在確認會員身分…</p>');
+  var step = '準備中';
+  function showLoading(msg) {
+    step = msg || step;
+    box('<div class="g-spin"></div><p style="margin:0">' + step + '…</p>');
   }
 
   function showLogin() {
+    finished = true;
     box('<div class="g-ico">🔐</div><h2>請先登入 LINE</h2>' +
       '<p>這個頁面限聚團隊會員使用，請用 LINE 登入確認身分。</p>' +
       '<button class="g-line" id="bniGateLogin">用 LINE 登入</button>' +
@@ -68,6 +75,7 @@
   }
 
   function showBlocked(role) {
+    finished = true;
     var mc = 'member-center.html?from=' + encodeURIComponent(here);
     if (NEED_TAG && role && role.isMember) {
       box('<div class="g-ico">🔒</div><h2>此區限 DnA 成員</h2>' +
@@ -88,7 +96,9 @@
       '<a class="g-sec" href="index.html">返回首頁</a>');
   }
 
+  var finished = false;
   function showError(msg) {
+    finished = true;
     box('<div class="g-ico">😥</div><h2>暫時無法確認身分</h2>' +
       '<p>' + String(msg || '請稍後再試').replace(/[<>&]/g, '') + '</p>' +
       '<button class="g-pri" onclick="location.reload()">重新整理</button>' +
@@ -96,12 +106,19 @@
   }
 
   async function run() {
-    if (!window.BNI_LIFF) { showError('頁面元件載入失敗'); return; }
+    if (typeof window.liff === 'undefined') { showError('LINE 元件載入失敗，請重新整理（錯誤：SDK）'); return; }
+    if (!window.BNI_LIFF) { showError('頁面元件載入失敗（錯誤：helper）'); return; }
     var cached = window.BNI_LIFF.getCachedRole();
     if (passes(cached)) { open(); return; }
-    showLoading();
+    showLoading('正在連線 LINE');
+    setTimeout(function () {
+      if (!finished) showError('連線逾時（停在：' + step + '）。請關閉頁面重新開啟，若仍相同請截圖給管理員。');
+    }, 15000);
     try {
-      var r = await window.BNI_LIFF.getMemberRole({ autoLogin: true, force: !!cached });
+      var r = await window.BNI_LIFF.getMemberRole({
+        autoLogin: true, force: !!cached,
+        onStep: function (m) { if (!finished) showLoading(m); }
+      });
       if (r.redirecting) return;
       if (r.notLoggedIn) { showLogin(); return; }
       if (r.error) { showError(r.error.message); return; }

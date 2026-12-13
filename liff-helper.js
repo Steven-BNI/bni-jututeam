@@ -191,6 +191,8 @@
   // 取得目前登入者的會員身分；未登入 LINE 回傳 { notLoggedIn: true }
   async function getMemberRole(options) {
     options = options || {};
+    var say = options.onStep || function () {};
+    say('正在連線 LINE');
     var profile = await initAndGetLineProfile({ autoLogin: !!options.autoLogin });
     if (!profile) return { redirecting: true };
     if (profile.notLoggedIn) return { notLoggedIn: true };
@@ -198,6 +200,7 @@
       var cached = getCachedRole(profile.userId);
       if (cached) return { profile: profile, role: cached, cached: true };
     }
+    say('正在確認會員身分');
     var res = await fetchLineUserFromGas(profile.userId);
     if (!res.ok) return { profile: profile, error: res };
     return { profile: profile, role: res.role, user: res.user };
