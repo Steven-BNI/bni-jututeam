@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>會員中心｜BNI 聚團隊</title>
   <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
-  <script src="config.js?v=6"></script>
-  <script src="liff-helper.js?v=4"></script>
+  <script src="config.js?v=7"></script>
+  <script src="liff-helper.js?v=5"></script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -155,6 +155,29 @@
       color: #fecaca;
       border-color: rgba(239,68,68,0.35);
     }
+    .status { white-space: pre-line; }
+    .role-box {
+      margin-top: 8px;
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+    }
+    .role-box:empty { display: none; }
+    .back-to {
+      display: none;
+      margin-top: 12px;
+      text-align: center;
+      padding: 13px;
+      border-radius: 10px;
+      background: #E8001D;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
     .hint {
       margin-top: 14px;
       font-size: 12px;
@@ -178,6 +201,7 @@
           <h1 id="displayName">正在登入 LINE...</h1>
           <div class="hero-sub">BNI 聚團隊｜會員中心</div>
           <div class="uid-box" id="userIdBox">userId：讀取中...</div>
+          <div class="role-box" id="roleBox"></div>
         </div>
       </div>
 
@@ -214,11 +238,12 @@
         <button class="btn-save" id="loginBtn" type="button" style="display:none;background:#06C755;">點此登入 LINE 帳號</button>
 
         <div class="status" id="statusBox">正在透過 LINE LIFF 驗證您的身分...</div>
+        <a class="back-to" id="backTo" href="#">✅ 已確認會員身分，回到剛剛的頁面</a>
       </form>
     </div>
 
     <p class="hint">
-      儲存後，之後使用培訓報名或簽到功能時，系統將可自動帶入您的基本資料。
+      系統會用「姓名＋分會」比對聚團隊會員名單，確認後即可使用培訓報名、成員介紹等會員功能；之後報名也會自動帶入您的基本資料。
     </p>
   </div>
 
@@ -251,6 +276,32 @@
         statusBox.className = 'status' + (type ? ' ' + type : '');
       }
 
+      var roleBox = document.getElementById('roleBox');
+      var backTo = document.getElementById('backTo');
+      var fromPage = new URLSearchParams(location.search).get('from') || '';
+      if (!/^[a-zA-Z0-9_\-]+\.html([?#].*)?$/.test(fromPage)) fromPage = '';
+      function showRole(role) {
+        if (!role) { roleBox.textContent = ''; return ''; }
+        var txt;
+        if (role.isMember) {
+          txt = '聚團隊會員' + (role.tags && role.tags.length ? '｜' + role.tags.join('、') : '');
+        } else if (role.status === '重複，待確認') {
+          txt = '身分待確認';
+        } else {
+          txt = '訪客';
+        }
+        roleBox.textContent = '身分：' + txt;
+        if (role.isMember && fromPage) {
+          backTo.href = fromPage;
+          backTo.style.display = 'block';
+        }
+        return txt;
+      }
+      function roleHint(role) {
+        if (!role || role.isMember) return '';
+        if (role.status === '重複，待確認') return '\n⚠️ 這個姓名已綁定另一個 LINE 帳號，請聯繫區域辦公室確認。';
+        return '\nℹ️ 目前比對不到會員名單，請確認「姓名」與「分會」填寫正確（例如：聚財）。若仍無法比對，請聯繫區域辦公室。';
+      }
       function fillForm(data) {
         if (!data) return;
         if (data.name) nameInput.value = data.name;
@@ -292,7 +343,8 @@
         try {
           var res = await window.BNI_LIFF.saveLineProfileToGas(currentProfile, extra);
           if (res.ok) {
-            setStatus('✅ 您的會員資料已儲存成功並同步至 Google 試算表！', 'ok');
+            showRole(res.role);
+            setStatus('✅ 您的會員資料已儲存成功！' + roleHint(res.role), res.role && res.role.isMember ? 'ok' : 'warn');
           } else if (res.skipped) {
             setStatus('✅ 資料已儲存在這支手機，之後報名會自動帶入。（會員資料庫尚未開通，暫不同步）', 'warn');
           } else {
@@ -347,11 +399,13 @@
               phone: gasRes.user.phone || '',
               email: gasRes.user.email || ''
             });
-            setStatus('✅ 已載入您上次儲存的會員資料，可直接修改後儲存。', 'ok');
+            showRole(gasRes.role);
+            setStatus('✅ 已載入您上次儲存的會員資料，可直接修改後儲存。' + roleHint(gasRes.role), gasRes.role && gasRes.role.isMember ? 'ok' : 'warn');
           } else if (gasRes.ok) {
-            setStatus('歡迎首次使用會員中心！請填寫並儲存您的基本資料。', '');
+            showRole(gasRes.role);
+            setStatus(gasRes.role && gasRes.role.isMember ? '✅ 已確認您是聚團隊會員，請補齊基本資料後儲存。' : '歡迎首次使用會員中心！請填寫「中文姓名」與「所屬分會」後按儲存，系統會自動比對會員身分。', gasRes.role && gasRes.role.isMember ? 'ok' : '');
           } else {
-            setStatus('已登入 LINE，請填寫或確認您的會員資料後按儲存。', 'warn');
+            setStatus('已登入 LINE，請填寫或確認您的會員資料後按儲存。' + (gasRes.message ? '（' + gasRes.message + '）' : ''), 'warn');
           }
         } catch (err) {
           displayNameEl.textContent = 'LINE 登入失敗';

@@ -11,15 +11,27 @@
   ];
   /* 夥伴專區下拉：之後接上 LINE 登入時，只要在這裡加驗證即可 */
   var partner = [
-    { t: '培訓報名', h: 'training.html', k: ['training.html', 'register.html', 'register-return.html', 'cancel-request.html', 'checkin.html', 'training-checkin.html', 'feedback.html'] },
+    { t: '培訓報名', h: 'training.html', need: 'member', k: ['training.html', 'register.html', 'register-return.html', 'cancel-request.html', 'checkin.html', 'training-checkin.html', 'feedback.html'] },
     { t: '籌備分會進度', h: 'founding.html', k: ['founding.html', 'jusheng-chains.html'] },
-    { t: '成員介紹', h: 'members.html', k: ['members.html'] },
+    { t: '成員介紹', h: 'members.html', need: 'member', k: ['members.html'] },
     { t: 'BNI活動行事曆', h: 'calendar.html', k: ['calendar.html'] },
     { t: '金質獎章榮耀牆', h: 'gold.html', k: ['gold.html'] },
     { t: '時間效益試算', h: 'calculator.html', k: ['calculator.html'] },
     { t: '會員中心', h: 'member-center.html', k: ['member-center.html'] },
-    { t: 'DnA 專區', h: 'dna-home.html', k: ['dna-home.html', 'dna-index.html', 'dna-rules.html', 'dashboard.html', 'weekly.html'], sep: true }
+    { t: 'DnA 專區', h: 'dna-home.html', need: 'dna', k: ['dna-home.html', 'dna-index.html', 'dna-rules.html', 'dashboard.html', 'weekly.html'], sep: true }
   ];
+
+  /* 依會員身分顯示選單：訪客看不到會員項目；DnA 項目只給身分含 DnA 的人
+     身分來自會員中心／會員頁面確認後的暫存（bni_member_role） */
+  var myRole = null;
+  try { myRole = (JSON.parse(localStorage.getItem('bni_member_role') || 'null') || {}).role || null; } catch (e) {}
+  var isMember = !!(myRole && myRole.isMember);
+  var isDnA = isMember && (myRole.tags || []).some(function (x) { return String(x).toLowerCase() === 'dna'; });
+  partner = partner.filter(function (m) {
+    if (m.need === 'member') return isMember;
+    if (m.need === 'dna') return isDnA;
+    return true;
+  });
 
   function getSavedMember() {
     var line = null, member = null;

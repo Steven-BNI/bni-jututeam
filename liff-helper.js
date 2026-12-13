@@ -51,7 +51,8 @@
       throw new Error('尚未載入 LINE LIFF SDK');
     }
 
-    await global.liff.init({ liffId: liffId });
+    if (!global.__bniLiffInit) global.__bniLiffInit = global.liff.init({ liffId: liffId });
+    await global.__bniLiffInit;
 
     if (!global.liff.isLoggedIn()) {
       var params = new URLSearchParams(global.location.search);
@@ -79,6 +80,71 @@
     return profile;
   }
 
+  // ---- LINE 本人驗證用的 ID token ----
+  function getIdToken() {
+    try { return (global.liff && global.liff.getIDToken && global.liff.getIDToken()) || ''; }
+    catch (e) { return ''; }
+  }
+
+  async function postGas(payload) {
+    var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
+    if (!gasUrl) return { skipped: true };
+    var res = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  // ---- 會員身分快取（12 小時）----
+  var ROLE_KEY = 'bni_member_role';
+  var ROLE_TTL = 12 * 60 * 60 * 1000;
+  function getCachedRole(userId) {
+    try {
+      var r = JSON.parse(localStorage.getItem(ROLE_KEY) || 'null');
+      if (!r || !r.role) return null;
+      if (userId && r.userId !== userId) return null;
+      if (Date.now() - (r.ts || 0) > ROLE_TTL) return null;
+      return r.role;
+    } catch (e) { return null; }
+  }
+  function setCachedRole(userId, role) {
+    try { localStorage.setItem(ROLE_KEY, JSON.stringify({ userId: userId, role: role, ts: Date.now() })); } catch (e) {}
+  }
+  function clearCachedRole() {
+    try { localStorage.removeItem(ROLE_KEY); } catch (e) {}
+  }
+  function hasTag(role, tag) {
+    if (!role || !role.tags) return false;
+    var t = String(tag).toLowerCase();
+    return role.tags.some(function (x) { return String(x).toLowerCase() === t; });
+  }
+
+  // token 過期時重新登入（LINE 裡重新整理一次；外部瀏覽器重新登入）
+  function reloginForToken() {
+    var key = 'bni_token_retry';
+    var last = 0;
+    try { last = Number(sessionStorage.getItem(key) || '0'); } catch (e) {}
+    if (Date.now() - last < 20000) return false;
+    try { sessionStorage.setItem(key, String(Date.now())); } catch (e) {}
+    if (global.liff.isInClient()) {
+      global.location.reload();
+    } else {
+      try { global.liff.logout(); } catch (e) {}
+      startLineLogin();
+    }
+    return true;
+  }
+
+  function errOut(data) {
+    var code = (data && data.code) || '';
+    var msg = (data && data.message) || '';
+    if (code === 'NO_ID_TOKEN') msg = '無法取得 LINE 身分憑證（LIFF 需開啟 openid 權限）';
+    if (code === 'TOKEN_EXPIRED' || code === 'TOKEN_INVALID') msg = 'LINE 登入已過期，請重新開啟頁面';
+    return { ok: false, code: code, message: msg || '後台回應錯誤' };
+  }
+
   async function saveLineProfileToGas(profile, extra) {
     var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
     if (!gasUrl) {
@@ -88,45 +154,53 @@
         message: '尚未在 config.js 設定 LINE_USER_GAS_URL，目前僅暫存於瀏覽器本機。'
       };
     }
-
     extra = extra || {};
-    var payload = {
+    var data = await postGas({
       action: 'saveLineUser',
-      userId: profile.userId,
+      idToken: getIdToken(),
       displayName: profile.displayName,
       pictureUrl: profile.pictureUrl || '',
       name: extra.name || '',
       chapter: extra.chapter || '',
       phone: extra.phone || '',
       email: extra.email || ''
-    };
-
-    var res = await fetch(gasUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
     });
-    var data = await res.json();
-    return {
-      ok: data && (data.status === 'ok' || data.success === true),
-      data: data,
-      message: (data && data.message) || '已儲存至試算表'
-    };
+    if (!data || data.status !== 'ok') {
+      if (data && (data.code === 'TOKEN_EXPIRED' || data.code === 'TOKEN_INVALID')) reloginForToken();
+      return errOut(data);
+    }
+    if (data.role) setCachedRole(profile.userId, data.role);
+    return { ok: true, data: data, role: data.role || null, message: data.message || '已儲存' };
   }
 
+  // 讀取自己的資料與身分（需 LINE 本人驗證）。userId 參數保留相容，實際以 token 為準。
   async function fetchLineUserFromGas(userId) {
     var gasUrl = (global.BNI_CONFIG && global.BNI_CONFIG.LINE_USER_GAS_URL) || '';
-    if (!gasUrl || !userId) {
-      return { ok: false, skipped: true, user: null };
+    if (!gasUrl) return { ok: false, skipped: true, user: null };
+    var data = await postGas({ action: 'getMe', idToken: getIdToken() });
+    if (!data || data.status !== 'ok') {
+      if (data && (data.code === 'TOKEN_EXPIRED' || data.code === 'TOKEN_INVALID')) reloginForToken();
+      var e = errOut(data);
+      e.user = null;
+      return e;
     }
-    var url = gasUrl + '?action=getLineUser&userId=' + encodeURIComponent(userId);
-    var res = await fetch(url);
-    var data = await res.json();
-    return {
-      ok: data && data.status === 'ok',
-      found: !!(data && data.found),
-      user: (data && data.user) || null
-    };
+    if (data.role) setCachedRole(userId || (data.user && data.user.userId) || '', data.role);
+    return { ok: true, found: !!data.found, user: data.user || null, role: data.role || null };
+  }
+
+  // 取得目前登入者的會員身分；未登入 LINE 回傳 { notLoggedIn: true }
+  async function getMemberRole(options) {
+    options = options || {};
+    var profile = await initAndGetLineProfile({ autoLogin: !!options.autoLogin });
+    if (!profile) return { redirecting: true };
+    if (profile.notLoggedIn) return { notLoggedIn: true };
+    if (!options.force) {
+      var cached = getCachedRole(profile.userId);
+      if (cached) return { profile: profile, role: cached, cached: true };
+    }
+    var res = await fetchLineUserFromGas(profile.userId);
+    if (!res.ok) return { profile: profile, error: res };
+    return { profile: profile, role: res.role, user: res.user };
   }
 
   // 培訓報名副本：只在測試環境寫入 LINE_USER_GAS_URL（正式環境不送）
@@ -161,6 +235,10 @@
     initAndGetLineProfile: initAndGetLineProfile,
     startLineLogin: startLineLogin,
     saveLineProfileToGas: saveLineProfileToGas,
-    fetchLineUserFromGas: fetchLineUserFromGas
+    fetchLineUserFromGas: fetchLineUserFromGas,
+    getMemberRole: getMemberRole,
+    getCachedRole: getCachedRole,
+    clearCachedRole: clearCachedRole,
+    hasTag: hasTag
   };
 })(window);
