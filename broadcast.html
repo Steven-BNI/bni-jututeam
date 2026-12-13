@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>依身分群發｜BNI 聚團隊</title>
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <script src="config.js?v=7"></script>
+  <script src="liff-helper.js?v=6"></script>
+  <script src="gate.js?v=2" data-require="member"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Noto Sans TC", -apple-system, "Microsoft JhengHei", sans-serif; background: #0d0d14; color: #f3f4f6; min-height: 100vh; padding: 18px 14px 60px; }
+    .wrap { max-width: 520px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .sub { color: #9ca3af; font-size: 13px; margin-bottom: 16px; }
+    .card { background: #16161f; border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+    .card h2 { font-size: 15px; color: #C9A84C; margin-bottom: 10px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: flex; align-items: center; gap: 6px; padding: 9px 12px; border-radius: 999px; border: 1px solid #333344; background: #1d1d28; font-size: 14px; cursor: pointer; user-select: none; }
+    .tag input { display: none; }
+    .tag.on { background: #E8001D; border-color: #E8001D; color: #fff; }
+    .tag small { opacity: .75; font-size: 12px; }
+    .tag.self { border-style: dashed; }
+    textarea { width: 100%; min-height: 170px; border-radius: 10px; border: 1px solid #333344; background: #0f0f17; color: #f3f4f6; padding: 12px; font-size: 15px; line-height: 1.6; font-family: inherit; resize: vertical; }
+    .meta { display: flex; justify-content: space-between; color: #9ca3af; font-size: 12px; margin-top: 6px; }
+    .who { font-size: 14px; line-height: 1.8; color: #d1d5db; }
+    .who b { color: #fff; font-size: 18px; }
+    .miss { margin-top: 8px; font-size: 12px; color: #f3d98b; line-height: 1.7; }
+    button.send { width: 100%; padding: 15px; border: 0; border-radius: 12px; background: #06C755; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; }
+    button.send:disabled { background: #374151; color: #9ca3af; cursor: not-allowed; }
+    .msg { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 14px; line-height: 1.7; display: none; white-space: pre-line; }
+    .msg.ok { display: block; background: rgba(6,199,85,.12); border: 1px solid rgba(6,199,85,.4); color: #b7f5cf; }
+    .msg.err { display: block; background: rgba(232,0,29,.12); border: 1px solid rgba(232,0,29,.4); color: #fecaca; }
+    .quota { font-size: 12px; color: #9ca3af; margin-top: 10px; }
+    #loading { text-align: center; color: #9ca3af; padding: 60px 0; }
+    #app { display: none; }
+    .back { color: #d1d5db; font-size: 13px; text-decoration: none; display: inline-block; margin-bottom: 14px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="member-center.html">← 會員中心</a>
+  <div id="loading">讀取中…</div>
+  <div id="app">
+    <h1>依身分群發 LINE 訊息</h1>
+    <p class="sub">發送人：<span id="meName"></span>｜由官方帳號 @juteam 發出</p>
+
+    <div class="card">
+      <h2>1. 選擇對象（可複選）</h2>
+      <div class="tags" id="tags"></div>
+      <p class="quota" id="quota"></p>
+    </div>
+
+    <div class="card">
+      <h2>2. 訊息內容</h2>
+      <textarea id="text" maxlength="5000" placeholder="輸入要發給夥伴的訊息…"></textarea>
+      <div class="meta"><span>建議第一次先選「只發給我（測試）」</span><span id="len">0 / 5000</span></div>
+    </div>
+
+    <div class="card">
+      <h2>3. 確認收件人</h2>
+      <div class="who" id="who">請先選擇對象</div>
+      <div class="miss" id="miss"></div>
+    </div>
+
+    <button class="send" id="send" disabled>送出</button>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var GAS = (window.BNI_CONFIG && window.BNI_CONFIG.LINE_USER_GAS_URL) || '';
+  var selected = [], lastCount = 0, busy = false;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]; }); }
+
+  async function post(payload) {
+    payload.idToken = (window.liff && liff.getIDToken && liff.getIDToken()) || '';
+    var res = await fetch(GAS, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
+    return res.json();
+  }
+  function showErr(t) { var m = $('msg'); m.className = 'msg err'; m.textContent = t; }
+  function showOk(t) { var m = $('msg'); m.className = 'msg ok'; m.textContent = t; }
+
+  function refreshButton() {
+    var hasText = $('text').value.trim().length > 0;
+    $('send').disabled = busy || !hasText || lastCount < 1;
+    $('send').textContent = lastCount > 0 ? '送出給 ' + lastCount + ' 位' : '送出';
+  }
+
+  var previewTimer = null;
+  function preview() {
+    clearTimeout(previewTimer);
+    if (!selected.length) { lastCount = 0; $('who').textContent = '請先選擇對象'; $('miss').textContent = ''; refreshButton(); return; }
+    $('who').textContent = '計算中…';
+    previewTimer = setTimeout(async function () {
+      try {
+        var d = await post({ action: 'bcSend', preview: true, tags: selected });
+        if (d.status !== 'ok') { $('who').textContent = d.message || '無法計算'; lastCount = 0; refreshButton(); return; }
+        lastCount = d.count;
+        $('who').innerHTML = '會送達 <b>' + d.count + '</b> 位' +
+          (d.names && d.names.length ? '<br>' + d.names.map(esc).join('、') : '');
+        $('miss').innerHTML = d.missing && d.missing.length
+          ? '以下 ' + d.missing.length + ' 位還沒用 LINE 登入會員中心，這次收不到：<br>' + d.missing.map(esc).join('、') : '';
+      } catch (e) { $('who').textContent = '連線失敗，請重新整理'; lastCount = 0; }
+      refreshButton();
+    }, 300);
+  }
+
+  function renderTags(d) {
+    var box = $('tags'); box.innerHTML = '';
+    var list = [{ tag: d.selfTag, self: true }].concat(d.tags);
+    list.forEach(function (t) {
+      var el = document.createElement('label');
+      el.className = 'tag' + (t.self ? ' self' : '');
+      el.innerHTML = '<input type="checkbox">' + esc(t.tag) +
+        (t.self ? '' : ' <small>' + t.bound + '/' + t.total + '</small>');
+      el.onclick = function (ev) {
+        ev.preventDefault();
+        var i = selected.indexOf(t.tag);
+        if (i === -1) selected.push(t.tag); else selected.splice(i, 1);
+        el.classList.toggle('on', i === -1);
+        $('msg').className = 'msg';
+        preview();
+      };
+      box.appendChild(el);
+    });
+    var q = d.quota;
+    $('quota').textContent = '數字＝已登入可收到 / 名單總人數' +
+      (q ? '｜本月已用 ' + q.used + ' 則' + (q.limit != null ? '，額度 ' + q.limit + ' 則' : '') : '');
+  }
+
+  $('text').addEventListener('input', function () { $('len').textContent = this.value.length + ' / 5000'; refreshButton(); });
+
+  $('send').addEventListener('click', async function () {
+    var text = $('text').value.trim();
+    if (!text || lastCount < 1) return;
+    if (!confirm('確定要把這則訊息發給 ' + lastCount + ' 位嗎？\n送出後無法收回。')) return;
+    busy = true; refreshButton(); $('send').textContent = '發送中…';
+    try {
+      var d = await post({ action: 'bcSend', tags: selected, text: text });
+      if (d.status === 'ok') { showOk('已送出給 ' + d.sent + ' 位。\n發送紀錄已寫入試算表「群發紀錄」。'); $('text').value = ''; $('len').textContent = '0 / 5000'; }
+      else showErr(d.message || '發送失敗');
+    } catch (e) { showErr('連線失敗，請確認網路後再試。為避免重複，請先到「群發紀錄」確認是否已送出。'); }
+    busy = false; refreshButton();
+  });
+
+  async function start() {
+    try {
+      var p = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: true });
+      if (!p || p.notLoggedIn) return;
+      var d = await post({ action: 'bcInfo' });
+      $('loading').style.display = 'none';
+      if (d.status !== 'ok') {
+        $('loading').style.display = 'block';
+        $('loading').textContent = d.code === 'NOT_ADMIN' ? '此頁限管理員使用。' : (d.message || '無法讀取資料');
+        return;
+      }
+      $('meName').textContent = d.me;
+      renderTags(d);
+      $('app').style.display = 'block';
+      if (!d.tokenReady) showErr('後台還沒設定 LINE_MESSAGING_TOKEN，目前只能預覽人數，無法送出。');
+    } catch (e) {
+      $('loading').textContent = '連線失敗，請重新整理。';
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+</body>
+</html>
