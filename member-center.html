@@ -208,7 +208,8 @@
       <form class="form-body" id="memberForm">
         <div class="field">
           <label for="nameInput">中文姓名</label>
-          <input id="nameInput" type="text" placeholder="請輸入您的中文全名" required />
+          <input id="nameInput" type="text" placeholder="例如：王小明" required />
+          <div style="font-size:12px;color:#9ca3af;margin-top:6px;line-height:1.6">請填中文全名就好，不要加英文名、暱稱、公司名稱或表情符號，系統才能比對會員名單。</div>
         </div>
 
         <div class="field">
@@ -280,6 +281,9 @@
       var backTo = document.getElementById('backTo');
       var fromPage = new URLSearchParams(location.search).get('from') || '';
       if (!/^[a-zA-Z0-9_\-]+\.html([?#].*)?$/.test(fromPage)) fromPage = '';
+      var isFirst = new URLSearchParams(location.search).get('first') === '1';
+      var FROM_LABEL = { 'training.html': '培訓報名', 'register.html': '培訓報名', 'members.html': '成員介紹', 'dna-home.html': 'DnA 專區', 'dna-index.html': 'DnA 專區' };
+      var fromLabel = FROM_LABEL[(fromPage.split(/[?#]/)[0])] || '剛剛的頁面';
       function showRole(role) {
         if (!role) { roleBox.textContent = ''; return ''; }
         var txt;
@@ -344,6 +348,11 @@
           var res = await window.BNI_LIFF.saveLineProfileToGas(currentProfile, extra);
           if (res.ok) {
             showRole(res.role);
+            if (res.role && res.role.isMember && fromPage) {
+              setStatus('✅ 已確認您是聚團隊會員！正在回到' + fromLabel + '…', 'ok');
+              setTimeout(function () { location.href = fromPage; }, 1500);
+              return;
+            }
             setStatus('✅ 您的會員資料已儲存成功！' + roleHint(res.role), res.role && res.role.isMember ? 'ok' : 'warn');
           } else if (res.skipped) {
             setStatus('✅ 資料已儲存在這支手機，之後報名會自動帶入。（會員資料庫尚未開通，暫不同步）', 'warn');
@@ -362,6 +371,10 @@
         try {
           var profile = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: false });
           if (!profile) return; // 正在導向 LINE 登入
+          if (profile.notLoggedIn && profile.needLineApp && window.BNI_LIFF.showOpenInLine) {
+            window.BNI_LIFF.showOpenInLine();
+            return;
+          }
           if (profile.notLoggedIn) {
             displayNameEl.textContent = '尚未登入 LINE';
             userIdBox.textContent = '請點下方按鈕進行 LINE 授權登入';
@@ -383,9 +396,7 @@
 
           // 先載入本機暫存，再嘗試從 Google 試算表讀取最新資料
           fillForm(loadLocalMember());
-          if (!nameInput.value && profile.displayName) {
-            nameInput.value = profile.displayName;
-          }
+          // 不再自動帶入 LINE 顯示名稱（常含英文名、暱稱、公司名，會比對不到會員名單）
           setStatus('已登入 LINE，正在讀取您的會員資料...', '');
 
           var gasRes = await window.BNI_LIFF.fetchLineUserFromGas(profile.userId);
@@ -403,7 +414,9 @@
             setStatus('✅ 已載入您上次儲存的會員資料，可直接修改後儲存。' + roleHint(gasRes.role), gasRes.role && gasRes.role.isMember ? 'ok' : 'warn');
           } else if (gasRes.ok) {
             showRole(gasRes.role);
-            setStatus(gasRes.role && gasRes.role.isMember ? '✅ 已確認您是聚團隊會員，請補齊基本資料後儲存。' : '歡迎首次使用會員中心！請填寫「中文姓名」與「所屬分會」後按儲存，系統會自動比對會員身分。', gasRes.role && gasRes.role.isMember ? 'ok' : '');
+            setStatus(gasRes.role && gasRes.role.isMember ? '✅ 已確認您是聚團隊會員，請補齊基本資料後儲存。' :
+              (isFirst && fromPage ? '👋 第一次使用，請先填寫「中文姓名」與「所屬分會」後按儲存，確認會員身分後會自動回到' + fromLabel + '。' :
+              '歡迎首次使用會員中心！請填寫「中文姓名」與「所屬分會」後按儲存，系統會自動比對會員身分。'), gasRes.role && gasRes.role.isMember ? 'ok' : '');
           } else {
             setStatus('已登入 LINE，請填寫或確認您的會員資料後按儲存。' + (gasRes.message ? '（' + gasRes.message + '）' : ''), 'warn');
           }

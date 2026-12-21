@@ -34,6 +34,56 @@
     return u.toString();
   }
 
+  // ---- 判斷是否在 LINE 裡打開 ----
+  // 手機用相機掃 QR、或用 Safari/Chrome 打開時，LINE 登入會要求輸入 LINE 帳號密碼，很多人卡住。
+  // 這種情況改成引導「回到 LINE 開啟」，不直接跳登入畫面。
+  var ALLOW_BROWSER_KEY = 'bni_allow_browser_login';
+  function isLineApp() {
+    try { if (global.liff && global.liff.isInClient && global.liff.isInClient()) return true; } catch (e) {}
+    return /\bLine\//i.test(navigator.userAgent || '');
+  }
+  function isMobile() { return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || ''); }
+  function shouldOpenInLine() {
+    var allow = false;
+    try { allow = sessionStorage.getItem(ALLOW_BROWSER_KEY) === '1'; } catch (e) {}
+    return isMobile() && !isLineApp() && !allow;
+  }
+  function lineAppUrl() {
+    var liffId = (global.BNI_CONFIG && global.BNI_CONFIG.LIFF_ID) || '';
+    var u = new URL(cleanUrlForLogin());
+    ['code', 'state', 'liffClientId', 'liffRedirectUri'].forEach(function (k) { u.searchParams.delete(k); });
+    return 'https://liff.line.me/' + liffId + u.pathname + u.search + u.hash;
+  }
+  function showOpenInLine() {
+    if (document.getElementById('bni-open-line')) return;
+    var url = lineAppUrl();
+    var wrap = document.createElement('div');
+    wrap.id = 'bni-open-line';
+    wrap.setAttribute('style', 'position:fixed;inset:0;z-index:2147483000;background:#0D0D14;display:flex;align-items:center;justify-content:center;padding:24px;font-family:"Noto Sans TC",system-ui,sans-serif');
+    wrap.innerHTML =
+      '<div style="max-width:400px;width:100%;background:#16161f;border:1px solid #2b2b38;border-top:5px solid #06C755;border-radius:14px;padding:28px 22px;text-align:center;color:#eee">' +
+      '<div style="font-size:40px;margin-bottom:6px">📱</div>' +
+      '<h2 style="margin:0 0 10px;font-size:20px;color:#fff">請在 LINE 中開啟</h2>' +
+      '<p style="margin:0 0 18px;font-size:14px;line-height:1.8;color:#bbb">這個頁面需要用 LINE 確認身分。<br>您目前是用手機瀏覽器打開的，<br>改用 LINE 開啟就<b style="color:#fff">不需要帳號密碼</b>。</p>' +
+      '<a id="bniOpenLineBtn" href="' + url + '" style="display:block;padding:14px;border-radius:10px;background:#06C755;color:#fff;font-size:17px;font-weight:700;text-decoration:none">在 LINE 中開啟</a>' +
+      '<button id="bniCopyLineBtn" type="button" style="display:block;width:100%;margin-top:10px;padding:12px;border-radius:10px;border:1px solid #444;background:transparent;color:#ddd;font-size:15px;cursor:pointer">複製連結</button>' +
+      '<p id="bniCopyTip" style="display:none;margin:10px 0 0;font-size:13px;line-height:1.7;color:#9fe6b8">已複製！請貼到 LINE 任一個聊天室（例如自己的記事本），再點連結打開。</p>' +
+      '<p style="margin:16px 0 0;font-size:12px;line-height:1.7;color:#888">若按「在 LINE 中開啟」沒有反應，請用「複製連結」。</p>' +
+      '<a id="bniBrowserLogin" style="display:inline-block;margin-top:14px;font-size:12px;color:#777;text-decoration:underline;cursor:pointer">仍要用瀏覽器登入（需要 LINE 帳號密碼）</a>' +
+      '</div>';
+    (document.body || document.documentElement).appendChild(wrap);
+    document.getElementById('bniCopyLineBtn').onclick = function () {
+      var done = function () { document.getElementById('bniCopyTip').style.display = 'block'; };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, function () { global.prompt('請長按複製這個連結：', url); });
+      } else { global.prompt('請長按複製這個連結：', url); }
+    };
+    document.getElementById('bniBrowserLogin').onclick = function () {
+      try { sessionStorage.setItem(ALLOW_BROWSER_KEY, '1'); } catch (e) {}
+      startLineLogin();
+    };
+  }
+
   function startLineLogin() {
     try {
       sessionStorage.setItem(LOGIN_GUARD_KEY, String(Date.now()));
@@ -57,6 +107,7 @@
     if (!global.liff.isLoggedIn()) {
       var params = new URLSearchParams(global.location.search);
       var hasOAuthReturn = params.has('code') || params.has('error');
+      if (!hasOAuthReturn && shouldOpenInLine()) return { notLoggedIn: true, needLineApp: true };
       var lastTry = 0;
       try { lastTry = Number(sessionStorage.getItem(LOGIN_GUARD_KEY) || '0'); } catch (e) {}
       var recentlyTried = (Date.now() - lastTry) < 15000;
@@ -195,7 +246,7 @@
     say('正在連線 LINE');
     var profile = await initAndGetLineProfile({ autoLogin: !!options.autoLogin });
     if (!profile) return { redirecting: true };
-    if (profile.notLoggedIn) return { notLoggedIn: true };
+    if (profile.notLoggedIn) return { notLoggedIn: true, needLineApp: !!profile.needLineApp };
     if (!options.force) {
       var cached = getCachedRole(profile.userId);
       if (cached) return { profile: profile, role: cached, cached: true };
@@ -203,7 +254,7 @@
     say('正在確認會員身分');
     var res = await fetchLineUserFromGas(profile.userId);
     if (!res.ok) return { profile: profile, error: res };
-    return { profile: profile, role: res.role, user: res.user };
+    return { profile: profile, role: res.role, user: res.user, found: !!res.found };
   }
 
   // 培訓報名記錄：寫到會員資料後台（帶 LINE ID token 驗證本人），用來發培訓前提醒
@@ -235,6 +286,9 @@
     setCachedProfile: setCachedProfile,
     initAndGetLineProfile: initAndGetLineProfile,
     startLineLogin: startLineLogin,
+    showOpenInLine: showOpenInLine,
+    lineAppUrl: lineAppUrl,
+    isLineApp: isLineApp,
     saveLineProfileToGas: saveLineProfileToGas,
     fetchLineUserFromGas: fetchLineUserFromGas,
     getMemberRole: getMemberRole,

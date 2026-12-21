@@ -11,7 +11,7 @@
   var css = document.createElement('style');
   css.id = 'bni-gate-css';
   css.textContent =
-    'html.bni-gating body > *:not(#bni-gate){display:none !important}' +
+    'html.bni-gating body > *:not(#bni-gate):not(#bni-open-line){display:none !important}' +
     '#bni-gate{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;' +
     'background:#FAF8F4;font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;padding:24px;color:#0D0D14}' +
     '#bni-gate .g-card{max-width:420px;width:100%;background:#fff;border-radius:14px;padding:28px 24px;' +
@@ -120,9 +120,17 @@
         onStep: function (m) { if (!finished) showLoading(m); }
       });
       if (r.redirecting) return;
+      if (r.notLoggedIn && r.needLineApp && window.BNI_LIFF.showOpenInLine) { finished = true; window.BNI_LIFF.showOpenInLine(); return; }
       if (r.notLoggedIn) { showLogin(); return; }
       if (r.error) { showError(r.error.message); return; }
       if (passes(r.role)) { open(); return; }
+      // 第一次使用（還沒填過會員資料）：直接帶到會員中心，填完自動回來
+      if (r.found === false && !(r.role && r.role.status === '重複，待確認')) {
+        finished = true;
+        showLoading('第一次使用，正在前往會員中心');
+        location.replace('member-center.html?first=1&from=' + encodeURIComponent(here));
+        return;
+      }
       showBlocked(r.role);
     } catch (e) {
       showError(e && e.message);

@@ -11,7 +11,7 @@
 
   var css = document.createElement('style');
   css.textContent =
-    'html.dna-lp body > *:not(#bni-gate):not(#dna-lp-card){display:none !important}' +
+    'html.dna-lp body > *:not(#bni-gate):not(#dna-lp-card):not(#bni-open-line){display:none !important}' +
     'html.dna-lp:not(.dna-lp-card)::after{content:"正在用 LINE 登入 DnA 專區…";position:fixed;inset:0;display:flex;align-items:center;' +
     'justify-content:center;background:#0D0D14;color:#C9A84C;font:16px system-ui,sans-serif;z-index:99990}' +
     '#dna-lp-card{position:fixed;inset:0;z-index:99990;display:flex;align-items:center;justify-content:center;background:#0D0D14;padding:24px;' +
@@ -53,6 +53,10 @@
     try {
       var profile = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: false });
       if (!profile) return; // 正在導向 LINE 登入
+      if (profile.notLoggedIn && profile.needLineApp && window.BNI_LIFF.showOpenInLine) {
+        window.BNI_LIFF.showOpenInLine();
+        return;
+      }
       if (profile.notLoggedIn) {
         card('DnA 專區', '請用 LINE 登入，系統會依會員名單確認您的 DnA 身分。', true);
         return;
