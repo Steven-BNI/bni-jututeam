@@ -39,6 +39,9 @@
   details { margin-top: 6px; }
   details summary { font-size: 13px; color: #999; cursor: pointer; padding: 6px 0; }
   .warn { background: rgba(232,0,29,.08); color: #b0001a; font-size: 13px; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; }
+  .chap { font-size: 12px; font-weight: 700; color: #E8001D; padding: 12px 0 2px; letter-spacing: .05em; }
+  .copy { margin-top: 12px; width: 100%; padding: 11px; border: 0; border-radius: 10px; background: #06C755; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .copied { background: #0D0D14; }
   .empty, #loading { text-align: center; color: #888; padding: 40px 0; line-height: 1.8; }
 </style>
 </head>
@@ -69,19 +72,59 @@
     return (+m[2]) + '/' + (+m[3]) + '（' + WD[dt.getDay()] + '）';
   }
 
+  var ORDER = { paid: 0, pend: 1, other: 2, cxl: 3 };
+  function sortRows(rows) { // 依分會排序，同分會內：已付款 → 待付款 → 其他
+    return rows.slice().sort(function (a, b) {
+      if (a.chapter !== b.chapter) return a.chapter.localeCompare(b.chapter, 'zh-Hant');
+      return ORDER[kind(a.status)] - ORDER[kind(b.status)];
+    });
+  }
+  function shortStatus(st) {
+    var k = kind(st);
+    if (k === 'paid') return '已完成報名';
+    if (/ATM/.test(st)) return 'ATM 待確認';
+    if (k === 'pend') return '待付款';
+    return st;
+  }
+  // 產生可貼到分會 LINE 群組的文字（不含已取消）
+  function shareText(t, rows) {
+    var by = {};
+    rows.forEach(function (x) { (by[x.chapter] = by[x.chapter] || []).push(x); });
+    var chaps = Object.keys(by).sort(function (a, b) { return a.localeCompare(b, 'zh-Hant'); });
+    var out = '【' + t.training + '】' + dateLabel(t.date) + (t.loc ? ' ' + t.loc : '') + '\n';
+    if (t.cancelledCourse) out += '⚠️ 此課程已取消\n';
+    chaps.forEach(function (c) {
+      out += '\n' + c + '　報名 ' + by[c].length + ' 位\n';
+      by[c].forEach(function (x, i) { out += (i + 1) + '. ' + x.name + '（' + shortStatus(x.status) + '）\n'; });
+    });
+    out += '\n還沒報名的夥伴，請點官方帳號 @juteam 選單「培訓報名」報名 🙏';
+    return out;
+  }
+  function copyText(text, btn) {
+    var done = function () { btn.textContent = '✅ 已複製，請貼到分會群組'; btn.classList.add('copied'); setTimeout(function () { btn.textContent = '📋 複製名單，轉傳到分會群組'; btn.classList.remove('copied'); }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.prompt('請長按複製：', text); });
+    else window.prompt('請長按複製：', text);
+  }
+
+  var SHARE = [];
   function render() {
     var box = document.getElementById('list');
     var html = '';
+    SHARE = [];
     DATA.trainings.forEach(function (t) {
-      var rows = t.list.filter(function (x) { return current === '全部' || x.chapter === current; });
+      var rows = sortRows(t.list.filter(function (x) { return current === '全部' || x.chapter === current; }));
       if (!rows.length) return;
       var active = rows.filter(function (x) { return kind(x.status) !== 'cxl'; });
       var cxl = rows.filter(function (x) { return kind(x.status) === 'cxl'; });
       var paid = active.filter(function (x) { return kind(x.status) === 'paid'; }).length;
       var pend = active.filter(function (x) { return kind(x.status) === 'pend'; }).length;
       var other = active.length - paid - pend;
+      var lastChap = '';
+      var showChap = current === '全部' && DATA.scope === 'all';
       var line = function (x) {
-        return '<div class="row"><span class="n">' + esc(x.name) + '</span><span class="c">' + esc(x.chapter) +
+        var head = '';
+        if (showChap && x.chapter !== lastChap) { head = '<div class="chap">' + esc(x.chapter) + '</div>'; lastChap = x.chapter; }
+        return head + '<div class="row"><span class="n">' + esc(x.name) + '</span><span class="c">' + esc(x.chapter) +
           (x.identity ? '・' + esc(x.identity) : '') + '</span><span class="badge ' + kind(x.status) + '">' + esc(x.status) + '</span></div>';
       };
       html += '<div class="card"><h2>' + esc(t.training) + '</h2>' +
@@ -93,16 +136,19 @@
         (other ? '<span>其他 ' + other + '</span>' : '') +
         (cxl.length ? '<span class="cxl">已取消 ' + cxl.length + '</span>' : '') + '</div>' +
         active.map(line).join('') +
-        (cxl.length ? '<details><summary>已取消的報名（' + cxl.length + '）</summary>' + cxl.map(line).join('') + '</details>' : '') +
+        (cxl.length ? '<details><summary>已取消的報名（' + cxl.length + '）</summary>' + (lastChap = '', cxl.map(line).join('')) + '</details>' : '') +
+        (active.length ? '<button class="copy" data-i="' + SHARE.length + '">📋 複製名單，轉傳到分會群組</button>' : '') +
         '</div>';
+      SHARE.push(shareText(t, active));
     });
     box.innerHTML = html || '<div class="empty">目前沒有' + (current === '全部' ? '' : esc(current) + '的') + '報名紀錄。<br><span style="font-size:12px">（顯示近 7 天與之後的培訓）</span></div>';
+    box.querySelectorAll('.copy').forEach(function (b) { b.onclick = function () { copyText(SHARE[+b.getAttribute('data-i')], b); }; });
   }
 
   function renderChips() {
     var box = document.getElementById('chips');
     if (DATA.scope !== 'all') { box.innerHTML = ''; return; }
-    var list = ['全部'].concat(DATA.chapters);
+    var list = ['全部'].concat(DATA.chapters.slice().sort(function (a, b) { return a.localeCompare(b, 'zh-Hant'); }));
     box.innerHTML = list.map(function (c) { return '<span class="chip' + (c === current ? ' on' : '') + '" data-c="' + esc(c) + '">' + esc(c) + '</span>'; }).join('');
     box.querySelectorAll('.chip').forEach(function (el) {
       el.onclick = function () { current = el.getAttribute('data-c'); renderChips(); render(); };
