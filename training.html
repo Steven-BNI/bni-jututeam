@@ -198,7 +198,21 @@ h1 em { color:var(--red); font-style:normal; }
   <div class="header-eyebrow">BNI 聚團隊</div>
   <h1 class="header-title">區域 <em>培訓公告</em></h1>
   <div class="header-sub">本月培訓場次｜報名進度｜嘉賓介紹</div>
+  <a id="crBtn" href="chapter-status.html" style="display:none;margin-top:14px;padding:9px 18px;border-radius:999px;background:#fff;color:#0D0D14;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.15)">📋 分會報名狀況</a>
 </div>
+<script>
+/* 分會報名狀況按鈕：只有執董、辦公室、董事顧問、大使、活動協調統籌、主席、活動協調員看得到（實際權限由主後台再確認） */
+(function () {
+  var ok = ['ed','執董','執行董事','辦公室','董事顧問','大使','活動協調統籌','主席','活動協調員','活動協調'];
+  var n = 0, t = setInterval(function () {
+    var role = null;
+    try { role = (JSON.parse(localStorage.getItem('bni_member_role') || 'null') || {}).role || null; } catch (e) {}
+    var show = !!(role && role.isMember && (role.tags || []).some(function (x) { return ok.indexOf(String(x).toLowerCase()) > -1; }));
+    if (show) { document.getElementById('crBtn').style.display = 'inline-block'; clearInterval(t); }
+    if (++n > 30) clearInterval(t);
+  }, 500);
+})();
+</script>
 
 
 

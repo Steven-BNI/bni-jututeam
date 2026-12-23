@@ -18,6 +18,7 @@
     { t: '金質獎章榮耀牆', h: 'gold.html', k: ['gold.html'] },
     { t: '時間效益試算', h: 'calculator.html', k: ['calculator.html'] },
     { t: '會員中心', h: 'member-center.html', k: ['member-center.html'] },
+    { t: '分會報名狀況', h: 'chapter-status.html', need: 'cr', k: ['chapter-status.html'] },
     { t: 'DnA 專區', h: 'dna-home.html', need: 'dna', k: ['dna-home.html', 'dna-index.html', 'dna-rules.html', 'dashboard.html', 'weekly.html'], sep: true }
   ];
 
@@ -30,6 +31,9 @@
   partner = partner.filter(function (m) {
     if (m.need === 'member') return isMember;
     if (m.need === 'dna') return isDnA;
+    if (m.need === 'cr') return isMember && (myRole.tags || []).some(function (x) {
+      return ['ed','執董','執行董事','辦公室','董事顧問','大使','活動協調統籌','主席','活動協調員','活動協調'].indexOf(String(x).toLowerCase()) > -1;
+    });
     return true;
   });
 
