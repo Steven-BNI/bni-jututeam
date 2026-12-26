@@ -131,3 +131,8 @@ table{color:var(--ink)}
 }
 
 .sn-partner>button.sn-cta.cur{background:var(--gold);color:var(--ink)!important}
+
+/* 手機選單：項目多時可以往下滑 */
+@media(max-width:900px){
+  .sn.open .sn-menu{max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:40px}
+}
