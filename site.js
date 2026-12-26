@@ -7,6 +7,7 @@
     { t: '近期活動', h: 'index.html#events', k: [] },
     { t: '分會資訊', h: 'chapters.html', k: ['chapters.html'] },
     { t: '見證案例', h: 'cases.html', k: ['cases.html'] },
+    { t: '拓展海外', h: 'global.html', k: ['global.html'] },
     { t: '認識聚團隊', h: 'index.html#about', k: [] }
   ];
   /* 夥伴專區下拉：之後接上 LINE 登入時，只要在這裡加驗證即可 */
