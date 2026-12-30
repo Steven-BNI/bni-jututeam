@@ -1240,6 +1240,14 @@ async function submitRegistration() {
 
     if (data.status !== 'ok') throw new Error(data.message || '寫入失敗');
 
+    // 記住這次填的資料，下次報名自動帶入（存在這支手機上）
+    try {
+      localStorage.setItem('bni_member_profile', JSON.stringify({
+        name: state.formData.name || '', chapter: state.formData.chapter || '',
+        phone: state.formData.phone || '', email: state.formData.email || ''
+      }));
+    } catch (e) {}
+
     if (state.payMethod === 'atm') {
       // ATM 轉帳：直接顯示成功頁
       document.getElementById('success-desc').innerHTML =
@@ -1396,14 +1404,10 @@ async function autoFillMemberProfile() {
     var localMember = JSON.parse(localStorage.getItem('bni_member_profile') || 'null');
     if (localMember) applyMemberFields(localMember);
 
-    if (!window.BNI_LIFF) return;
-    var cachedLine = window.BNI_LIFF.getCachedProfile();
-    var userId = cachedLine && cachedLine.userId;
-
-    if (!userId && typeof liff !== 'undefined') {
-      var p = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: false });
-      if (p && !p.notLoggedIn && p.userId) userId = p.userId;
-    }
+    if (!window.BNI_LIFF || typeof liff === 'undefined') return;
+    // 一定要等 LINE 初始化完成才能取得本人驗證，否則會拿不到資料（2026-12-30 修正）
+    var p = await window.BNI_LIFF.initAndGetLineProfile({ autoLogin: false });
+    var userId = p && !p.notLoggedIn && p.userId;
     if (!userId) return;
 
     var res = await window.BNI_LIFF.fetchLineUserFromGas(userId);

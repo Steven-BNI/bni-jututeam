@@ -675,7 +675,7 @@ function renderTraining(rows) {
 
       // 今天當天的場次，額外加上「培訓簽到／簽退」連結
       if (!name.includes('已取消') && isToday(date)) {
-        html += '<br><a href="' + checkinUrl + '" class="btn-cancel-link" style="margin-top:6px;display:inline-block;">📍 今天上課，點此培訓簽到／簽退</a>';
+        html += '<a href="' + checkinUrl + '" style="display:block;width:100%;flex-basis:100%;box-sizing:border-box;margin-top:10px;padding:14px;border-radius:10px;background:#E8001D;color:#fff;text-align:center;font-size:17px;font-weight:800;text-decoration:none;">📍 今天上課，點這裡簽到／簽退</a>';
       }
 
       // 相簿按鈕
@@ -689,6 +689,20 @@ function renderTraining(rows) {
     });
     html += '</div>'; // month-block
   });
+
+  // 培訓當天：頁面最上方放大大的簽到／簽退按鈕（2026-12-30）
+  var todayBanner = '';
+  data.forEach(function(r) {
+    var tn = (r[idx('培訓名稱')]||'').trim(), td = (r[idx('培訓日期')]||'').trim(), tl = (r[idx('地點')]||'').trim();
+    if (!tn || tn.includes('已取消') || !isToday(td)) return;
+    var u = 'training-checkin.html?name=' + encodeURIComponent(tn) + '&date=' + encodeURIComponent(td) + '&loc=' + encodeURIComponent(tl);
+    todayBanner += '<a href="' + u + '" style="display:block;text-decoration:none;margin:0 0 14px;padding:18px 20px;border-radius:14px;'
+      + 'background:linear-gradient(135deg,#E8001D,#B8001A);color:#fff;box-shadow:0 6px 18px rgba(232,0,29,0.28);">'
+      + '<div style="font-size:13px;opacity:.9;letter-spacing:1px;">今天有培訓</div>'
+      + '<div style="font-size:21px;font-weight:800;margin:4px 0 6px;line-height:1.35;">📍 點這裡簽到／簽退</div>'
+      + '<div style="font-size:14px;opacity:.95;">' + tn + '｜' + tl + '</div></a>';
+  });
+  if (todayBanner) html = todayBanner + html;
 
   document.getElementById('mainContent').innerHTML = html;
 
