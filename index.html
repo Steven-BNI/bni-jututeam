@@ -271,12 +271,12 @@ section{padding-top:56px;padding-bottom:56px}
 (function(){
   /* 新增活動：複製一組 {…} 即可。date=日期，t=標題，d=一句說明，imgs=照片檔名（第一張當封面） */
   var ACTS=[
+    {date:"2026/12/15–16",t:"BNI 廣東首屆商業國際年會",d:"聚團隊率隊參訪｜深圳坪山燕子湖國際會展中心",imgs:["act-1215-1.jpg","act-1215-2.jpg","act-1215-3.jpg"]},
     {date:"2026/11/11",t:"第一屆億元講座　你的生意，下一個突破",d:"BNI 聚團隊區域講座｜台北新板希爾頓酒店",imgs:["act-1111-4.jpg","act-1111-2.jpg","act-1111-3.jpg","act-1111-1.jpg"]},
     {date:"2026/09/19",t:"區域聯合團健活動",d:"凝聚團隊，向心力滿分",imgs:["act-0919-1.jpg","act-0919-2.jpg","act-0919-3.jpg"]}
   ];
   /* 即將舉行：link 留空就不顯示按鈕 */
   var SOON=[
-    {bd:"聚團隊率隊參加",date:"2026/12/15–16",t:"BNI 廣東首屆商業國際年會",d:"16 位夥伴同行｜深圳坪山燕子湖國際會展中心",link:"guangdong-2026-handbook.pdf",btn:"參訪手冊 PDF →"},
     {bd:"預約早鳥通知",date:"2027/4/13（二）",t:"第二屆億元企業講座",d:"13:00–17:00｜台北新板希爾頓酒店宴會廳",link:"billion.html",btn:"預約早鳥通知 →"}
   ];
   document.getElementById("soonGrid").innerHTML=SOON.map(function(a){return '<div class="coming"><span class="bd">'+esc2(a.bd)+'</span><span class="dt">'+esc2(a.date)+'</span><b class="serif">'+esc2(a.t)+'</b><p>'+esc2(a.d)+'</p>'+(a.link?'<a class="go" href="'+esc2(a.link)+'"'+(/^http|\.pdf$/.test(a.link)?' target="_blank" rel="noopener"':'')+'>'+esc2(a.btn)+'</a>':'')+(a.qr?'<div class="qr"><img src="'+esc2(a.qr)+'" alt="掃描預約 QR Code"><small>手機掃描預約</small></div>':'')+'</div>'}).join("");
